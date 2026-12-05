@@ -1,0 +1,27 @@
+{
+  "slug": "ai-coding-tools",
+  "name": "AI coding tools",
+  "description": "AI coding tools cover three distinct shapes that get lumped together in most roundups: terminal agents that plan and edit across a whole repository, editors that put a model inside the file you are already looking at, and completion services that sit in the IDE you refuse to leave. They are not interchangeable. A tool that is excellent at one shape is usually mediocre at the others, and the pricing models differ enough that comparing them on a single number is meaningless. This category covers all three, and every page in it is checked against vendor documentation and published pricing rather than against other blog posts.",
+  "buyingGuide": "Start from where the work actually happens, not from a leaderboard. If your team lives in a terminal and the bottleneck is multi-file refactors, a terminal agent will outperform any editor plugin, because it can read the repository, run the test suite and iterate without you shuttling context back and forth. If the bottleneck is writing new code inside a large unfamiliar file, an editor with tight inline suggestions wins, because the round trip to a separate panel costs more than the model saves. If the bottleneck is that nobody will adopt anything that is not already in their IDE, a completion service is the only one of the three that will get used at all.\n\nThen price it against the right unit. Per-seat subscriptions predict cost but cap throughput exactly when a deadline makes you want more. Usage-based credits scale with real demand and are far harder to budget, and the two are not comparable without knowing your team's actual request volume, which most teams have never measured. Get one month of real usage from a pilot group before committing to an annual plan.\n\nCheck three things vendors bury: whether your code is used for training, whether the enterprise tier changes that answer, and what happens to your context window on the plan you can actually afford. The headline model is often not the model on the mid-tier plan. Finally, confirm the tool reaches your code review and CI systems, because an agent that cannot open a pull request leaves a human doing the last mile by hand.",
+  "sources": [
+    {
+      "title": "AI Tooling for Software Engineers in 2026 — The Pragmatic Engineer",
+      "url": "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Best AI Coding Tools 2026: 6 Agents Compared",
+      "url": "https://aissist.io/insights/best-ai-coding-tools",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-opus-5-5",
+    "draftedAt": "2026-12-05",
+    "promptRef": "seed category copy for the ai-coding-tools hub page"
+  },
+  "review": {
+    "reviewStatus": "draft",
+    "reviewNote": "Awaiting first human read. Verify the three-shape framing and that no claim here contradicts a product record."
+  }
+}

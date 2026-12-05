@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The quality gate runs in three places on purpose: here, in `pnpm build`, and
+# inside `scripts/review.ts approve`. CI is the fast feedback loop, the build is
+# the guarantee that nothing unreviewed can deploy even if CI is skipped or a
+# branch protection rule is misconfigured.
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Types
+        run: pnpm typecheck
+
+      - name: Tests
+        run: pnpm test
+
+      - name: Quality gate
+        run: pnpm verify
+
+      - name: Quality gate detail (non-blocking annotation)
+        if: always()
+        run: pnpm verify -- --all || true
+
+      - name: Build
+        run: pnpm build
+        env:
+          # A reserved host, so a build that forgets to set this produces
+          # obviously-broken canonicals instead of plausible wrong ones.
+          NEXT_PUBLIC_SITE_DOMAIN: https://ci.toolproof.example.com
+
+      - name: Review board
+        if: always()
+        run: node scripts/review.ts

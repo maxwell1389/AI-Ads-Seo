@@ -1,0 +1,21 @@
+{
+  "name": "Toolproof",
+  "domain": "https://toolproof.example.com",
+  "tagline": "AI coding tools, verified against primary sources",
+  "description": "Toolproof reviews AI coding tools against vendor documentation and published pricing, with a named human checking every page before it goes live. No affiliate-inflated rankings, no unverified numbers.",
+  "locale": "en-US",
+  "audience": "engineering leads and independent developers choosing an AI coding tool",
+  "cta": {
+    "headline": "Get the evaluation pack",
+    "body": "The full comparison spreadsheet, the pricing worksheets and a re-run of this research when a vendor changes terms. One email when it is ready, nothing else.",
+    "buttonLabel": "Request the pack",
+    "href": "/contact"
+  },
+  "contactEmail": "research@toolproof.example.com",
+  "quality": {
+    "minWords": 220,
+    "minFacts": 8,
+    "duplicateThreshold": 0.72,
+    "maxTemplateRatio": 0.85
+  }
+}

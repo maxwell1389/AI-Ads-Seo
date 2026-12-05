@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+
+.env
+.env.local
+.env*.local
+
+.DS_Store
+*.pem
+npm-debug.log*
+pnpm-debug.log*
+.yarn-error.log
+
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# Scratch space for the generator. Deliberately NOT gitignored-away:
+# drafts must be committed so a human can review them in a PR diff.
+# Only the throwaway LLM cache is ignored.
+.cache/
