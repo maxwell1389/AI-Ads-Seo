@@ -134,7 +134,7 @@ function PageShell({
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-muted">
-        <a href={`${prefix}/`} className="hover:text-accent hover:underline">
+        <a href={(prefix || "/")} className="hover:text-accent hover:underline">
           {m.breadcrumbHome}
         </a>
         <span aria-hidden="true" className="px-2">

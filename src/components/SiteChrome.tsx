@@ -10,7 +10,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-20 border-b border-rule bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3">
-        <a href={`${prefix}/`} className="font-serif text-lg font-semibold tracking-tight text-ink">
+        <a href={(prefix || "/")} className="font-serif text-lg font-semibold tracking-tight text-ink">
           {config.name}
         </a>
         <nav aria-label="Main" className="flex items-center gap-4 text-sm">

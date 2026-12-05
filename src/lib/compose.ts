@@ -408,7 +408,7 @@ function composeHome(route: Route, copy: Copy): ComposedPage {
         ],
       }),
     ],
-    breadcrumbs: [{ name: messages.breadcrumbHome, path: `${prefix}/` }],
+    breadcrumbs: [{ name: messages.breadcrumbHome, path: (prefix || "/") }],
     related: [
       { label: copy.link.allTools, path: `${prefix}/tools`, note: copy.linkNote.allTools },
       ...categories.map((c) => ({
@@ -489,7 +489,7 @@ function composeToolsIndex(route: Route, copy: Copy): ComposedPage {
       }),
     ],
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: messages.breadcrumbTools, path: `${prefix}/tools` },
     ],
     related: products.map((p) => ({
@@ -579,7 +579,7 @@ function composeProduct(p: Product, route: Route, copy: Copy): ComposedPage {
     lede: p.tagline,
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: messages.breadcrumbTools, path: `${prefix}/tools` },
       { name: p.name, path: `${prefix}/tools/${p.slug}` },
     ],
@@ -652,7 +652,7 @@ function composePricing(p: Product, route: Route, copy: Copy): ComposedPage {
     lede: `${priceSummary(p, copy)}.`,
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: messages.breadcrumbTools, path: `${prefix}/tools` },
       { name: p.name, path: `${prefix}/tools/${p.slug}` },
       { name: copy.crumb.pricing, path: `${prefix}/tools/${p.slug}/pricing` },
@@ -788,7 +788,7 @@ function composeAlternatives(p: Product, route: Route, copy: Copy): ComposedPage
     lede: copy.altsLede(alts.length, p.name),
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: messages.breadcrumbTools, path: `${prefix}/tools` },
       { name: p.name, path: `${prefix}/tools/${p.slug}` },
       { name: copy.crumb.alternatives, path: `${prefix}/tools/${p.slug}/alternatives` },
@@ -890,7 +890,7 @@ function composeIntegration(
     lede,
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: messages.breadcrumbTools, path: `${prefix}/tools` },
       { name: p.name, path: `${prefix}/tools/${p.slug}` },
       { name: integration.name, path: route.path },
@@ -1039,7 +1039,7 @@ function composeComparison(entry: Comparison, route: Route, copy: Copy): Compose
     lede: entry.decision,
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: copy.crumb.compare, path: `${prefix}/tools` },
       { name: copy.link.versus(a.name, b.name), path: route.path },
     ],
@@ -1114,7 +1114,7 @@ function composeUseCase(entry: UseCase, route: Route, copy: Copy): ComposedPage 
     lede: entry.intent,
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: copy.crumb.useCases, path: `${prefix}/tools` },
       { name: entry.name, path: route.path },
     ],
@@ -1194,7 +1194,7 @@ function composeCategoryPage(entry: Category, route: Route, copy: Copy): Compose
     lede: copy.s.toolsIndexLede,
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: entry.name, path: route.path },
     ],
     related: inCategory.map((p) => ({
@@ -1252,7 +1252,7 @@ function composeQuestionPage(entry: Question, route: Route, copy: Copy): Compose
     lede: entry.shortAnswer,
     sections,
     breadcrumbs: [
-      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbHome, path: (prefix || "/") },
       { name: copy.crumb.questions, path: `${prefix}/tools` },
       { name: entry.question, path: route.path },
     ],

@@ -438,8 +438,14 @@ export function publishableRoutes(): Route[] {
 function routesForLocale(locale: Locale): Route[] {
   const prefix = localePrefix(locale);
 
+  /*
+   * The home route needs care: naive concatenation gives "/zh/" for the
+   * prefixed locale and "/" for the default one. A trailing slash would not
+   * match the URL a browser actually requests, so the page would 404 while the
+   * sitemap and canonical advertised a path nothing serves.
+   */
   const at = (path: string, archetype: Archetype, entities: string[], priority: number): Route => ({
-    path: `${prefix}${path}`,
+    path: path === "/" ? prefix || "/" : `${prefix}${path}`,
     locale,
     archetype,
     entities,
