@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isLocale } from "@/lib/i18n";
+import { formatOf, parseLead, webhookBody } from "@/lib/leads";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -7,48 +7,23 @@ export const dynamic = "force-dynamic";
 /** Reject anything past this; a lead payload is a few hundred bytes. */
 const MAX_BYTES = 4_000;
 
-const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
-
-interface LeadPayload {
-  email: string;
-  context: string;
-  teamSize: string;
-  source: string;
-  /** Which language version the lead came from — the first thing you want to segment by. */
-  locale: string;
-}
-
-function parse(body: unknown): LeadPayload | null {
-  if (typeof body !== "object" || body === null) return null;
-  const record = body as Record<string, unknown>;
-  const email = typeof record.email === "string" ? record.email.trim() : "";
-  if (!EMAIL.test(email) || email.length > 254) return null;
-
-  const locale = typeof record.locale === "string" ? record.locale : "";
-
-  return {
-    email,
-    context: typeof record.context === "string" ? record.context.slice(0, 500) : "",
-    teamSize: typeof record.teamSize === "string" ? record.teamSize.slice(0, 20) : "",
-    source: typeof record.source === "string" ? record.source.slice(0, 200) : "",
-    // Validated rather than passed through: an arbitrary string here lands in
-    // whatever downstream system consumes leads, and "zh" is not a value worth
-    // trusting just because a client sent it.
-    locale: isLocale(locale) ? locale : "",
-  };
-}
-
 /**
  * Capture a lead and hand it off.
  *
- * Deliberately stateless: it forwards to `LEAD_WEBHOOK_URL` (Slack, Feishu,
- * DingTalk, Zapier, a CRM endpoint — anything that takes a JSON POST) and
+ * Deliberately stateless: it forwards to `LEAD_WEBHOOK_URL` (Feishu, DingTalk,
+ * Slack, Zapier, Make, a CRM endpoint — anything that takes a POST) and
  * otherwise logs. That keeps the site a static build with no database to
  * provision, and lets the operator repoint leads without a redeploy.
  *
+ * Set `LEAD_WEBHOOK_FORMAT` to match the destination: `json` (default),
+ * `slack`, `feishu` or `dingtalk`. Parsing and envelope shaping live in
+ * `src/lib/leads.ts`, where they can be tested.
+ *
  * Not handled here, and worth knowing before this takes real traffic: there is
  * no rate limiting and no CAPTCHA. On Vercel, put a WAF rule or Upstash
- * Ratelimit in front of this route if it starts attracting abuse.
+ * Ratelimit in front of this route if it starts attracting abuse. Feishu and
+ * DingTalk robots with signature verification enabled are also not supported —
+ * use a keyword-triggered robot, or terminate the signature upstream.
  */
 export async function POST(request: Request) {
   let raw: string;
@@ -69,7 +44,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Body must be JSON" }, { status: 400 });
   }
 
-  const lead = parse(body);
+  const lead = parseLead(body);
   if (!lead) {
     return NextResponse.json({ error: "A valid email address is required" }, { status: 400 });
   }
@@ -81,7 +56,7 @@ export async function POST(request: Request) {
     /*
      * In production this is a misconfiguration, not a fallback. Returning
      * success here would show the visitor "thanks, that is in" while the lead
-     * went nowhere — and the operator would discover it months later as an
+     * went nowhere, and the operator would discover it months later as an
      * absence of leads rather than as an error. Failing loudly on the first
      * test submission is far cheaper.
      *
@@ -101,19 +76,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, delivered: false });
   }
 
+  const payload = webhookBody(formatOf(process.env.LEAD_WEBHOOK_FORMAT), record);
+
   try {
     const forwarded = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(record),
+      body: payload,
       signal: AbortSignal.timeout(8_000),
     });
     if (!forwarded.ok) {
-      console.error(`[lead] webhook responded ${forwarded.status}`, JSON.stringify(record));
+      console.error(
+        `[lead] webhook responded ${forwarded.status}; lead retained in log:`,
+        JSON.stringify(record),
+      );
       return NextResponse.json({ error: "Could not record your request" }, { status: 502 });
     }
   } catch (error) {
-    console.error("[lead] webhook failed", error, JSON.stringify(record));
+    console.error("[lead] webhook failed; lead retained in log:", error, JSON.stringify(record));
     return NextResponse.json({ error: "Could not record your request" }, { status: 502 });
   }
 
