@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isLocale } from "@/lib/i18n";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,6 +14,8 @@ interface LeadPayload {
   context: string;
   teamSize: string;
   source: string;
+  /** Which language version the lead came from — the first thing you want to segment by. */
+  locale: string;
 }
 
 function parse(body: unknown): LeadPayload | null {
@@ -21,11 +24,17 @@ function parse(body: unknown): LeadPayload | null {
   const email = typeof record.email === "string" ? record.email.trim() : "";
   if (!EMAIL.test(email) || email.length > 254) return null;
 
+  const locale = typeof record.locale === "string" ? record.locale : "";
+
   return {
     email,
     context: typeof record.context === "string" ? record.context.slice(0, 500) : "",
     teamSize: typeof record.teamSize === "string" ? record.teamSize.slice(0, 20) : "",
     source: typeof record.source === "string" ? record.source.slice(0, 200) : "",
+    // Validated rather than passed through: an arbitrary string here lands in
+    // whatever downstream system consumes leads, and "zh" is not a value worth
+    // trusting just because a client sent it.
+    locale: isLocale(locale) ? locale : "",
   };
 }
 
@@ -69,6 +78,25 @@ export async function POST(request: Request) {
   const webhook = process.env.LEAD_WEBHOOK_URL;
 
   if (!webhook) {
+    /*
+     * In production this is a misconfiguration, not a fallback. Returning
+     * success here would show the visitor "thanks, that is in" while the lead
+     * went nowhere — and the operator would discover it months later as an
+     * absence of leads rather than as an error. Failing loudly on the first
+     * test submission is far cheaper.
+     *
+     * The lead is still logged, so it is recoverable from the deployment logs.
+     */
+    if (process.env.NODE_ENV === "production") {
+      console.error(
+        "[lead] LEAD_WEBHOOK_URL is not set; lead NOT delivered:",
+        JSON.stringify(record),
+      );
+      return NextResponse.json(
+        { error: "Lead capture is not configured on this deployment" },
+        { status: 503 },
+      );
+    }
     console.warn("[lead] LEAD_WEBHOOK_URL is not set; lead logged only:", JSON.stringify(record));
     return NextResponse.json({ ok: true, delivered: false });
   }
