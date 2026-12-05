@@ -3,37 +3,47 @@
  *
  * Both the React routes and the quality gate call `composePage`. That is the
  * whole point of this file existing. If the gate measured text assembled by its
- * own logic while the browser rendered text assembled by the route's logic, the
- * two would drift, and the gate would be certifying a page nobody ever sees.
+ * own logic while the browser rendered text assembled by the route's, the two
+ * would drift, and the gate would be certifying a page nobody ever sees.
  *
  * Every `Section` carries the facts it renders. `bodyText` and `facts` are then
  * derived from the sections, never authored separately, so a fact cannot be
  * claimed without being on the page.
  *
+ * Locale handling: composers never branch on language. They are handed a
+ * record whose prose is already localised (see `translate.ts`) and a `Copy`
+ * bundle of already-localised headings and sentence templates. That is what
+ * lets one composition path serve both languages instead of two that diverge,
+ * and it is why the locale-consistency gate can hold: there is no place left
+ * for a stray English literal to hide.
+ *
  * Prose in the data layer is plain text with blank lines between paragraphs —
- * not markdown. Keeping it plain means what the reviewer reads in the JSON is
- * character-for-character what ships.
+ * not markdown. What the reviewer reads in the JSON is what ships.
  */
 
+import { COPY, headers, type Copy } from "./content-copy.ts";
+import { DEFAULT_LOCALE, messagesFor, type Locale } from "./i18n.ts";
 import type { Category, Comparison, Product, Question, Source, UseCase } from "./schema.ts";
+import { slugify } from "./slug.ts";
 import {
-  category as getCategory,
-  comparison as getComparison,
+  allComparisons,
   integrationPage as getIntegrationPage,
-  product as getProduct,
-  products as allProducts,
-  productsInCategory,
-  question as getQuestion,
-  siteConfig,
-  useCase as getUseCase,
-  useCases as allUseCases,
-  categories as allCategories,
-  comparisons as allComparisons,
+  localizedCategories,
+  localizedCategory,
+  localizedComparison,
+  localizedComparisons,
+  localizedProduct,
+  localizedProducts,
+  localizedProductsInCategory,
+  localizedQuestion,
+  localizedQuestions,
+  localizedUseCase,
+  localizedUseCases,
   publishableRoutes,
+  siteConfig,
   type Archetype,
   type Route,
 } from "./store.ts";
-import { slugify } from "./slug.ts";
 
 export interface Table {
   caption?: string;
@@ -63,6 +73,7 @@ export interface RelatedLink {
 
 export interface ComposedPage {
   route: Route;
+  locale: Locale;
   title: string;
   metaDescription: string;
   h1: string;
@@ -91,13 +102,43 @@ export function paragraphs(text: string): string[] {
 }
 
 export function money(value: number | null, currency: string): string {
-  if (value === null) return "not disclosed";
+  if (value === null) return "";
   const amount = Number.isInteger(value) ? String(value) : value.toFixed(2);
   return currency === "USD" ? `$${amount}` : `${amount} ${currency}`;
 }
 
-function perMonth(value: number | null, currency: string): string {
-  return value === null ? "not disclosed" : `${money(value, currency)}/month`;
+function perMonth(value: number | null, currency: string, copy: Copy): string {
+  if (value === null) return copy.s.notDisclosed;
+  return copy.s.perMonth(money(value, currency));
+}
+
+/** Cheapest disclosed monthly price, or null when the vendor publishes none. */
+function entryPrice(p: Product): { amount: number; currency: string } | null {
+  const disclosed = p.pricing.plans.filter((plan) => plan.priceMonthly !== null);
+  if (disclosed.length === 0) return null;
+  const cheapest = disclosed.sort(
+    (a, b) => (a.priceMonthly as number) - (b.priceMonthly as number),
+  )[0]!;
+  return { amount: cheapest.priceMonthly as number, currency: cheapest.currency };
+}
+
+function priceSummary(p: Product, copy: Copy): string {
+  const entry = entryPrice(p);
+  if (!entry) return copy.s.priceUndisclosed(p.name);
+  const highest = Math.max(
+    ...p.pricing.plans
+      .filter((plan) => plan.priceMonthly !== null)
+      .map((plan) => plan.priceMonthly as number),
+  );
+  const range =
+    entry.amount === highest
+      ? perMonth(entry.amount, entry.currency, copy)
+      : `${money(entry.amount, entry.currency)}–${money(highest, entry.currency)}`;
+  return copy.s.priceSummary(p.name, range, p.pricing.freeTier);
+}
+
+function yesNo(value: boolean, copy: Copy): string {
+  return value ? copy.s.yes : copy.s.no;
 }
 
 function section(
@@ -113,7 +154,7 @@ function section(
   };
 }
 
-/** Facts shared by every page about one product. */
+/** Facts are locale-neutral: the same data underpins both language versions. */
 function productIdentityFacts(p: Product): string[] {
   return [
     `Product: ${p.name}`,
@@ -138,18 +179,12 @@ function planFacts(p: Product): string[] {
   const facts = [`Free tier available: ${p.pricing.freeTier ? "yes" : "no"}`];
   if (p.pricing.freeTierNote) facts.push(`Free tier terms: ${p.pricing.freeTierNote}`);
   for (const plan of p.pricing.plans) {
-    facts.push(`${p.name} ${plan.name} plan: ${perMonth(plan.priceMonthly, plan.currency)}`);
+    const monthly = plan.priceMonthly === null ? "undisclosed" : `${plan.priceMonthly} ${plan.currency}/month`;
+    facts.push(`${p.name} ${plan.name} plan: ${monthly}`);
     if (plan.priceAnnual !== null) {
-      facts.push(`${p.name} ${plan.name} annual: ${money(plan.priceAnnual, plan.currency)} per year`);
+      facts.push(`${p.name} ${plan.name} annual: ${plan.priceAnnual} ${plan.currency} per year`);
     }
-    facts.push(`${p.name} ${plan.name} billed per: ${plan.billingUnit}`);
-    facts.push(`${p.name} ${plan.name} suited to: ${plan.bestFor}`);
-    for (const limit of plan.limits) {
-      facts.push(`${p.name} ${plan.name} ${limit.label}: ${limit.value}`);
-    }
-    for (const item of plan.includes) {
-      facts.push(`${p.name} ${plan.name} includes: ${item}`);
-    }
+    for (const limit of plan.limits) facts.push(`${p.name} ${plan.name} ${limit.label}: ${limit.value}`);
   }
   return facts;
 }
@@ -168,88 +203,66 @@ function integrationFacts(p: Product): string[] {
   );
 }
 
-function faqFacts(p: Product): string[] {
-  return p.faq.map((entry) => `${entry.question} ${entry.answer}`);
-}
-
-function priceSummary(p: Product): string {
-  const priced = p.pricing.plans.filter((plan) => plan.priceMonthly !== null);
-  if (priced.length === 0) return `${p.name} does not disclose pricing`;
-  const lowest = Math.min(...priced.map((plan) => plan.priceMonthly as number));
-  const highest = Math.max(...priced.map((plan) => plan.priceMonthly as number));
-  const currency = priced[0]!.currency;
-  const range =
-    lowest === highest
-      ? perMonth(lowest, currency)
-      : `${money(lowest, currency)}–${money(highest, currency)} per month`;
-  return `${p.name} runs from ${range}${p.pricing.freeTier ? ", with a free tier" : ""}`;
-}
-
 // ---------------------------------------------------------------------------
 // Shared section builders
 // ---------------------------------------------------------------------------
 
-function specTable(p: Product): Table {
-  const groups = new Map<string, string[][]>();
-  for (const spec of p.specs) {
-    const rows = groups.get(spec.group) ?? [];
-    rows.push([spec.group, spec.label, spec.value]);
-    groups.set(spec.group, rows);
-  }
+function specTable(p: Product, copy: Copy): Table {
   return {
-    caption: `${p.name} specifications`,
-    head: ["Group", "Specification", "Value"],
-    rows: [...groups.values()].flat(),
+    caption: copy.capSpecs(p.name),
+    head: headers(copy, ["Group", "Specification", "Value_"]),
+    rows: p.specs.map((spec) => [spec.group, spec.label, spec.value]),
   };
 }
 
-function planTable(p: Product): Table {
+function planTable(p: Product, copy: Copy): Table {
   return {
-    caption: `${p.name} plans`,
-    head: ["Plan", "Monthly", "Annual", "Billed per", "Best for"],
+    caption: copy.capPlans(p.name),
+    head: headers(copy, ["Plan", "Monthly", "Annual", "Billed per", "Best for"]),
     rows: p.pricing.plans.map((plan) => [
       plan.name,
-      perMonth(plan.priceMonthly, plan.currency),
-      plan.priceAnnual === null ? "not disclosed" : money(plan.priceAnnual, plan.currency),
+      perMonth(plan.priceMonthly, plan.currency, copy),
+      plan.priceAnnual === null ? copy.s.notDisclosed : money(plan.priceAnnual, plan.currency),
       plan.billingUnit,
       plan.bestFor,
     ]),
   };
 }
 
-function ratingTable(p: Product): Table {
+function ratingTable(p: Product, copy: Copy): Table {
   return {
-    caption: `${p.name} scores`,
-    head: ["Criterion", "Score out of 5"],
+    caption: copy.capScores(p.name),
+    head: headers(copy, ["Criterion", "Score out of 5"]),
     rows: [
-      ["Overall", String(p.rating.overall)],
-      ["Value for money", String(p.rating.value)],
-      ["Ease of use", String(p.rating.easeOfUse)],
-      ["Support", String(p.rating.support)],
+      [copy.th["Overall score"]!, String(p.rating.overall)],
+      [copy.th["Value"]!, String(p.rating.value)],
+      [copy.th["Ease of use"]!, String(p.rating.easeOfUse)],
+      [copy.th["Support"]!, String(p.rating.support)],
     ],
   };
 }
 
-function planSections(p: Product): Section[] {
+function planSections(p: Product, copy: Copy): Section[] {
   return p.pricing.plans.map((plan) =>
-    section(`The ${plan.name} plan`, {
+    section(copy.planSection(plan.name), {
       paragraphs: [
-        `${plan.name} is billed per ${plan.billingUnit} at ${perMonth(plan.priceMonthly, plan.currency)}. ` +
-          `It is the tier aimed at ${plan.bestFor}.`,
+        copy.s.planBody(
+          plan.name,
+          plan.billingUnit,
+          perMonth(plan.priceMonthly, plan.currency, copy),
+          plan.bestFor,
+        ),
       ],
       bullets: plan.includes,
       facts: [
-        `${p.name} ${plan.name} plan: ${perMonth(plan.priceMonthly, plan.currency)}`,
-        `${p.name} ${plan.name} billed per: ${plan.billingUnit}`,
+        `${p.name} ${plan.name} includes: ${plan.includes.join("; ")}`,
         `${p.name} ${plan.name} suited to: ${plan.bestFor}`,
-        ...plan.includes.map((item) => `${p.name} ${plan.name} includes: ${item}`),
-        ...plan.limits.map((limit) => `${p.name} ${plan.name} ${limit.label}: ${limit.value}`),
       ],
       table:
         plan.limits.length > 0
           ? {
-              caption: `${plan.name} limits`,
-              head: ["Limit", "Value"],
+              caption: copy.capLimits(plan.name),
+              head: headers(copy, ["Limit", "Value_"]),
               rows: plan.limits.map((limit) => [limit.label, limit.value]),
             }
           : undefined,
@@ -257,54 +270,66 @@ function planSections(p: Product): Section[] {
   );
 }
 
-function faqSections(p: Product): Section[] {
+function faqSections(p: Product, copy: Copy): Section[] {
   return p.faq.length === 0
     ? []
     : [
-        section("Questions buyers ask", {
+        section(copy.h.questionsBuyers, {
           paragraphs: p.faq.flatMap((entry) => [entry.question, entry.answer]),
-          facts: faqFacts(p),
+          facts: p.faq.map((entry) => `${entry.question} ${entry.answer}`),
         }),
       ];
 }
 
-function relatedForProduct(p: Product): RelatedLink[] {
+function relatedForProduct(p: Product, copy: Copy, prefix: string, locale: Locale): RelatedLink[] {
   const links: RelatedLink[] = [
-    { label: `${p.name} pricing`, path: `/tools/${p.slug}/pricing`, note: "Plans, limits and what they cost" },
-    { label: `${p.name} alternatives`, path: `/tools/${p.slug}/alternatives`, note: "What else to consider" },
+    {
+      label: copy.link.pricing(p.name),
+      path: `${prefix}/tools/${p.slug}/pricing`,
+      note: copy.linkNote.pricing,
+    },
+    {
+      label: copy.link.alternatives(p.name),
+      path: `${prefix}/tools/${p.slug}/alternatives`,
+      note: copy.linkNote.alternatives,
+    },
   ];
-  for (const other of allProducts()) {
+  for (const other of localizedProducts(locale)) {
     if (other.slug === p.slug) continue;
     if (!p.alternatives.includes(other.slug) && !other.alternatives.includes(p.slug)) continue;
-    const pair = [p.slug, other.slug].sort().join("-vs-");
     links.push({
-      label: `${p.name} vs ${other.name}`,
-      path: `/compare/${pair}`,
-      note: "Head-to-head on the dimensions that decide it",
+      label: copy.link.versus(p.name, other.name),
+      path: `${prefix}/compare/${[p.slug, other.slug].sort().join("-vs-")}`,
+      note: copy.linkNote.versus,
     });
   }
-  for (const item of allUseCases()) {
-    if (item.picks.some((pick) => pick.product === p.slug)) {
-      links.push({ label: item.name, path: `/use-cases/${item.slug}`, note: item.intent });
-    }
-  }
   return links;
+}
+
+function localeOf(route: Route): Locale {
+  return route.locale;
+}
+
+function prefixFor(locale: Locale): string {
+  return locale === DEFAULT_LOCALE ? "" : `/${locale}`;
 }
 
 // ---------------------------------------------------------------------------
 // Archetype composers
 // ---------------------------------------------------------------------------
 
-function composeHome(route: Route): ComposedPage {
+function composeHome(route: Route, copy: Copy): ComposedPage {
   const config = siteConfig();
-  const products = allProducts();
-  const categories = allCategories();
-  const cases = allUseCases();
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const products = localizedProducts(locale);
+  const categories = localizedCategories(locale);
+  const cases = localizedUseCases(locale);
+  const messages = messagesFor(locale);
 
   const facts = products.flatMap((p) => [
     `${p.name} by ${p.vendor}`,
     `${p.name} overall score: ${p.rating.overall} out of 5`,
-    priceSummary(p),
     `${p.name} tagline: ${p.tagline}`,
     `${p.name} strength: ${p.pros[0] ?? ""}`,
     `${p.name} weakness: ${p.cons[0] ?? ""}`,
@@ -312,35 +337,26 @@ function composeHome(route: Route): ComposedPage {
 
   return {
     route,
+    locale,
     title: `${config.name} — ${config.tagline}`,
     metaDescription: config.description,
     h1: config.tagline,
     lede: config.description,
     sections: [
-      section("What is on this site", {
-        paragraphs: [
-          `We cover ${products.length} product${products.length === 1 ? "" : "s"} across ` +
-            `${categories.length} categor${categories.length === 1 ? "y" : "ies"}, and ` +
-            `${cases.length} decision${cases.length === 1 ? "" : "s"} people actually face when ` +
-            `choosing between them. Each record is built from vendor documentation and published ` +
-            `pricing, and a named person checks it before it is allowed to go live. Pages that ` +
-            `cannot be verified do not get published, and figures we could not confirm read as not ` +
-            `disclosed rather than being estimated.`,
-        ],
+      section(copy.h.whatOnSite, {
+        paragraphs: [copy.s.homeWhat(products.length, categories.length, cases.length)],
         facts,
         table: {
-          caption: "Products covered",
-          head: ["Product", "Vendor", "Overall score", "Entry price", "Free tier"],
+          caption: copy.capProductsCovered,
+          head: headers(copy, ["Product", "Vendor", "Overall score", "Entry price", "Free tier"]),
           rows: products.map((p) => {
-            const cheapest = p.pricing.plans
-              .filter((plan) => plan.priceMonthly !== null)
-              .sort((a, b) => (a.priceMonthly as number) - (b.priceMonthly as number))[0];
+            const entry = entryPrice(p);
             return [
               p.name,
               p.vendor,
               `${p.rating.overall}/5`,
-              cheapest ? perMonth(cheapest.priceMonthly, cheapest.currency) : "not disclosed",
-              p.pricing.freeTier ? "yes" : "no",
+              entry ? perMonth(entry.amount, entry.currency, copy) : copy.s.notDisclosed,
+              yesNo(p.pricing.freeTier, copy),
             ];
           }),
         },
@@ -350,58 +366,61 @@ function composeHome(route: Route): ComposedPage {
         section(entry.name, {
           paragraphs: paragraphs(entry.description),
           facts: [
-            `Category: ${entry.name}`,
-            `About ${entry.name}: ${entry.description}`,
-            ...productsInCategory(entry.slug).map((p) => `${p.name} is in ${entry.name}`),
+            `Category: ${entry.slug}`,
+            `About ${entry.slug}: ${entry.description}`,
+            ...localizedProductsInCategory(entry.slug, locale).map(
+              (p) => `${p.name} is in category ${entry.slug}`,
+            ),
           ],
         }),
       ),
 
-      section("The short version on each tool", {
-        paragraphs: products.map(
-          (p) =>
-            `${p.name} — ${p.tagline} Scored ${p.rating.overall} out of 5. ` +
-            `Its strongest point: ${p.pros[0] ?? "not stated"}. ` +
-            `Its biggest weakness: ${p.cons[0] ?? "not stated"}. ${priceSummary(p)}.`,
+      section(copy.h.shortVersion, {
+        paragraphs: products.map((p) =>
+          copy.s.homeShortItem(
+            p.name,
+            p.tagline,
+            p.rating.overall,
+            p.pros[0] ?? copy.s.notStated,
+            p.cons[0] ?? copy.s.notStated,
+            priceSummary(p, copy),
+          ),
         ),
         facts: products.flatMap((p) => [
           `${p.name} tagline: ${p.tagline}`,
           `${p.name} overall score: ${p.rating.overall} out of 5`,
           `${p.name} strength: ${p.pros[0] ?? ""}`,
           `${p.name} weakness: ${p.cons[0] ?? ""}`,
-          priceSummary(p),
         ]),
       }),
 
-      section("Browse by the decision you are making", {
+      section(copy.h.decisions, {
         paragraphs: cases.map((u) => `${u.name}: ${u.intent}`),
-        facts: cases.map((u) => `Use case: ${u.name}: ${u.intent}`),
+        facts: cases.map((u) => `Use case ${u.slug}: ${u.intent}`),
       }),
 
-      section("How we work", {
-        paragraphs: [
-          `Every figure traces to a vendor document, every page carries the list of sources it was ` +
-            `built from and the date each was checked, and every page is signed off by a named ` +
-            `reviewer before it goes live. An automated gate additionally blocks any page that is ` +
-            `too thin, or that amounts to another page with a noun swapped. The full process, ` +
-            `including what we refuse to publish, is on the methodology page.`,
-        ],
+      section(copy.h.howWeWork, {
+        paragraphs: [copy.s.homeHowWeWork],
         facts: [
-          `Site policy: sources cited on every page`,
-          `Site policy: named human reviewer approves every page`,
-          `Site policy: thin and duplicated pages are blocked from building`,
+          "Site policy: sources cited on every page",
+          "Site policy: named human reviewer approves every page",
+          "Site policy: thin and duplicated pages are blocked from building",
         ],
       }),
     ],
-    breadcrumbs: [{ name: "Home", path: "/" }],
+    breadcrumbs: [{ name: messages.breadcrumbHome, path: `${prefix}/` }],
     related: [
-      { label: "All tools", path: "/tools", note: "The full index" },
+      { label: copy.link.allTools, path: `${prefix}/tools`, note: copy.linkNote.allTools },
       ...categories.map((c) => ({
-        label: `Best ${c.name.toLowerCase()}`,
-        path: `/best/${c.slug}`,
-        note: "Ranked, with a buying guide",
+        label: copy.link.bestCategory(c.name),
+        path: `${prefix}/best/${c.slug}`,
+        note: copy.linkNote.bestCategory,
       })),
-      { label: "How we review", path: "/methodology", note: "Sources, scoring and what we will not publish" },
+      {
+        label: copy.link.methodology,
+        path: `${prefix}/methodology`,
+        note: copy.linkNote.methodology,
+      },
     ],
     sources: [],
     bodyText: "",
@@ -409,12 +428,15 @@ function composeHome(route: Route): ComposedPage {
   };
 }
 
-function composeToolsIndex(route: Route): ComposedPage {
-  const products = allProducts();
+function composeToolsIndex(route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const products = localizedProducts(locale);
+  const messages = messagesFor(locale);
+
   const facts = products.flatMap((p) => [
     `${p.name} by ${p.vendor}`,
     `${p.name} tagline: ${p.tagline}`,
-    priceSummary(p),
     `${p.name} overall score: ${p.rating.overall} out of 5`,
     `${p.name} value score: ${p.rating.value} out of 5`,
     `${p.name} strength: ${p.pros[0] ?? ""}`,
@@ -423,142 +445,145 @@ function composeToolsIndex(route: Route): ComposedPage {
 
   return {
     route,
-    title: "All tools",
-    metaDescription:
-      `Every AI coding tool reviewed on this site, with verified pricing, real limits and a ` +
-      `score you can trace back to the reasoning behind it.`,
-    h1: "Every tool we cover",
-    lede:
-      `Sorted by overall score. Each entry links to a full review, a pricing breakdown and a list of ` +
-      `alternatives. Nothing here is ranked by what a vendor paid us.`,
+    locale,
+    title: copy.title.toolsIndex,
+    metaDescription: copy.meta.toolsIndex,
+    h1: copy.title.toolsIndex,
+    lede: copy.s.toolsIndexLede,
     sections: [
-      section("The index", {
+      section(copy.h.index, {
         paragraphs: products.map((p) => {
-          const cheapest = p.pricing.plans
-            .filter((plan) => plan.priceMonthly !== null)
-            .sort((a, b) => (a.priceMonthly as number) - (b.priceMonthly as number))[0];
-          return (
-            `${p.name} (${p.vendor}) — ${p.tagline} Scored ${p.rating.overall} out of 5 overall and ` +
-            `${p.rating.value} out of 5 for value. Strongest point: ${p.pros[0] ?? "not stated"}. ` +
-            `Biggest weakness: ${p.cons[0] ?? "not stated"}. ` +
-            `Entry price ${cheapest ? perMonth(cheapest.priceMonthly, cheapest.currency) : "not disclosed"}` +
-            `${p.pricing.freeTier ? ", free tier available" : ", no free tier"}.`
+          const entry = entryPrice(p);
+          return copy.s.toolsIndexItem(
+            p.name,
+            p.vendor,
+            p.tagline,
+            p.rating.overall,
+            p.rating.value,
+            p.pros[0] ?? copy.s.notStated,
+            p.cons[0] ?? copy.s.notStated,
+            entry ? perMonth(entry.amount, entry.currency, copy) : copy.s.notDisclosed,
+            p.pricing.freeTier,
           );
         }),
         facts,
         table: {
-          caption: "All covered products",
-          head: ["Product", "Vendor", "Overall", "Value", "Entry price", "Free tier"],
+          caption: copy.capAllCovered,
+          head: headers(copy, ["Product", "Vendor", "Overall", "Value", "Entry price", "Free tier"]),
           rows: products.map((p) => {
-            const cheapest = p.pricing.plans
-              .filter((plan) => plan.priceMonthly !== null)
-              .sort((a, b) => (a.priceMonthly as number) - (b.priceMonthly as number))[0];
+            const entry = entryPrice(p);
             return [
               p.name,
               p.vendor,
               `${p.rating.overall}/5`,
               `${p.rating.value}/5`,
-              cheapest ? perMonth(cheapest.priceMonthly, cheapest.currency) : "not disclosed",
-              p.pricing.freeTier ? "yes" : "no",
+              entry ? perMonth(entry.amount, entry.currency, copy) : copy.s.notDisclosed,
+              yesNo(p.pricing.freeTier, copy),
             ];
           }),
         },
       }),
-      section("Head-to-heads", {
-        paragraphs: allComparisons().map((c) => c.decision),
-        facts: allComparisons().map((c) => `Comparison ${c.slug}: ${c.decision}`),
+      section(copy.h.headToHead, {
+        paragraphs: localizedComparisons(locale).map((c) => c.decision),
+        facts: allComparisons().map((c) => `Comparison ${c.slug}: exists`),
       }),
     ],
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Tools", path: "/tools" },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbTools, path: `${prefix}/tools` },
     ],
-    related: products.map((p) => ({ label: p.name, path: `/tools/${p.slug}`, note: p.tagline })),
+    related: products.map((p) => ({
+      label: p.name,
+      path: `${prefix}/tools/${p.slug}`,
+      note: p.tagline,
+    })),
     sources: [],
     bodyText: "",
     facts: [],
   };
 }
 
-function composeProduct(p: Product, route: Route): ComposedPage {
+function composeProduct(p: Product, route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+  const year = new Date().getFullYear();
+
   const sections: Section[] = [
-    section("What it is", {
+    section(copy.h.whatItIs, {
       paragraphs: paragraphs(p.overview),
       facts: productIdentityFacts(p),
     }),
-    section("Who it is for", {
-      paragraphs: p.bestFor.map((line) => `Worth it if: ${line}`),
+    section(copy.h.whoFor, {
+      paragraphs: p.bestFor.map((line) => copy.s.worthItIf(line)),
       bullets: p.bestFor,
       facts: p.bestFor.map((line) => `${p.name} is a good fit when: ${line}`),
     }),
-    section("Who should look elsewhere", {
-      paragraphs: p.notFor.map((line) => `Skip it if: ${line}`),
+    section(copy.h.whoElsewhere, {
+      paragraphs: p.notFor.map((line) => copy.s.skipItIf(line)),
       bullets: p.notFor,
       facts: p.notFor.map((line) => `${p.name} is a poor fit when: ${line}`),
     }),
-    section("What it does well", {
+    section(copy.h.doesWell, {
       bullets: p.pros,
       facts: p.pros.map((pro) => `${p.name} strength: ${pro}`),
     }),
-    section("What it does not", {
+    section(copy.h.doesNot, {
       bullets: p.cons,
       facts: p.cons.map((con) => `${p.name} weakness: ${con}`),
     }),
-    section("Features", {
+    section(copy.h.features, {
       paragraphs: p.features.map((f) => `${f.name} (${f.category}): ${f.description}`),
       facts: featureFacts(p),
       table: {
-        caption: `${p.name} features`,
-        head: ["Feature", "Category", "What it does"],
+        caption: copy.capFeatures(p.name),
+        head: headers(copy, ["Feature", "Category", "What it does"]),
         rows: p.features.map((f) => [f.name, f.category, f.description]),
       },
     }),
-    section("Specifications", {
-      paragraphs: [
-        `Numbers below are taken from ${p.vendor} documentation and the published plan pages, and each ` +
-          `row cites a source at the foot of this page. Where a figure could not be confirmed it is ` +
-          `listed as not disclosed rather than estimated.`,
-      ],
+    section(copy.h.specifications, {
+      paragraphs: [copy.s.specsIntro(p.vendor)],
       facts: specFacts(p),
-      table: specTable(p),
+      table: specTable(p, copy),
     }),
-    section("Integrations", {
-      paragraphs: p.integrations.map((i) => `${i.name} (${i.kind}): ${i.status} — ${i.note}`),
+    section(copy.h.integrations, {
+      paragraphs: p.integrations.map(
+        (i) => `${i.name} (${i.kind}): ${statusLabel(i.status, copy)} — ${i.note}`,
+      ),
       facts: integrationFacts(p),
       table: {
-        caption: `${p.name} integrations`,
-        head: ["Integration", "Kind", "Support level", "Notes"],
-        rows: p.integrations.map((i) => [i.name, i.kind, i.status, i.note]),
+        caption: copy.capIntegrations(p.name),
+        head: headers(copy, ["Integration", "Kind", "Support level", "Notes"]),
+        rows: p.integrations.map((i) => [i.name, i.kind, statusLabel(i.status, copy), i.note]),
       },
     }),
-    section("Pricing summary", {
+    section(copy.h.pricingSummary, {
       paragraphs: paragraphs(p.pricing.verdict),
       facts: planFacts(p),
-      table: planTable(p),
+      table: planTable(p, copy),
     }),
-    section("How we scored it", {
+    section(copy.h.howScored, {
       paragraphs: [p.rating.rationale],
       facts: ratingFacts(p),
-      table: ratingTable(p),
+      table: ratingTable(p, copy),
     }),
-    ...faqSections(p),
+    ...faqSections(p, copy),
   ];
 
   return {
     route,
-    title: `${p.name} review (${new Date().getFullYear()}): pricing and verdict`,
-    metaDescription:
-      `${p.name} reviewed against ${p.vendor}'s own documentation. Verified pricing, real limits, ` +
-      `${p.pros.length} strengths, ${p.cons.length} weaknesses and a scored verdict.`,
-    h1: `${p.name} review`,
+    locale,
+    title: copy.title.product(p.name, year),
+    metaDescription: copy.meta.product(p.name, p.vendor, p.pros.length, p.cons.length),
+    h1: copy.title.product(p.name, year),
     lede: p.tagline,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Tools", path: "/tools" },
-      { name: p.name, path: `/tools/${p.slug}` },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbTools, path: `${prefix}/tools` },
+      { name: p.name, path: `${prefix}/tools/${p.slug}` },
     ],
-    related: relatedForProduct(p),
+    related: relatedForProduct(p, copy, prefix, locale),
     sources: p.sources,
     bodyText: "",
     facts: [],
@@ -566,12 +591,27 @@ function composeProduct(p: Product, route: Route): ComposedPage {
   };
 }
 
-function composePricing(p: Product, route: Route): ComposedPage {
+function statusLabel(status: string, copy: Copy): string {
+  if (status === "native") return copy.s.statusNative;
+  if (status === "community") return copy.s.statusCommunity;
+  return copy.s.statusNone;
+}
+
+function composePricing(p: Product, route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+  const year = new Date().getFullYear();
+
   const sections: Section[] = [
-    section("How it is priced", {
+    section(copy.h.howPriced, {
       paragraphs: [
-        `${p.name} is sold on a ${p.pricingModel.toLowerCase()} basis. ` +
-          `${p.pricing.freeTier ? `There is a free tier. ${p.pricing.freeTierNote ?? ""}`.trim() : "There is no free tier."}`,
+        copy.s.pricedHow(
+          p.name,
+          p.pricingModel,
+          p.pricing.freeTier,
+          p.pricing.freeTierNote ?? "",
+        ),
       ],
       facts: [
         `${p.name} pricing model: ${p.pricingModel}`,
@@ -579,23 +619,17 @@ function composePricing(p: Product, route: Route): ComposedPage {
         ...(p.pricing.freeTierNote ? [`${p.name} free tier terms: ${p.pricing.freeTierNote}`] : []),
       ],
     }),
-    section("Plans side by side", {
-      paragraphs: [
-        `${p.pricing.plans.length} tiers are published. The table is the vendor's own plan matrix; the ` +
-          `sections that follow break down what each one actually gets you and where the limits bite.`,
-      ],
+    section(copy.h.plansSideBySide, {
+      paragraphs: [copy.s.plansIntro(p.pricing.plans.length)],
       facts: planFacts(p),
-      table: planTable(p),
+      table: planTable(p, copy),
     }),
-    ...planSections(p),
-    section("What we think it costs in practice", {
+    ...planSections(p, copy),
+    section(copy.h.costsInPractice, {
       paragraphs: paragraphs(p.pricing.verdict),
-      facts: [
-        `${p.name} pricing verdict: ${p.pricing.verdict}`,
-        priceSummary(p),
-      ],
+      facts: [`${p.name} pricing verdict: ${p.pricing.verdict}`],
     }),
-    section("Limits worth reading before you commit", {
+    section(copy.h.limitsBeforeCommit, {
       bullets: p.pricing.plans.flatMap((plan) =>
         plan.limits.map((limit) => `${plan.name}: ${limit.label} — ${limit.value}`),
       ),
@@ -607,22 +641,29 @@ function composePricing(p: Product, route: Route): ComposedPage {
 
   return {
     route,
-    title: `${p.name} pricing (${new Date().getFullYear()}): plans and limits`,
-    metaDescription:
-      `All ${p.pricing.plans.length} ${p.name} plans with verified monthly and annual prices, ` +
-      `per-${p.pricing.plans[0]?.billingUnit ?? "seat"} billing, and the limits that decide which tier you need.`,
-    h1: `${p.name} pricing`,
-    lede: priceSummary(p) + `.`,
+    locale,
+    title: copy.title.pricing(p.name, year),
+    metaDescription: copy.meta.pricing(
+      p.pricing.plans.length,
+      p.name,
+      p.pricing.plans[0]?.billingUnit ?? "seat",
+    ),
+    h1: copy.title.pricing(p.name, year),
+    lede: `${priceSummary(p, copy)}.`,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Tools", path: "/tools" },
-      { name: p.name, path: `/tools/${p.slug}` },
-      { name: "Pricing", path: `/tools/${p.slug}/pricing` },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbTools, path: `${prefix}/tools` },
+      { name: p.name, path: `${prefix}/tools/${p.slug}` },
+      { name: copy.crumb.pricing, path: `${prefix}/tools/${p.slug}/pricing` },
     ],
     related: [
-      { label: `${p.name} review`, path: `/tools/${p.slug}`, note: "The full assessment" },
-      { label: `${p.name} alternatives`, path: `/tools/${p.slug}/alternatives`, note: "Cheaper or better fits" },
+      { label: copy.link.review(p.name), path: `${prefix}/tools/${p.slug}`, note: copy.linkNote.fullReview },
+      {
+        label: copy.link.alternatives(p.name),
+        path: `${prefix}/tools/${p.slug}/alternatives`,
+        note: copy.linkNote.cheaperOrBetter,
+      },
     ],
     sources: p.sources,
     bodyText: "",
@@ -631,47 +672,24 @@ function composePricing(p: Product, route: Route): ComposedPage {
   };
 }
 
-/** Cheapest disclosed monthly price, or null when the vendor publishes none. */
-function entryPrice(p: Product): { amount: number; currency: string } | null {
-  const disclosed = p.pricing.plans.filter((plan) => plan.priceMonthly !== null);
-  if (disclosed.length === 0) return null;
-  const cheapest = disclosed.sort(
-    (a, b) => (a.priceMonthly as number) - (b.priceMonthly as number),
-  )[0]!;
-  return { amount: cheapest.priceMonthly as number, currency: cheapest.currency };
-}
+function composeAlternatives(p: Product, route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+  const year = new Date().getFullYear();
 
-/**
- * The alternatives page is a hub, not a deep-content page.
- *
- * It exists to catch "<product> alternatives" and route the reader to the
- * head-to-head that actually answers their question. It deliberately does NOT
- * reproduce the comparison's depth, for a reason the quality gate found rather
- * than one anyone designed in: in a catalog where the products are mutual
- * competitors, every alternatives page ends up describing the same set of
- * products. Making those pages richer made them more alike, not less — three
- * pages that each detailed the other two products scored 100% template
- * similarity and tripped the near-duplicate check.
- *
- * So this page stays focal: why you would leave THIS product, a compact score
- * and price table, one short verdict per alternative, and a link out. The depth
- * lives on `/compare/<pair>`, where each page genuinely covers a different pair.
- */
-function composeAlternatives(p: Product, route: Route): ComposedPage {
+  const catalog = localizedProducts(locale);
   const alts = p.alternatives
-    .map((slug) => allProducts().find((candidate) => candidate.slug === slug))
+    .map((slug) => catalog.find((candidate) => candidate.slug === slug))
     .filter((found): found is Product => found !== undefined);
 
   const focalEntry = entryPrice(p);
 
   const sections: Section[] = [
-    section(`Why you would leave ${p.name}`, {
+    section(copy.whyLeave(p.name), {
       paragraphs: [
-        `${p.name} scores ${p.rating.overall} out of 5 overall and ${p.rating.value} out of 5 for ` +
-          `value. ${p.rating.rationale}`,
-        `The weaknesses we recorded are the only good reason to switch: ${p.cons.join("; ")}. ` +
-          `If none of those is what is blocking your team, staying is the cheaper answer — ` +
-          `every migration costs real time.`,
+        copy.s.whyLeaveRationale(p.name, p.rating.overall, p.rating.value, p.rating.rationale),
+        copy.s.whyLeaveCons(p.name, p.cons.join("; ")),
       ],
       facts: [
         `${p.name} overall score: ${p.rating.overall} out of 5`,
@@ -679,85 +697,83 @@ function composeAlternatives(p: Product, route: Route): ComposedPage {
         `${p.name} rating rationale: ${p.rating.rationale}`,
         ...p.cons.map((con) => `${p.name} weakness: ${con}`),
         `${p.name} pricing model: ${p.pricingModel}`,
-        priceSummary(p),
       ],
       bullets: p.cons,
     }),
 
-    section(`${alts.length} ${p.name} alternative${alts.length === 1 ? "" : "s"}, at a glance`, {
-      paragraphs: [
-        `Entry price is the cheapest published tier with a disclosed monthly figure. It is not what ` +
-          `a team actually pays, which depends on seat count and usage, but it is the only figure ` +
-          `comparable across vendors without a sales call. Each row links to a full head-to-head ` +
-          `against ${p.name}.`,
-      ],
+    section(copy.altsAtGlance(alts.length, p.name), {
+      paragraphs: [copy.s.entryPriceNote],
       facts: [p, ...alts].flatMap((item) => [
-        `${item.name} entry price: ${priceSummary(item)}`,
+        `${item.name} entry price: ${priceSummary(item, copy)}`,
         `${item.name} overall score: ${item.rating.overall} out of 5`,
         `${item.name} pricing model: ${item.pricingModel}`,
       ]),
       table: {
-        caption: `${p.name} and its alternatives`,
-        head: ["Product", "Overall", "Value", "Entry price", "Free tier"],
+        caption: copy.capAlts(p.name),
+        head: headers(copy, ["Product", "Overall", "Value", "Entry price", "Free tier"]),
         rows: [p, ...alts].map((item) => {
           const entry = entryPrice(item);
           return [
-            item === p ? `${item.name} (this page)` : item.name,
+            item.slug === p.slug ? copy.s.thisPage(item.name) : item.name,
             `${item.rating.overall}/5`,
             `${item.rating.value}/5`,
-            entry ? perMonth(entry.amount, entry.currency) : "not disclosed",
-            item.pricing.freeTier ? "yes" : "no",
+            entry ? perMonth(entry.amount, entry.currency, copy) : copy.s.notDisclosed,
+            yesNo(item.pricing.freeTier, copy),
           ];
         }),
       },
     }),
 
-    /*
-     * One short verdict per alternative, framed as a delta against the focal
-     * product. Kept deliberately brief — the substance is on the comparison
-     * page, and duplicating it here is what made these pages collapse into one
-     * another.
-     */
     ...alts.map((alt) => {
       const altEntry = entryPrice(alt);
-      const scoreDelta = alt.rating.overall - p.rating.overall;
+      const delta = alt.rating.overall - p.rating.overall;
       const deltaSentence =
-        scoreDelta === 0
-          ? `Scores the same as ${p.name} at ${alt.rating.overall} out of 5.`
-          : `Scores ${Math.abs(scoreDelta).toFixed(1)} ${scoreDelta > 0 ? "higher" : "lower"} than ${p.name} at ${alt.rating.overall} out of 5.`;
+        delta === 0
+          ? copy.s.deltaSame(p.name, alt.rating.overall)
+          : delta > 0
+            ? copy.s.deltaHigher(p.name, delta.toFixed(1), alt.rating.overall)
+            : copy.s.deltaLower(p.name, Math.abs(delta).toFixed(1), alt.rating.overall);
+
       const priceSentence =
         !altEntry || !focalEntry
-          ? `No comparable entry price is published for both.`
+          ? copy.s.priceNoCompare
           : altEntry.amount === focalEntry.amount
-            ? `Same entry price as ${p.name}.`
-            : `${altEntry.amount < focalEntry.amount ? "Cheaper" : "Dearer"} to start with: ` +
-              `${perMonth(altEntry.amount, altEntry.currency)} against ` +
-              `${focalEntry ? perMonth(focalEntry.amount, focalEntry.currency) : "undisclosed"}.`;
+            ? copy.s.priceSame(p.name)
+            : altEntry.amount < focalEntry.amount
+              ? copy.s.priceCheaper(
+                  perMonth(altEntry.amount, altEntry.currency, copy),
+                  perMonth(focalEntry.amount, focalEntry.currency, copy),
+                )
+              : copy.s.priceDearer(
+                  perMonth(altEntry.amount, altEntry.currency, copy),
+                  perMonth(focalEntry.amount, focalEntry.currency, copy),
+                );
 
-      return section(`${alt.name}`, {
+      return section(copy.altSection(alt.name), {
         paragraphs: [
-          `${alt.vendor}'s ${alt.name}: ${alt.tagline} ${deltaSentence} ${priceSentence} ` +
-            `The trade-off, in one line — what it gains you: ${alt.pros[0] ?? "not stated"}. ` +
-            `What it costs you: ${alt.cons[0] ?? "not stated"}.`,
+          copy.s.altItem(
+            alt.vendor,
+            alt.name,
+            alt.tagline,
+            deltaSentence,
+            priceSentence,
+            alt.pros[0] ?? copy.s.notStated,
+            alt.cons[0] ?? copy.s.notStated,
+          ),
         ],
         facts: [
           `${alt.name} vendor: ${alt.vendor}`,
           `${alt.name} tagline: ${alt.tagline}`,
           `${alt.name} overall score: ${alt.rating.overall} out of 5`,
-          `${alt.name} score delta vs ${p.name}: ${scoreDelta.toFixed(1)}`,
-          priceSummary(alt),
+          `${alt.name} score delta vs ${p.name}: ${delta.toFixed(1)}`,
           `${alt.name} top strength: ${alt.pros[0] ?? ""}`,
           `${alt.name} top weakness: ${alt.cons[0] ?? ""}`,
         ],
       });
     }),
 
-    section(`When staying with ${p.name} is the right call`, {
-      paragraphs: [
-        `${p.name} is built for ${p.bestFor[0] ?? "the use cases its vendor describes"}. ` +
-          `If that describes your team and none of the weaknesses above is biting, switching buys ` +
-          `you a migration and not much else.`,
-      ],
+    section(copy.stayingRight(p.name), {
+      paragraphs: [copy.s.stayingBody(p.name, p.bestFor[0] ?? "")],
       bullets: p.bestFor,
       facts: p.bestFor.map((line) => `${p.name} is a good fit when: ${line}`),
     }),
@@ -765,27 +781,24 @@ function composeAlternatives(p: Product, route: Route): ComposedPage {
 
   return {
     route,
-    title: `${alts.length} ${p.name} alternatives (${new Date().getFullYear()})`,
-    metaDescription:
-      `${p.name} alternatives compared on verified pricing and scored ratings, with the specific ` +
-      `weakness of ${p.name} that each one addresses.`,
-    h1: `${p.name} alternatives`,
-    lede:
-      `We cover ${alts.length} product${alts.length === 1 ? "" : "s"} that compete directly with ` +
-      `${p.name}. Each is scored on the same criteria, and the pricing below is from vendor pages.`,
+    locale,
+    title: copy.title.alternatives(alts.length, p.name, year),
+    metaDescription: copy.meta.alternatives(p.name),
+    h1: copy.title.alternatives(alts.length, p.name, year),
+    lede: copy.s.entryPriceNote,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Tools", path: "/tools" },
-      { name: p.name, path: `/tools/${p.slug}` },
-      { name: "Alternatives", path: `/tools/${p.slug}/alternatives` },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbTools, path: `${prefix}/tools` },
+      { name: p.name, path: `${prefix}/tools/${p.slug}` },
+      { name: copy.crumb.alternatives, path: `${prefix}/tools/${p.slug}/alternatives` },
     ],
     related: [
-      { label: `${p.name} review`, path: `/tools/${p.slug}` },
+      { label: copy.link.review(p.name), path: `${prefix}/tools/${p.slug}` },
       ...alts.map((alt) => ({
-        label: `${p.name} vs ${alt.name}`,
-        path: `/compare/${[p.slug, alt.slug].sort().join("-vs-")}`,
-        note: "Full head-to-head",
+        label: copy.link.versus(p.name, alt.name),
+        path: `${prefix}/compare/${[p.slug, alt.slug].sort().join("-vs-")}`,
+        note: copy.linkNote.versus,
       })),
     ],
     sources: p.sources,
@@ -795,21 +808,30 @@ function composeAlternatives(p: Product, route: Route): ComposedPage {
   };
 }
 
-function composeIntegration(p: Product, integration: NonNullable<ReturnType<typeof getIntegrationPage>>, route: Route): ComposedPage {
+function composeIntegration(
+  p: Product,
+  integration: NonNullable<ReturnType<typeof getIntegrationPage>>,
+  route: Route,
+  copy: Copy,
+): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+
   const setup = integration.setup ?? [];
   const limitations = integration.limitations ?? [];
-  const statusSentence =
-    integration.status === "native"
-      ? `${p.vendor} ships and maintains this integration directly.`
-      : integration.status === "community"
-        ? `This integration is maintained by the community rather than by ${p.vendor}, so support comes from whoever wrote it.`
-        : `${p.vendor} does not support this directly.`;
+  const lede =
+    integration.status === "none"
+      ? copy.s.integrationLedeNone(integration.note)
+      : integration.status === "native"
+        ? copy.s.integrationLedeNative(integration.note)
+        : copy.s.integrationLedeCommunity(integration.note);
 
   const sections: Section[] = [
-    section(`What the ${integration.name} integration does`, {
+    section(copy.integrationDoes(integration.name), {
       paragraphs: [
-        `${p.name} connects to ${integration.name}, which is a ${integration.kind.toLowerCase()} tool. ${integration.note}`,
-        statusSentence,
+        copy.s.integrationIntro(p.name, integration.name, integration.kind, integration.note),
+        copy.s.integrationStatus(p.vendor, integration.status),
       ],
       facts: [
         `${p.name} ${integration.name} integration status: ${integration.status}`,
@@ -817,31 +839,28 @@ function composeIntegration(p: Product, integration: NonNullable<ReturnType<type
         `${p.name} ${integration.name} detail: ${integration.note}`,
       ],
     }),
-    section("How to set it up", {
-      paragraphs: [
-        `The steps below are the shortest path we could confirm from ${p.vendor} documentation. ` +
-          `Where a step depends on your plan or workspace settings, that is called out rather than ` +
-          `glossed over.`,
-      ],
+    section(copy.h.howToSetUp, {
+      paragraphs: [copy.s.setupIntro(p.vendor)],
       bullets: setup,
       facts: setup.map((step, index) => `${p.name} ${integration.name} setup step ${index + 1}: ${step}`),
     }),
     ...(limitations.length > 0
       ? [
-          section("What it will not do", {
+          section(copy.h.willNotDo, {
             bullets: limitations,
-            facts: limitations.map(
-              (limit) => `${p.name} ${integration.name} limitation: ${limit}`,
-            ),
+            facts: limitations.map((limit) => `${p.name} ${integration.name} limitation: ${limit}`),
           }),
         ]
       : []),
-    section(`Where ${integration.name} fits with ${p.name}`, {
+    section(copy.integrationFits(integration.name, p.name), {
       paragraphs: [
-        `${p.name} is a ${p.pricingModel.toLowerCase()} product scoring ${p.rating.overall} out of 5 ` +
-          `overall. ${integration.name} support is one of ${p.integrations.length} integrations we have ` +
-          `recorded for it. If this integration is a hard requirement, check the plan you are buying: ` +
-          `access to it is not always uniform across tiers.`,
+        copy.s.integrationFits(
+          p.name,
+          p.pricingModel,
+          p.rating.overall,
+          integration.name,
+          p.integrations.length,
+        ),
       ],
       facts: [
         `${p.name} overall score: ${p.rating.overall} out of 5`,
@@ -850,35 +869,42 @@ function composeIntegration(p: Product, integration: NonNullable<ReturnType<type
         ...p.integrations.map((i) => `${p.name} supports ${i.name}: ${i.status}`),
       ],
       table: {
-        caption: `All ${p.name} integrations`,
-        head: ["Integration", "Kind", "Support"],
-        rows: p.integrations.map((i) => [i.name, i.kind, i.status]),
+        caption: copy.capAllIntegrations(p.name),
+        head: headers(copy, ["Integration", "Kind", "Support"]),
+        rows: p.integrations.map((i) => [i.name, i.kind, statusLabel(i.status, copy)]),
       },
     }),
   ];
 
   return {
     route,
-    title: `${p.name} + ${integration.name}: setup and limits`,
-    metaDescription:
-      `Does ${p.name} work with ${integration.name}? ${integration.status} support, the setup steps, ` +
-      `and the limitations we could confirm from ${p.vendor} documentation.`,
-    h1: `${p.name} ${integration.name} integration`,
-    lede: `${integration.status === "none" ? "Not supported" : integration.status === "native" ? "Natively supported" : "Community supported"} — ${integration.note}`,
+    locale,
+    title: copy.title.integration(p.name, integration.name),
+    metaDescription: copy.meta.integration(
+      p.name,
+      integration.name,
+      statusLabel(integration.status, copy),
+      p.vendor,
+    ),
+    h1: copy.title.integration(p.name, integration.name),
+    lede,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Tools", path: "/tools" },
-      { name: p.name, path: `/tools/${p.slug}` },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: messages.breadcrumbTools, path: `${prefix}/tools` },
+      { name: p.name, path: `${prefix}/tools/${p.slug}` },
       { name: integration.name, path: route.path },
     ],
     related: [
-      { label: `${p.name} review`, path: `/tools/${p.slug}` },
-      { label: `${p.name} pricing`, path: `/tools/${p.slug}/pricing` },
+      { label: copy.link.review(p.name), path: `${prefix}/tools/${p.slug}` },
+      { label: copy.link.pricing(p.name), path: `${prefix}/tools/${p.slug}/pricing` },
       ...p.integrations
         .filter((i) => i.name !== integration.name)
         .slice(0, 4)
-        .map((i) => ({ label: `${p.name} and ${i.name}`, path: `/tools/${p.slug}/integrations/${slugify(i.name)}` })),
+        .map((i) => ({
+          label: copy.link.andIntegration(p.name, i.name),
+          path: `${prefix}/tools/${p.slug}/integrations/${slugify(i.name)}`,
+        })),
     ],
     sources: p.sources,
     bodyText: "",
@@ -887,20 +913,29 @@ function composeIntegration(p: Product, integration: NonNullable<ReturnType<type
   };
 }
 
-function composeComparison(entry: Comparison, route: Route): ComposedPage {
+function composeComparison(entry: Comparison, route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+  const year = new Date().getFullYear();
+
   const [slugA, slugB] = entry.products;
-  const a = allProducts().find((p) => p.slug === slugA);
-  const b = allProducts().find((p) => p.slug === slugB);
-  if (!a || !b) throw new Error(`Comparison ${entry.slug} references a product that is not publishable`);
+  const catalog = localizedProducts(locale);
+  const a = catalog.find((p) => p.slug === slugA);
+  const b = catalog.find((p) => p.slug === slugB);
+  if (!a || !b) {
+    throw new Error(`Comparison ${entry.slug} references a product that is not publishable`);
+  }
 
   const winnerName = (winner: string) =>
-    winner === "tie" ? "Neither — this one is a tie" : (winner === a.slug ? a.name : b.name);
+    winner === "tie" ? copy.s.winnerTie : winner === a.slug ? a.name : b.name;
 
   const specLabels = [...new Set([...a.specs.map((s) => s.label), ...b.specs.map((s) => s.label)])];
-  const specValue = (p: Product, label: string) => p.specs.find((s) => s.label === label)?.value ?? "not disclosed";
+  const specValue = (p: Product, label: string) =>
+    p.specs.find((s) => s.label === label)?.value ?? copy.s.notDisclosed;
 
   const sections: Section[] = [
-    section("The decision in front of you", {
+    section(copy.h.decision, {
       paragraphs: [entry.decision, entry.summary],
       facts: [
         `Comparison decision: ${entry.decision}`,
@@ -911,97 +946,85 @@ function composeComparison(entry: Comparison, route: Route): ComposedPage {
         `${b.name} overall score: ${b.rating.overall} out of 5`,
       ],
     }),
-    section("Who wins on what", {
-      paragraphs: entry.dimensions.map(
-        (dimension) =>
-          `${dimension.name} — ${winnerName(dimension.winner)}. ${dimension.reasoning}`,
+    section(copy.h.whoWins, {
+      paragraphs: entry.dimensions.map((d) =>
+        copy.s.comparisonDimension(d.name, winnerName(d.winner), d.reasoning),
       ),
       facts: entry.dimensions.map(
-        (dimension) =>
-          `${a.name} vs ${b.name} on ${dimension.name}: ${winnerName(dimension.winner)} — ${dimension.reasoning}`,
+        (d) => `${a.slug} vs ${b.slug} on ${d.name}: winner ${d.winner} — ${d.reasoning}`,
       ),
       table: {
-        caption: "Verdict by dimension",
-        head: ["Dimension", "Winner", "Why"],
-        rows: entry.dimensions.map((dimension) => [
-          dimension.name,
-          winnerName(dimension.winner),
-          dimension.reasoning,
-        ]),
+        caption: copy.capVerdictByDimension,
+        head: headers(copy, ["Dimension", "Winner", "Why"]),
+        rows: entry.dimensions.map((d) => [d.name, winnerName(d.winner), d.reasoning]),
       },
     }),
-    section("Prices and plans", {
+    section(copy.h.pricesPlans, {
       paragraphs: [
-        `${priceSummary(a)}. ${priceSummary(b)}. The two use different pricing models — ${a.name} is ` +
-          `${a.pricingModel.toLowerCase()} while ${b.name} is ${b.pricingModel.toLowerCase()} — so the ` +
-          `monthly figures below are not the whole story and the billing unit matters as much as the number.`,
+        copy.s.comparisonPrices(
+          a.name,
+          priceSummary(a, copy),
+          b.name,
+          priceSummary(b, copy),
+          a.pricingModel,
+          b.pricingModel,
+        ),
       ],
       facts: [
-        priceSummary(a),
-        priceSummary(b),
-        `${a.name} pricing model: ${a.pricingModel}`,
-        `${b.name} pricing model: ${b.pricingModel}`,
-        ...a.pricing.plans.map((plan) => `${a.name} ${plan.name}: ${perMonth(plan.priceMonthly, plan.currency)}`),
-        ...b.pricing.plans.map((plan) => `${b.name} ${plan.name}: ${perMonth(plan.priceMonthly, plan.currency)}`),
+        `${a.slug} pricing model: ${a.pricingModel}`,
+        `${b.slug} pricing model: ${b.pricingModel}`,
+        ...planFacts(a),
+        ...planFacts(b),
       ],
       table: {
-        caption: "Plan comparison",
-        head: ["Product", "Plan", "Monthly", "Billed per", "Best for"],
-        rows: [
-          ...a.pricing.plans.map((plan) => [
-            a.name,
+        caption: copy.capPlanComparison,
+        head: headers(copy, ["Product", "Plan", "Monthly", "Billed per", "Best for"]),
+        rows: [a, b].flatMap((item) =>
+          item.pricing.plans.map((plan) => [
+            item.name,
             plan.name,
-            perMonth(plan.priceMonthly, plan.currency),
+            perMonth(plan.priceMonthly, plan.currency, copy),
             plan.billingUnit,
             plan.bestFor,
           ]),
-          ...b.pricing.plans.map((plan) => [
-            b.name,
-            plan.name,
-            perMonth(plan.priceMonthly, plan.currency),
-            plan.billingUnit,
-            plan.bestFor,
-          ]),
-        ],
+        ),
       },
     }),
-    section("Specifications side by side", {
-      paragraphs: [
-        "Every figure below is from the vendor's own documentation. A cell reading not disclosed means " +
-          "we could not confirm it, not that the capability is absent.",
-      ],
+    section(copy.h.specsSideBySide, {
+      paragraphs: [copy.s.comparisonSpecsIntro],
       facts: specLabels.flatMap((label) => [
-        `${a.name} ${label}: ${specValue(a, label)}`,
-        `${b.name} ${label}: ${specValue(b, label)}`,
+        `${a.slug} ${label}: ${specValue(a, label)}`,
+        `${b.slug} ${label}: ${specValue(b, label)}`,
       ]),
       table: {
-        caption: `${a.name} vs ${b.name} specifications`,
-        head: ["Specification", a.name, b.name],
+        caption: copy.capVsSpecs(a.name, b.name),
+        head: [copy.th["Specification"]!, a.name, b.name],
         rows: specLabels.map((label) => [label, specValue(a, label), specValue(b, label)]),
       },
     }),
-    section(`Choose ${a.name} if`, {
+    section(copy.chooseIf(a.name), {
       bullets: entry.chooseFirstIf,
-      facts: entry.chooseFirstIf.map((line) => `Choose ${a.name} when: ${line}`),
+      facts: entry.chooseFirstIf.map((line) => `Choose ${a.slug} when: ${line}`),
     }),
-    section(`Choose ${b.name} if`, {
+    section(copy.chooseIf(b.name), {
       bullets: entry.chooseSecondIf,
-      facts: entry.chooseSecondIf.map((line) => `Choose ${b.name} when: ${line}`),
+      facts: entry.chooseSecondIf.map((line) => `Choose ${b.slug} when: ${line}`),
     }),
-    section("Scores", {
-      paragraphs: [
-        `${a.name}: ${a.rating.rationale}`,
-        `${b.name}: ${b.rating.rationale}`,
+    section(copy.h.scores, {
+      paragraphs: [a.rating.rationale, b.rating.rationale],
+      facts: [
+        `${a.slug} rating rationale: ${a.rating.rationale}`,
+        `${b.slug} rating rationale: ${b.rating.rationale}`,
+        ...ratingFacts(a),
+        ...ratingFacts(b),
       ],
-      facts: [...ratingFacts(a), ...ratingFacts(b)],
       table: {
-        caption: "Score comparison",
-        head: ["Criterion", a.name, b.name],
+        caption: copy.capScoreComparison,
+        head: [copy.th["Criterion"]!, a.name, b.name],
         rows: [
-          ["Overall", String(a.rating.overall), String(b.rating.overall)],
-          ["Value for money", String(a.rating.value), String(b.rating.value)],
-          ["Ease of use", String(a.rating.easeOfUse), String(b.rating.easeOfUse)],
-          ["Support", String(a.rating.support), String(b.rating.support)],
+          [copy.th["Overall"]!, String(a.rating.overall), String(b.rating.overall)],
+          [copy.th["Value"]!, String(a.rating.value), String(b.rating.value)],
+          [copy.th["Support"]!, String(a.rating.support), String(b.rating.support)],
         ],
       },
     }),
@@ -1009,23 +1032,22 @@ function composeComparison(entry: Comparison, route: Route): ComposedPage {
 
   return {
     route,
-    title: `${a.name} vs ${b.name}: which one? (${new Date().getFullYear()})`,
-    metaDescription:
-      `${a.name} vs ${b.name} compared across ${entry.dimensions.length} dimensions with verified ` +
-      `pricing, side-by-side specs and a clear recommendation for each kind of team.`,
-    h1: `${a.name} vs ${b.name}`,
+    locale,
+    title: copy.title.comparison(a.name, b.name, year),
+    metaDescription: copy.meta.comparison(a.name, b.name, entry.dimensions.length),
+    h1: copy.title.comparison(a.name, b.name, year),
     lede: entry.decision,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Compare", path: "/" },
-      { name: `${a.name} vs ${b.name}`, path: route.path },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: copy.crumb.compare, path: `${prefix}/tools` },
+      { name: copy.link.versus(a.name, b.name), path: route.path },
     ],
     related: [
-      { label: `${a.name} review`, path: `/tools/${a.slug}` },
-      { label: `${b.name} review`, path: `/tools/${b.slug}` },
-      { label: `${a.name} pricing`, path: `/tools/${a.slug}/pricing` },
-      { label: `${b.name} pricing`, path: `/tools/${b.slug}/pricing` },
+      { label: copy.link.review(a.name), path: `${prefix}/tools/${a.slug}` },
+      { label: copy.link.review(b.name), path: `${prefix}/tools/${b.slug}` },
+      { label: copy.link.pricing(a.name), path: `${prefix}/tools/${a.slug}/pricing` },
+      { label: copy.link.pricing(b.name), path: `${prefix}/tools/${b.slug}/pricing` },
     ],
     sources: [...entry.sources, ...a.sources, ...b.sources],
     bodyText: "",
@@ -1034,43 +1056,48 @@ function composeComparison(entry: Comparison, route: Route): ComposedPage {
   };
 }
 
-function composeUseCase(entry: UseCase, route: Route): ComposedPage {
+function composeUseCase(entry: UseCase, route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+  const year = new Date().getFullYear();
+
+  const catalog = localizedProducts(locale);
   const picks = entry.picks
-    .map((pick) => ({ pick, product: allProducts().find((p) => p.slug === pick.product) }))
-    .filter((item): item is { pick: { product: string; why: string }; product: Product } => item.product !== undefined);
+    .map((pick) => ({ pick, product: catalog.find((p) => p.slug === pick.product) }))
+    .filter(
+      (item): item is { pick: { product: string; why: string }; product: Product } =>
+        item.product !== undefined,
+    );
 
   const sections: Section[] = [
-    section("What you are trying to do", {
+    section(copy.h.tryingToDo, {
       paragraphs: [entry.intent, ...paragraphs(entry.body)],
-      facts: [`Use case: ${entry.name}`, `Intent: ${entry.intent}`],
+      facts: [`Use case: ${entry.slug}`, `Intent: ${entry.intent}`],
     }),
-    section("What to judge tools on", {
+    section(copy.h.judgeOn, {
       bullets: entry.criteria,
-      facts: entry.criteria.map((criterion) => `${entry.name} criterion: ${criterion}`),
+      facts: entry.criteria.map((criterion) => `${entry.slug} criterion: ${criterion}`),
     }),
-    section("What we would use", {
-      paragraphs: picks.map(
-        ({ pick, product: p }) =>
-          `${p.name} (${p.vendor}, ${p.rating.overall}/5 overall): ${pick.why} ${priceSummary(p)}.`,
+    section(copy.h.wouldUse, {
+      paragraphs: picks.map(({ pick, product: p }) =>
+        copy.s.useCaseItem(p.name, p.vendor, p.rating.overall, pick.why, priceSummary(p, copy)),
       ),
       facts: picks.flatMap(({ pick, product: p }) => [
-        `${entry.name} pick: ${p.name} — ${pick.why}`,
+        `${entry.slug} pick: ${p.slug} — ${pick.why}`,
         `${p.name} overall score: ${p.rating.overall} out of 5`,
-        priceSummary(p),
       ]),
       table: {
-        caption: `Tools for ${entry.name}`,
-        head: ["Rank", "Tool", "Vendor", "Overall", "Entry price", "Why"],
+        caption: copy.capToolsFor(entry.name),
+        head: headers(copy, ["Rank", "Tool", "Vendor", "Overall", "Entry price", "Why"]),
         rows: picks.map(({ pick, product: p }, index) => {
-          const cheapest = p.pricing.plans
-            .filter((plan) => plan.priceMonthly !== null)
-            .sort((x, y) => (x.priceMonthly as number) - (y.priceMonthly as number))[0];
+          const entry2 = entryPrice(p);
           return [
             String(index + 1),
             p.name,
             p.vendor,
             `${p.rating.overall}/5`,
-            cheapest ? perMonth(cheapest.priceMonthly, cheapest.currency) : "not disclosed",
+            entry2 ? perMonth(entry2.amount, entry2.currency, copy) : copy.s.notDisclosed,
             pick.why,
           ];
         }),
@@ -1080,21 +1107,20 @@ function composeUseCase(entry: UseCase, route: Route): ComposedPage {
 
   return {
     route,
-    title: `Best AI tools for ${entry.name.toLowerCase()} (${new Date().getFullYear()})`,
-    metaDescription:
-      `${entry.name}: the criteria that decide it, and which of the ${picks.length} tools we cover ` +
-      `actually holds up, with verified pricing for each.`,
-    h1: `Best AI coding tools for ${entry.name.toLowerCase()}`,
+    locale,
+    title: copy.title.useCase(entry.name, year),
+    metaDescription: copy.meta.useCase(entry.name, picks.length),
+    h1: copy.title.useCase(entry.name, year),
     lede: entry.intent,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Use cases", path: "/" },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: copy.crumb.useCases, path: `${prefix}/tools` },
       { name: entry.name, path: route.path },
     ],
     related: picks.map(({ product: p }) => ({
-      label: `${p.name} review`,
-      path: `/tools/${p.slug}`,
+      label: copy.link.review(p.name),
+      path: `${prefix}/tools/${p.slug}`,
       note: p.tagline,
     })),
     sources: entry.sources,
@@ -1104,50 +1130,55 @@ function composeUseCase(entry: UseCase, route: Route): ComposedPage {
   };
 }
 
-function composeCategoryPage(entry: Category, route: Route): ComposedPage {
-  const inCategory = productsInCategory(entry.slug);
+function composeCategoryPage(entry: Category, route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+  const year = new Date().getFullYear();
+
+  const inCategory = localizedProductsInCategory(entry.slug, locale);
 
   const sections: Section[] = [
-    section("What this category covers", {
+    section(copy.h.categoryCovers, {
       paragraphs: paragraphs(entry.description),
-      facts: [`Category: ${entry.name}`, ...inCategory.map((p) => `${p.name} by ${p.vendor}`)],
+      facts: [
+        `Category: ${entry.slug}`,
+        ...inCategory.map((p) => `${p.name} is in category ${entry.slug}`),
+      ],
     }),
-    section("How to choose", {
+    section(copy.h.howToChoose, {
       paragraphs: paragraphs(entry.buyingGuide),
-      facts: [`Buying guide for ${entry.name}: ${entry.buyingGuide}`],
+      facts: [`Buying guide for ${entry.slug}: ${entry.buyingGuide}`],
     }),
-    section(`Every ${entry.name.toLowerCase()} we cover`, {
-      paragraphs: inCategory.map(
-        (p) => `${p.name} (${p.rating.overall}/5): ${p.tagline} ${priceSummary(p)}.`,
+    section(copy.everyWeCover(entry.name), {
+      paragraphs: inCategory.map((p) =>
+        copy.s.categoryItem(p.name, p.rating.overall, p.tagline, priceSummary(p, copy)),
       ),
       facts: inCategory.flatMap((p) => [
         `${p.name} overall score: ${p.rating.overall} out of 5`,
         `${p.name} tagline: ${p.tagline}`,
-        priceSummary(p),
         `${p.name} rating rationale: ${p.rating.rationale}`,
       ]),
       table: {
-        caption: `Ranked ${entry.name}`,
-        head: ["Rank", "Tool", "Vendor", "Overall", "Value", "Entry price"],
+        caption: copy.capRanked(entry.name),
+        head: headers(copy, ["Rank", "Tool", "Vendor", "Overall", "Value", "Entry price"]),
         rows: inCategory.map((p, index) => {
-          const cheapest = p.pricing.plans
-            .filter((plan) => plan.priceMonthly !== null)
-            .sort((x, y) => (x.priceMonthly as number) - (y.priceMonthly as number))[0];
+          const entry2 = entryPrice(p);
           return [
             String(index + 1),
             p.name,
             p.vendor,
             `${p.rating.overall}/5`,
             `${p.rating.value}/5`,
-            cheapest ? perMonth(cheapest.priceMonthly, cheapest.currency) : "not disclosed",
+            entry2 ? perMonth(entry2.amount, entry2.currency, copy) : copy.s.notDisclosed,
           ];
         }),
       },
     }),
-    section("Head-to-heads", {
-      bullets: allComparisons()
+    section(copy.h.headToHead, {
+      bullets: localizedComparisons(locale)
         .filter((c) => c.products.every((slug) => inCategory.some((p) => p.slug === slug)))
-        .map((c) => `${c.slug.replaceAll("-", " ")} — ${c.decision}`),
+        .map((c) => c.decision),
       facts: allComparisons()
         .filter((c) => c.products.every((slug) => inCategory.some((p) => p.slug === slug)))
         .map((c) => `Comparison ${c.slug}: ${c.decision}`),
@@ -1156,18 +1187,20 @@ function composeCategoryPage(entry: Category, route: Route): ComposedPage {
 
   return {
     route,
-    title: `Best ${entry.name.toLowerCase()} (${new Date().getFullYear()})`,
-    metaDescription:
-      `${inCategory.length} ${entry.name.toLowerCase()} ranked on verified pricing, real limits and ` +
-      `scored criteria — plus a buying guide for picking between the three shapes of tool.`,
-    h1: `Best ${entry.name.toLowerCase()}`,
-    lede: `We cover ${inCategory.length} ${entry.name.toLowerCase()}, scored on the same criteria and priced from vendor pages.`,
+    locale,
+    title: copy.title.category(entry.name, year),
+    metaDescription: copy.meta.category(inCategory.length, entry.name),
+    h1: copy.title.category(entry.name, year),
+    lede: copy.s.toolsIndexLede,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
       { name: entry.name, path: route.path },
     ],
-    related: inCategory.map((p) => ({ label: `${p.name} review`, path: `/tools/${p.slug}` })),
+    related: inCategory.map((p) => ({
+      label: copy.link.review(p.name),
+      path: `${prefix}/tools/${p.slug}`,
+    })),
     sources: entry.sources,
     bodyText: "",
     facts: [],
@@ -1175,30 +1208,34 @@ function composeCategoryPage(entry: Category, route: Route): ComposedPage {
   };
 }
 
-function composeQuestionPage(entry: Question, route: Route): ComposedPage {
+function composeQuestionPage(entry: Question, route: Route, copy: Copy): ComposedPage {
+  const locale = localeOf(route);
+  const prefix = prefixFor(locale);
+  const messages = messagesFor(locale);
+
+  const catalog = localizedProducts(locale);
   const referenced = entry.products
-    .map((slug) => allProducts().find((p) => p.slug === slug))
+    .map((slug) => catalog.find((p) => p.slug === slug))
     .filter((found): found is Product => found !== undefined);
 
   const sections: Section[] = [
-    section("Short answer", {
+    section(copy.h.shortAnswer, {
       paragraphs: [entry.shortAnswer],
-      facts: [`Question: ${entry.question}`, `Short answer: ${entry.shortAnswer}`],
+      facts: [`Question ${entry.slug}: ${entry.shortAnswer}`],
     }),
-    section("In detail", {
+    section(copy.h.inDetail, {
       paragraphs: paragraphs(entry.body),
-      facts: [`Full answer to ${entry.question}: ${entry.body}`],
+      facts: [`Full answer to ${entry.slug}: ${entry.body}`],
     }),
     ...(referenced.length > 0
       ? [
-          section("Tools this applies to", {
-            paragraphs: referenced.map(
-              (p) => `${p.name} (${p.vendor}): ${p.tagline} ${priceSummary(p)}.`,
+          section(copy.h.toolsAppliesTo, {
+            paragraphs: referenced.map((p) =>
+              copy.s.questionItem(p.name, p.vendor, p.tagline, priceSummary(p, copy)),
             ),
             facts: referenced.flatMap((p) => [
               `${p.name} vendor: ${p.vendor}`,
               `${p.name} tagline: ${p.tagline}`,
-              priceSummary(p),
               `${p.name} overall score: ${p.rating.overall} out of 5`,
             ]),
           }),
@@ -1208,17 +1245,21 @@ function composeQuestionPage(entry: Question, route: Route): ComposedPage {
 
   return {
     route,
-    title: entry.question,
+    locale,
+    title: copy.title.question(entry.question),
     metaDescription: entry.shortAnswer,
     h1: entry.question,
     lede: entry.shortAnswer,
     sections,
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Questions", path: "/" },
+      { name: messages.breadcrumbHome, path: `${prefix}/` },
+      { name: copy.crumb.questions, path: `${prefix}/tools` },
       { name: entry.question, path: route.path },
     ],
-    related: referenced.map((p) => ({ label: `${p.name} review`, path: `/tools/${p.slug}` })),
+    related: referenced.map((p) => ({
+      label: copy.link.review(p.name),
+      path: `${prefix}/tools/${p.slug}`,
+    })),
     sources: entry.sources,
     bodyText: "",
     facts: [],
@@ -1230,9 +1271,9 @@ function composeQuestionPage(entry: Question, route: Route): ComposedPage {
 // Dispatcher
 // ---------------------------------------------------------------------------
 
-function finalize(page: Omit<ComposedPage, "bodyText" | "facts">): ComposedPage {
+function finalize(page: Omit<ComposedPage, "bodyText" | "facts">, facts: string[]): ComposedPage {
   const parts: string[] = [page.h1, page.lede];
-  const facts: string[] = [];
+  const collected: string[] = [];
 
   for (const part of page.sections) {
     parts.push(part.heading, ...part.paragraphs);
@@ -1240,71 +1281,65 @@ function finalize(page: Omit<ComposedPage, "bodyText" | "facts">): ComposedPage 
     if (part.table) {
       parts.push(part.table.caption ?? "", ...part.table.head, ...part.table.rows.flat());
     }
-    facts.push(...part.facts);
+    collected.push(...part.facts);
   }
 
   return {
     ...page,
+    facts: [...collected, ...facts],
     bodyText: parts.filter((part) => part.length > 0).join("\n"),
-    facts,
   };
 }
 
 /**
- * Compose the page for a route.
+ * Compose the page for a route, in the route's locale.
  *
- * Returns `undefined` when the route's backing record is not publishable. This
- * should not happen for routes from `publishableRoutes`, and the caller in the
- * route layer turns it into a 404 — which is the correct outcome, because an
- * unapproved page must not render at all.
+ * Returns `undefined` when the route's backing record is not publishable or not
+ * translated. Callers turn that into a 404, which is the correct outcome: an
+ * unapproved or half-translated page must not render at all.
  */
 export function composePage(route: Route): ComposedPage | undefined {
-  const archetype: Archetype = route.archetype;
+  const locale = route.locale;
+  const copy = COPY[locale];
   const [slug] = route.entities;
+  const last = route.path.split("/").pop() ?? "";
 
-  switch (archetype) {
+  const productPage = (build: (p: Product) => Omit<ComposedPage, "bodyText" | "facts">) => {
+    const p = slug ? localizedProduct(slug, locale) : undefined;
+    return p ? finalize(build(p), []) : undefined;
+  };
+
+  switch (route.archetype) {
     case "home":
-      return finalize(composeHome(route));
+      return finalize(composeHome(route, copy), []);
     case "tools-index":
-      return finalize(composeToolsIndex(route));
-
-    case "product": {
-      const p = slug ? getProduct(slug) : undefined;
-      return p ? finalize(composeProduct(p, route)) : undefined;
-    }
-    case "pricing": {
-      const p = slug ? getProduct(slug) : undefined;
-      return p ? finalize(composePricing(p, route)) : undefined;
-    }
-    case "alternatives": {
-      const p = slug ? getProduct(slug) : undefined;
-      return p ? finalize(composeAlternatives(p, route)) : undefined;
-    }
+      return finalize(composeToolsIndex(route, copy), []);
+    case "product":
+      return productPage((p) => composeProduct(p, route, copy));
+    case "pricing":
+      return productPage((p) => composePricing(p, route, copy));
+    case "alternatives":
+      return productPage((p) => composeAlternatives(p, route, copy));
     case "integration": {
-      const p = slug ? getProduct(slug) : undefined;
-      const integrationSlug = route.path.split("/").pop();
-      const integration = p && integrationSlug ? getIntegrationPage(p, integrationSlug) : undefined;
-      return p && integration ? finalize(composeIntegration(p, integration, route)) : undefined;
+      const p = slug ? localizedProduct(slug, locale) : undefined;
+      const integration = p ? getIntegrationPage(p, last) : undefined;
+      return p && integration ? finalize(composeIntegration(p, integration, route, copy), []) : undefined;
     }
     case "comparison": {
-      const entry = route.path.split("/").pop();
-      const found = entry ? getComparison(entry) : undefined;
-      return found ? finalize(composeComparison(found, route)) : undefined;
+      const entry = localizedComparison(last, locale);
+      return entry ? finalize(composeComparison(entry, route, copy), []) : undefined;
     }
     case "use-case": {
-      const entry = route.path.split("/").pop();
-      const found = entry ? getUseCase(entry) : undefined;
-      return found ? finalize(composeUseCase(found, route)) : undefined;
+      const entry = localizedUseCase(last, locale);
+      return entry ? finalize(composeUseCase(entry, route, copy), []) : undefined;
     }
     case "category": {
-      const entry = route.path.split("/").pop();
-      const found = entry ? getCategory(entry) : undefined;
-      return found ? finalize(composeCategoryPage(found, route)) : undefined;
+      const entry = localizedCategory(last, locale);
+      return entry ? finalize(composeCategoryPage(entry, route, copy), []) : undefined;
     }
     case "question": {
-      const entry = route.path.split("/").pop();
-      const found = entry ? getQuestion(entry) : undefined;
-      return found ? finalize(composeQuestionPage(found, route)) : undefined;
+      const entry = localizedQuestion(last, locale);
+      return entry ? finalize(composeQuestionPage(entry, route, copy), []) : undefined;
     }
     default:
       return undefined;

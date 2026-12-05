@@ -19,6 +19,7 @@ export {
   type SimilarityOptions,
 } from "./similarity.ts";
 export { findPlaceholders, type PlaceholderHit } from "./placeholders.ts";
+export { cjkRatio, localeConsistency, type LocaleConsistencyResult } from "./locale.ts";
 export {
   formatQualityReport,
   runQualityChecks,

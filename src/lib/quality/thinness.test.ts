@@ -20,6 +20,23 @@ describe("countWords", () => {
   it("returns zero for whitespace", () => {
     expect(countWords("   \n\t ")).toBe(0);
   });
+
+  // Chinese has no spaces, so whitespace splitting counts a whole paragraph as
+  // one word and every Chinese page looks thin — or, with a lowered floor, no
+  // floor is enforceable at all.
+  it("counts Chinese by segmented words, not by whitespace runs", () => {
+    const words = countWords("在终端里运行，可以直接读写你的代码仓库");
+    expect(words).toBeGreaterThan(4);
+  });
+
+  it("counts a mixed Chinese and Latin sentence without losing either half", () => {
+    const words = countWords("Claude Code 在终端里运行，支持 VS Code 和 JetBrains");
+    expect(words).toBeGreaterThan(8);
+  });
+
+  it("counts English exactly as before", () => {
+    expect(countWords("one two three")).toBe(3);
+  });
 });
 
 describe("assessThinness", () => {

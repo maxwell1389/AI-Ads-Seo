@@ -42,6 +42,85 @@ describe("normalizeTokens", () => {
   });
 });
 
+/*
+ * CJK coverage. Without a segmenter, Chinese prose arrives as one token per run
+ * of characters, so two unrelated sentences share nothing and the near-duplicate
+ * check reports 0 for everything — a gate that passes silently rather than one
+ * that fails loudly.
+ */
+describe("normalizeTokens with Chinese", () => {
+  it("segments a sentence into words rather than one run of characters", () => {
+    const tokens = normalizeTokens("在终端里运行，可以直接读写代码仓库");
+    expect(tokens.length).toBeGreaterThan(4);
+    expect(tokens).toContain("终端");
+    expect(tokens).toContain("仓库");
+  });
+
+  it("drops Chinese function words, which every template shares", () => {
+    expect(normalizeTokens("这是一个可以直接使用的工具")).not.toContain("这是");
+    expect(normalizeTokens("这是一个可以直接使用的工具")).toContain("工具");
+  });
+
+  // Negation carries the entire meaning in Chinese — 支持 and 不支持 are
+  // opposite facts one character apart. Treating 不 as a function word would
+  // make a page that flips a claim look identical to the original.
+  it("keeps negation as content, unlike the English stopword list", () => {
+    expect(normalizeTokens("不支持 Neovim")).toContain("不");
+    expect(normalizeTokens("没有本地部署方案")).toContain("没有");
+  });
+
+  it("handles mixed Chinese and Latin text", () => {
+    const tokens = normalizeTokens("Claude Code 在终端里运行");
+    expect(tokens).toContain("claude");
+    expect(tokens).toContain("终端");
+  });
+
+  it("keeps digits and units so prices stay distinguishable", () => {
+    const tokens = normalizeTokens("每个座位每月 20 美元，上下文 200k token");
+    expect(tokens).toContain("20");
+    expect(tokens).toContain("200k");
+  });
+});
+
+describe("findNearDuplicates with Chinese", () => {
+  // One mould, one noun swapped — the same doorway-page pattern as the English
+  // fixture above, and the reason the CJK path cannot be skipped.
+  const zhCloned = (brand: string) =>
+    `${brand} 是一款优秀的编程工具，提供免费试用，很多人想知道它是否值得购买，` +
+    `本文覆盖它的价格、功能和客户支持情况。`;
+
+  const zhDistinctA =
+    "按座位收费，每月二十美元，上下文窗口二十万 token，提供 JetBrains 插件但不支持 Neovim。";
+  const zhDistinctB =
+    "完全不按座位收费，预付费额度永不过期，编辑器只能跑在浏览器里所以什么都不用装。";
+
+  it("flags two Chinese pages that differ only by a swapped brand name", () => {
+    const dupes = findNearDuplicates([
+      { id: "/zh/tools/jia", bodyText: zhCloned("甲工具") },
+      { id: "/zh/tools/yi", bodyText: zhCloned("乙工具") },
+    ]);
+    expect(dupes).toHaveLength(1);
+    expect(dupes[0]!.similarity).toBeGreaterThan(0.7);
+  });
+
+  it("passes Chinese pages that genuinely say different things", () => {
+    expect(
+      findNearDuplicates([
+        { id: "/zh/tools/jia", bodyText: zhDistinctA },
+        { id: "/zh/tools/yi", bodyText: zhDistinctB },
+      ]),
+    ).toEqual([]);
+  });
+
+  it("still flags English clones after the CJK branch was added", () => {
+    const dupes = findNearDuplicates([
+      { id: "/tools/acme", bodyText: cloned("Acme") },
+      { id: "/tools/globex", bodyText: cloned("Globex") },
+    ]);
+    expect(dupes).toHaveLength(1);
+  });
+});
+
 describe("shingles", () => {
   it("returns the token set when k is 1", () => {
     expect([...shingles("alpha beta alpha", 1)]).toEqual(["alpha", "beta"]);

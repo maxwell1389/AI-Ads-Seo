@@ -59,6 +59,7 @@ function thresholds(): QualityThresholds {
     minFacts: config.quality.minFacts,
     duplicateThreshold: config.quality.duplicateThreshold,
     maxTemplateRatio: config.quality.maxTemplateRatio,
+    minCjkRatio: config.quality.minCjkRatio,
     overrides: config.quality.overrides,
   };
 }
@@ -129,6 +130,7 @@ function runGate(verbose = false): boolean {
       route: { path: route.path, archetype: route.archetype },
       bodyText: page.bodyText,
       facts: page.facts,
+      locale: route.locale,
     })),
     thresholds: limits,
   });
@@ -264,6 +266,7 @@ function preview(record: RecordFile) {
       route: { path: route.path, archetype: route.archetype },
       bodyText: page.bodyText,
       facts: page.facts,
+      locale: route.locale,
     })),
     thresholds: limits,
   });

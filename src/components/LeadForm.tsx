@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { COPY } from "@/lib/content-copy";
+import type { Locale } from "@/lib/i18n";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -11,8 +13,12 @@ type Status = "idle" | "sending" | "done" | "error";
  * at. Keeping the destination in an env var rather than a database means the
  * site stays a pure static build on Vercel's free tier and the operator can
  * route leads to email, Slack, Feishu or a CRM without a redeploy.
+ *
+ * All copy comes from `content-copy.ts`. A client component importing that
+ * module is safe — it is pure data with no filesystem access, unlike the store.
  */
-export function LeadForm({ source }: { source: string }) {
+export function LeadForm({ source, locale }: { source: string; locale: Locale }) {
+  const f = COPY[locale].form;
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
@@ -30,76 +36,74 @@ export function LeadForm({ source }: { source: string }) {
           email: String(form.get("email") ?? ""),
           context: String(form.get("context") ?? ""),
           teamSize: String(form.get("teamSize") ?? ""),
+          locale,
           source,
         }),
       });
 
       if (!response.ok) {
         const body = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(body?.error ?? `Request failed with ${response.status}`);
+        throw new Error(body?.error ?? f.errorFallback);
       }
 
       setStatus("done");
       event.currentTarget.reset();
     } catch (error) {
       setStatus("error");
-      setMessage(error instanceof Error ? error.message : "Something went wrong. Try again.");
+      setMessage(error instanceof Error ? error.message : f.errorFallback);
     }
   }
 
   if (status === "done") {
     return (
       <div className="rounded-lg border border-accent/40 bg-accent-soft p-5 text-sm text-ink-soft">
-        Thanks — that is in. You will get one email when the pack is ready, and nothing else.
+        {f.done}
       </div>
     );
   }
 
   return (
     <form onSubmit={onSubmit} className="rounded-lg border border-rule bg-paper-raised p-5">
-      <h2 className="font-serif text-lg text-ink">Request the evaluation pack</h2>
-      <p className="mt-1 text-sm text-ink-muted">
-        The comparison spreadsheet, the pricing worksheets, and a re-run of this research when a
-        vendor changes terms. No newsletter, no sequence.
-      </p>
+      <h2 className="font-serif text-lg text-ink">{f.heading}</h2>
+      <p className="mt-1 text-sm text-ink-muted">{f.body}</p>
 
       <div className="mt-4 space-y-3">
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-ink">Work email</span>
+          <span className="mb-1 block font-medium text-ink">{f.emailLabel}</span>
           <input
             required
             type="email"
             name="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder={f.emailPlaceholder}
             className="w-full rounded-md border border-rule bg-paper px-3 py-2 text-ink placeholder:text-ink-muted"
           />
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-ink">What are you evaluating?</span>
+          <span className="mb-1 block font-medium text-ink">{f.contextLabel}</span>
           <input
             name="context"
-            placeholder="e.g. replacing our Copilot seats for a team of 12"
+            placeholder={f.contextPlaceholder}
             className="w-full rounded-md border border-rule bg-paper px-3 py-2 text-ink placeholder:text-ink-muted"
           />
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-ink">Team size</span>
+          <span className="mb-1 block font-medium text-ink">{f.teamLabel}</span>
           <select
             name="teamSize"
             defaultValue=""
             className="w-full rounded-md border border-rule bg-paper px-3 py-2 text-ink"
           >
             <option value="" disabled>
-              Select
+              {f.teamPlaceholder}
             </option>
-            <option value="1">Just me</option>
-            <option value="2-10">2–10</option>
-            <option value="11-50">11–50</option>
-            <option value="51-200">51–200</option>
-            <option value="200+">200+</option>
+            {["1", "2-10", "11-50", "51-200", "200+"].map((value, index) => (
+              <option key={value} value={value}>
+                {f.teamOptions[index]}
+              </option>
+            ))}
           </select>
         </label>
       </div>
@@ -115,12 +119,10 @@ export function LeadForm({ source }: { source: string }) {
         disabled={status === "sending"}
         className="mt-4 w-full rounded-md bg-accent px-4 py-2 text-sm font-medium text-paper-raised hover:opacity-90 disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Request the pack"}
+        {status === "sending" ? f.sending : f.submit}
       </button>
 
-      <p className="mt-3 text-xs text-ink-muted">
-        Stored so we can send you the pack. Not sold, not added to a mailing list.
-      </p>
+      <p className="mt-3 text-xs text-ink-muted">{f.privacy}</p>
     </form>
   );
 }

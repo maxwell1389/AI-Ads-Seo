@@ -17,11 +17,12 @@
  * dominate the ratio in both directions. The same clone pair now scores
  * 15/17 = 0.88, and two pages that genuinely say different things score 0.03.
  *
- * Known limit: tokenisation splits on non-alphanumerics, so CJK text arrives
- * as one token per run of characters rather than per word. Chinese or Japanese
- * content needs a segmenter plugged into `normalizeTokens` before these ratios
- * mean anything.
+ * CJK is handled by ICU word segmentation in `cjk.ts`, because splitting on
+ * non-alphanumerics turns a whole Chinese clause into one token and would make
+ * every ratio here read as zero.
  */
+
+import { CJK_STOPWORDS, containsCjk, segmentCjk } from "./cjk.ts";
 
 export interface SiblingPage {
   /** Stable identifier — usually the route path — used in diagnostics. */
@@ -59,8 +60,23 @@ const STOPWORDS = new Set([
   "a",
 ]);
 
-/** Lowercased, punctuation-split, stopword-filtered, single characters dropped. */
+/**
+ * Lowercased, stopword-filtered content tokens.
+ *
+ * Two paths: ICU word segmentation for text containing CJK, punctuation
+ * splitting otherwise. Single-character tokens are kept only when they are CJK,
+ * since 不 and 万 are words while a stray Latin "a" is noise. See `cjk.ts` for
+ * why the split is necessary and why negation is not a stopword there.
+ */
 export function normalizeTokens(text: string): string[] {
+  if (containsCjk(text)) {
+    return segmentCjk(text).filter(
+      (token) =>
+        !CJK_STOPWORDS.has(token) &&
+        !STOPWORDS.has(token) &&
+        (token.length >= 2 || containsCjk(token)),
+    );
+  }
   return text
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)

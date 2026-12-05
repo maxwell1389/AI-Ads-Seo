@@ -98,12 +98,14 @@ const report = runQualityChecks({
     route: { path: route.path, archetype: route.archetype },
     bodyText: page.bodyText,
     facts: page.facts,
+    locale: route.locale,
   })),
   thresholds: {
     minWords: config.quality.minWords,
     minFacts: config.quality.minFacts,
     duplicateThreshold: config.quality.duplicateThreshold,
     maxTemplateRatio: config.quality.maxTemplateRatio,
+    minCjkRatio: config.quality.minCjkRatio,
     overrides: config.quality.overrides,
   },
 });

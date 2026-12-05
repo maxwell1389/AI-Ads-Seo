@@ -217,6 +217,233 @@
   "alternatives": ["claude-code", "cursor"],
   "useCases": [],
 
+  "locales": {
+    "zh": {
+      "tagline": "GitHub Copilot：AI 编码助手，提供行内补全、聊天、IDE 智能体模式与云端编码智能体，覆盖 VS Code、JetBrains、Xcode 及 github.com。",
+      "overview": "GitHub Copilot 于 2021 年 6 月以 VS Code 技术预览的形式首次公布，如今已扩展为四种形态：行内补全、聊天、编辑器内的智能体模式，以及异步的云端智能体——后者接手一个 GitHub issue，在云环境中完成修改，再开出拉取请求供人评审。它的结构性优势是分发：Copilot 原生运行于 VS Code、Visual Studio、JetBrains 全家桶、Eclipse、Xcode 和 Neovim，另有 github.com、GitHub Mobile、GitHub Desktop、CLI 和独立的 Copilot 应用，采用它不需要任何人更换编辑器。计费体系在 2026 年 6 月 1 日发生大改：GitHub 用按用量计价的 GitHub AI Credits（AI 积分）取代了旧的高级请求（premium requests）——旧体系按交互次数计费并乘以模型系数，新体系则按所选模型实际消耗的 token 计量，积分与美元用量一一对应。代码补全和后续编辑建议不消耗积分，付费套餐下无限量；聊天、智能体、代码评审和 CLI 按积分计量。个人套餐捆绑固定的基础额度加可浮动的弹性额度；Business 与 Enterprise 按人均额度在计费实体层面池化共享，超出部分在管理员设定的预算内按积分单价计费。隐私立场因档位而异且常被误解：个人套餐下，GitHub 可能使用提示词、建议和代码片段训练其模型，除非你在设置中主动退出；GitHub 声明不会用 Business 与 Enterprise 的客户数据训练 AI 模型。Copilot 目前不提供 GitHub Enterprise Server 版本。",
+      "bestFor": [
+        "已使用 GitHub SaaS 或 GitHub Enterprise Cloud、希望 AI 能力直接接入现有 issue、拉取请求与代码评审流程的团队。",
+        "想要无限量行内补全、入门价格低，并愿意留意智能体会话积分消耗的个人开发者。",
+        "开发者编辑器组合多样的组织——Copilot 原生覆盖 VS Code、Visual Studio、JetBrains、Eclipse、Xcode 与 Neovim，无人需要更换 IDE。",
+        "需要通过合同条款把自己代码排除在模型训练之外、并在 Business 或 Enterprise 档位下获得这一保证的买家。"
+      ],
+      "notFor": [
+        "运行 GitHub Enterprise Server 的公司——按 GitHub 官方套餐文档，Copilot 目前不可用于该环境。",
+        "需要无论用量多少都保持固定、可预测账单的买家——聊天、智能体与 CLI 调用按积分计量，超额会消耗美元预算。",
+        "持续跑多文件智能体任务的重度终端用户：Pro 档的月度积分可能很快耗尽，而单个席位向更高档位升级的价格台阶偏陡。"
+      ],
+      "pros": [
+        "原生支持的编辑器数量多于任何同类产品：VS Code、Visual Studio、JetBrains、Eclipse、Xcode 和 Neovim。",
+        "所有付费套餐的代码补全与后续编辑建议均无限量，且不消耗任何 AI 积分。",
+        "Business 与 Enterprise 数据被排除在模型训练之外，并提供组织策略、审计日志与内容排除。",
+        "云端智能体可以把指派给它的一个 issue 直接变成一条分支和一个待评审的拉取请求，全程无需离开 GitHub。",
+        "超额用量按固定积分单价计费，预算对用户可见，并在多级消耗阈值触发告警。"
+      ],
+      "cons": [
+        "2026 年 6 月 1 日，高级请求被按 token 计量的 AI 积分取代，且额度中的弹性部分被明确说明会随时间浮动。",
+        "Neovim 只支持补全：按 GitHub 的功能矩阵，聊天、智能体模式和 MCP 在其中均不可用。",
+        "模型访问按档位分层：Free 与 Student 只有自动模型选择，高级模型需要 Pro+ 或 Max。",
+        "Free 套餐的补全次数设有月度上限，且 GitHub 并未公布 Free 套餐的 AI 积分额度数字。"
+      ],
+      "pricingVerdict": "目录价只是入场费：Pro 档买到的除了无限量补全，还有一份对轻度聊天用户够用、但拿前沿模型天天跑智能体很快就会见底的积分额度。重度个人用户应拿 Pro+ 或 Max 对照自己真实的 token 消耗重新测算，或者刻意选用便宜得多的模型——付费套餐下使用自动模型选择带有模型费用折扣。组织应按人均池化额度与超额积分单价建立用量模型，再由管理员设定预算，因为这套计量体系 2026 年 6 月才上线，历史人均成本已无法预测新规则下的账单。",
+      "ratingRationale": "没有给更高的分：没有别的产品能原生横跨六款编辑器加 github.com，而 Pro 的入门价是全品类里最有竞争力的入场券之一。但被以下几点拖住：2026 年 6 月的重新计量打破了账单可预测性；Pro 的积分额度对智能体重度使用偏薄；模型访问按档位受限；Neovim 只有补全；个人套餐只有社区支持。",
+      "terms": {
+        "Per-seat subscription plus usage-metered GitHub AI Credits (1 credit = $0.01 USD)": "按席位订阅 + 按用量计费的 GitHub AI Credits（AI 积分）（1 积分 = $0.01 美元）",
+        "Copilot Free: $0, 2,000 completions per month, an unpublished allowance of AI credits, entry-level models via auto selection only, no Copilot in the cloud.": "Copilot Free：$0，每月 2,000 次补全，包含一份额度数字未公布的 AI 积分，只能通过自动选择使用入门级模型，不含云端 Copilot。",
+        "Individual plan pricing": "个人套餐定价",
+        "Free $0; Pro $10; Pro+ $39; Max $100 — USD per user per month (monthly pricing published; annual terms not shown on the fetched pages)": "Free $0；Pro $10；Pro+ $39；Max $100——每用户每月（美元计价）；仅公布月付价格，所抓取页面未显示年付条款",
+        "Organisation plan pricing": "组织套餐定价",
+        "Business $19 per granted seat per month; Enterprise $39 per granted seat per month; Copilot Standalone $10 per user per month or $0 with a GitHub Enterprise Cloud license": "Business 每个已授权席位每月 $19；Enterprise 每个已授权席位每月 $39；Copilot Standalone 每用户每月 $10，已持有 GitHub Enterprise Cloud 许可则为 $0",
+        "Metering unit": "计量单位",
+        "GitHub AI Credits; 1 credit = $0.01 USD; token-priced per model, with published per-million-token rate tables": "GitHub AI Credits（AI 积分）；1 积分 = $0.01 美元；按各模型的 token 消耗定价，官方公布每百万 token 的费率表",
+        "Included credits (base + flex)": "所含积分（基础额度 + 弹性额度）",
+        "Pro 1,000+500; Pro+ 3,900+3,100; Max 10,000+10,000 per month. Business 1,900 and Enterprise 3,900 per user, pooled": "Pro 每月 1,000+500；Pro+ 3,900+3,100；Max 10,000+10,000。Business 人均 1,900、Enterprise 人均 3,900，池化共享",
+        "Not metered": "不计量项目",
+        "Code completions and next edit suggestions are unlimited on paid plans and consume no credits": "付费套餐下，代码补全与后续编辑建议无限量，且不消耗积分",
+        "Overage": "超额计费",
+        "Individuals set a USD budget drawn down at $0.01/credit; organizations are billed $0.01/credit beyond the pool unless admins block it": "个人用户设定美元预算，按 $0.01/积分扣减；组织超出池化额度的部分按 $0.01/积分计费，除非管理员禁止超额",
+        "Model catalog": "模型目录",
+        "Claude (Haiku, Sonnet, Opus, Fable), Gemini, GPT-5.x/GPT-6.x including Codex variants, Grok, Kimi K3, MAI Code — availability gated by plan tier": "Claude（Haiku、Sonnet、Opus、Fable）、Gemini、GPT-5.x/GPT-6.x（含 Codex 变体）、Grok、Kimi K3、MAI Code——可用性按套餐档位分层",
+        "Context handling": "上下文处理",
+        "GitHub publishes long-context rate tiers starting above 100K-272K input tokens depending on model; it does not publish one Copilot-wide context window": "GitHub 公布了长上下文费率档位，视模型不同，从输入超过 100K-272K token 起加价；但未公布统一的 Copilot 整体上下文窗口",
+        "Surfaces": "可用入口",
+        "VS Code, Visual Studio, JetBrains IDEs, Eclipse, Xcode, Neovim/Vim, Zed, github.com, GitHub Mobile, GitHub Desktop, CLI, Copilot app, Copilot SDK": "VS Code、Visual Studio、JetBrains IDE、Eclipse、Xcode、Neovim/Vim、Zed、github.com、GitHub Mobile、GitHub Desktop、CLI、Copilot 应用、Copilot SDK",
+        "Training-data posture": "训练数据立场",
+        "Individual plans: interaction data may train models unless opted out. Business/Enterprise: GitHub states customer data is not used to train models": "个人套餐：交互数据可能被用于训练模型，除非主动退出。Business/Enterprise：GitHub 声明不会使用客户数据训练模型",
+        "Launched": "发布",
+        "Technical preview announced 2021-06-29 on the GitHub blog": "2021-06-29 在 GitHub 博客公布技术预览",
+        "Plans": "套餐",
+        "Billing": "计费",
+        "Models": "模型",
+        "Platforms": "平台",
+        "Privacy": "隐私",
+        "History": "历史",
+        "user / month": "每用户/月",
+        "verified student / month": "每认证学生/月",
+        "granted seat / month": "每已授权席位/月",
+        "user / month (standalone); $0 for users already licensed on GitHub Enterprise Cloud": "每用户/月（独立订阅）；已持有 GitHub Enterprise Cloud 许可的用户为 $0",
+        "Trying Copilot before paying; GitHub says no credit card is required.": "付费前先试用 Copilot；GitHub 表示无需绑定信用卡。",
+        "Verified students; includes unlimited code completions versus the Free plan.": "通过认证的学生；相比 Free 套餐包含无限量代码补全。",
+        "Everyday individual use; also free for verified students, teachers and maintainers of popular open source projects.": "日常个人使用；对认证学生、教师及热门开源项目维护者免费。",
+        "Individuals running premium models and agents regularly; about 4x the included usage of Pro.": "经常使用高级模型和智能体的个人；所含用量约为 Pro 的 4 倍。",
+        "Sustained, high-volume individual agent work; GitHub's highest personal allowance.": "持续、大流量的个人智能体工作；GitHub 个人档位中最高的额度。",
+        "Organisations needing central policy control and exclusion of their data from model training.": "需要集中策略管控、并希望自身数据被排除在模型训练之外的组织。",
+        "Enterprises on GitHub Enterprise Cloud wanting the largest pooled allowance and priority model access.": "运行在 GitHub Enterprise Cloud 上、想要最大池化额度与优先模型访问的企业。",
+        "Eligible enterprises that prefer pure pay-per-usage instead of bundled seat credits.": "符合条件的企业，偏好纯按用量付费，而非随席位捆绑积分额度。",
+        "Code completions": "代码补全",
+        "AI credits": "AI 积分",
+        "Copilot in the cloud": "云端 Copilot",
+        "Third-party agents": "第三方智能体",
+        "Copilot Fusion": "Copilot Fusion",
+        "Requires": "前置要求",
+        "Exclusivity": "互斥性",
+        "2,000 per month": "每月 2,000 次",
+        "An allowance is included; the number is not published": "包含一份额度；具体数字未公布",
+        "Auto model selection only (entry-level models such as Haiku 4.5 and GPT-5 mini)": "仅自动模型选择（入门级模型，如 Haiku 4.5 和 GPT-5 mini）",
+        "Not included; chat on github.com and GitHub Mobile only": "不包含；聊天仅限 github.com 和 GitHub Mobile",
+        "Auto model selection only": "仅自动模型选择",
+        "Excluded": "不包含",
+        "1,000 base + 500 flex = 1,500 per month (equivalent to $15 of usage)": "基础 1,000 + 弹性 500 = 每月 1,500（等值 $15 用量）",
+        "A selection of models; model chooser unlocked (not premium-only models)": "可选用一批模型；解锁模型选择器（不含仅限高级档的模型）",
+        "Pay-as-you-go at $0.01 per credit under a USD budget, or wait for the monthly reset": "在美元预算内按 $0.01/积分随用随付，或等待每月重置",
+        "3,900 base + 3,100 flex = 7,000 per month (equivalent to $70 of usage)": "基础 3,900 + 弹性 3,100 = 每月 7,000（等值 $70 用量）",
+        "Premium models, including Claude Opus": "高级模型，包括 Claude Opus",
+        "Standard, High and Max tiers": "Standard、High、Max 三个档位",
+        "10,000 base + 10,000 flex = 20,000 per month (equivalent to $200 of usage)": "基础 10,000 + 弹性 10,000 = 每月 20,000（等值 $200 用量）",
+        "Priority access to premium models, new models and features": "优先使用高级模型、新模型与新功能",
+        "1,900 per user per month, pooled at the billing entity level": "每人每月 1,900，在计费实体层面池化共享",
+        "Usage beyond the pool billed at $0.01 per credit; admins can disallow it, pausing Copilot until the next cycle": "超出池化额度的用量按 $0.01/积分计费；管理员可禁止超额，届时 Copilot 暂停至下一周期",
+        "Access to premium models (subject to admin policy)": "可访问高级模型（受管理员策略约束）",
+        "3,900 per user per month, pooled at the billing entity level": "每人每月 3,900，在计费实体层面池化共享",
+        "GitHub Enterprise Cloud (Copilot is not available on Enterprise Server)": "GitHub Enterprise Cloud（Copilot 不支持 Enterprise Server）",
+        "No included allowance — metered from first use": "不含任何额度——自首次使用起即按量计费",
+        "Cannot coexist with Business or Enterprise seats in the same enterprise": "不能与同一企业内的 Business 或 Enterprise 席位共存",
+        "Inline completions (capped)": "行内补全（有上限）",
+        "Copilot Chat in IDEs, on github.com and in GitHub Mobile": "Copilot Chat：IDE 内、github.com 及 GitHub Mobile",
+        "Copilot CLI and agent mode": "Copilot CLI 与智能体模式",
+        "Copilot code review limited to 'Review selection' in VS Code": "Copilot 代码评审，仅限 VS Code 中的 'Review selection'（选中代码评审）",
+        "Unlimited code completions": "无限量代码补全",
+        "An allowance of GitHub AI Credits": "一份 GitHub AI Credits（AI 积分）额度",
+        "Copilot chat and IDE features": "Copilot 聊天及 IDE 功能",
+        "Unlimited code completions and next edit suggestions": "无限量代码补全与后续编辑建议",
+        "Copilot in the cloud and Copilot code review": "云端 Copilot 与 Copilot 代码评审",
+        "Agent mode, MCP and custom instructions": "智能体模式、MCP 与自定义指令",
+        "Access to third-party coding agents (Claude Code, Codex)": "可使用第三方编码智能体（Claude Code、Codex）",
+        "Copilot CLI and the Copilot app": "Copilot CLI 与 Copilot 应用",
+        "Everything in Pro": "包含 Pro 的全部功能",
+        "Audit logs": "审计日志",
+        "Access to premium models": "访问高级模型",
+        "Everything in Pro+": "包含 Pro+ 的全部功能",
+        "Priority access to new models and features": "优先体验新模型与新功能",
+        "Unlimited completions and next edit suggestions": "无限量补全与后续编辑建议",
+        "GitHub states Business customer data is not used to train models": "GitHub 声明 Business 客户数据不用于训练模型",
+        "Central management of access, policies and usage controls for organization members": "集中管理组织成员的访问、策略与用量控制",
+        "Content exclusion and duplication-detection filter controls": "内容排除与重复代码检测过滤器控制",
+        "Everything in Business": "包含 Business 的全部功能",
+        "Larger pooled credit allowance than Business": "比 Business 更大的池化积分额度",
+        "Same feature and model eligibility as Copilot Enterprise": "功能与模型可用范围与 Copilot Enterprise 相同",
+        "Completion": "代码补全",
+        "Chat": "聊天",
+        "Agents": "智能体",
+        "Code review": "代码评审",
+        "Terminal": "终端",
+        "IDE": "IDE",
+        "Source hosting": "源码托管",
+        "CI": "CI",
+        "Self-hosted Git": "自托管 Git"
+      },
+      "features": {
+        "Inline completions and next edit suggestions": {
+          "name": "行内补全与后续编辑建议",
+          "description": "在编辑器内提供实时代码建议与下一处编辑预测。所有付费套餐下无限量且不消耗积分；Free 套餐的补全次数设有月度上限。"
+        },
+        "Copilot Chat": {
+          "name": "Copilot Chat",
+          "description": "在 IDE、github.com、GitHub Mobile 和 Windows Terminal 中就附近代码或整个代码库提问，支持斜杠命令与行内聊天；Free 套餐用户的聊天仅限 github.com 和移动端。"
+        },
+        "Agent mode": {
+          "name": "智能体模式",
+          "description": "编辑器内的智能体：为任务制定计划、修改多个文件、运行命令并根据结果迭代。支持 VS Code、Visual Studio、JetBrains IDE、Eclipse 和 Xcode——但不支持 Neovim。"
+        },
+        "Copilot cloud agent": {
+          "name": "Copilot 云端智能体",
+          "description": "在 github.com、Copilot 应用或移动端上指派 issue 或提出工作请求；Copilot 会在云环境中研究代码库、在分支上开展工作，并开出拉取请求交由人工评审。"
+        },
+        "Copilot code review": {
+          "name": "Copilot 代码评审",
+          "description": "在 GitHub 上自动评审拉取请求，评审结论附带理由、置信度与批准语义并融入工作流；按 GitHub 套餐文档，Free 套餐用户只能使用 VS Code 中的 'Review selection' 变体。"
+        },
+        "GitHub Copilot CLI": {
+          "name": "GitHub Copilot CLI",
+          "description": "终端智能体：回答问题、编辑文件、在本地或沙箱中执行多步任务，所有套餐（包括 Free）均包含；会话可以在浏览器或移动端继续。"
+        },
+        "Third-party coding agents": {
+          "name": "第三方编码智能体",
+          "description": "在付费个人套餐（公开预览）下，可通过 GitHub 的拉取请求工作流向 Claude Code 和 Codex 等智能体分派任务，并适用与 Copilot 自家云端智能体相同的平台安全机制。"
+        }
+      },
+      "integrations": {
+        "Visual Studio Code": {
+          "note": "功能最全的界面：按 GitHub 的功能矩阵，补全、聊天、编辑模式、智能体模式、检查点、MCP、提示词文件、工作区索引与 Copilot 代码评审均可用。"
+        },
+        "Visual Studio": {
+          "note": "完整的聊天、智能体模式、MCP 与 Copilot 代码评审；.NET Upgrade Agent 在此提供，但按功能矩阵，Visual Studio 中没有编辑模式。"
+        },
+        "JetBrains IDEs": {
+          "note": "整个 JetBrains 家族（IntelliJ、PyCharm、WebStorm 及其同门产品）都支持聊天、智能体模式、代码评审与 MCP；智能体技能与自定义指令仍标注为预览状态。"
+        },
+        "Neovim / Vim": {
+          "note": "仅支持代码补全：官方功能矩阵显示 Neovim 中没有聊天、智能体模式、MCP 或代码评审。这是第一方插件，并非社区分支。"
+        },
+        "Xcode": {
+          "note": "Xcode 中可使用补全、聊天、智能体模式与 Copilot 代码评审，但按功能矩阵，代码引用过滤器和工作区索引不可用。"
+        },
+        "Eclipse": {
+          "note": "Eclipse 支持聊天、智能体模式、MCP 与视觉能力；Copilot 代码评审与检查点不可用，后续编辑建议仍标注为预览。"
+        },
+        "github.com and GitHub Mobile": {
+          "note": "在网页端和移动端就代码库、issue 与拉取请求进行聊天；云端智能体接手被指派的 issue 并返回拉取请求。GitHub Desktop 额外提供提交信息辅助。"
+        },
+        "GitHub Actions": {
+          "note": "Copilot 的智能体化工作流运行在 GitHub 平台上：智能体可由事件或定时计划触发，另有专门的 'Copilot CLI in Actions' 能力可在工作流内自动化 CI 工作。"
+        },
+        "GitHub Enterprise Server": {
+          "note": "GitHub 明确表示 Copilot 目前不适用于 GitHub Enterprise Server；自建 GitHub 的团队现阶段无法通过购买获得本地数据中心部署，这是产品缺口而非文档遗漏。"
+        }
+      },
+      "faq": [
+        {
+          "question": "GitHub Copilot 会拿我的代码训练 AI 模型吗？",
+          "answer": "取决于套餐。个人订阅（Free、Pro、Pro+、Max）方面，GitHub 表示可能使用 Copilot 交互数据——提示词、建议和代码片段——用于训练和改进其模型，依据是其隐私声明与用户设置；你可以在 GitHub 账户设置中的 Copilot 功能页退出这一选项，且不会因此失去任何功能。对 Copilot Business 与 Enterprise，GitHub 声明不会使用客户数据训练 AI 模型，其上游供应商协议（OpenAI、Anthropic、Google Cloud、xAI）带有零数据保留或不用于训练的承诺；具名例外是某些 Claude Fable 预览模型，延续至 2026 年底。"
+        },
+        {
+          "question": "高级请求（premium requests）和 GitHub AI Credits 有什么区别？",
+          "answer": "高级请求是旧的计费单位：每次模型交互算一次请求，再乘以对应模型的系数。自 2026 年 6 月 1 日起，GitHub 将其替换为按用量计价的 AI 积分：费用取决于所用模型和实际消耗的 token 数量，每积分对应一个固定的美元单价（见上方计费口径）。已有的 Pro 与 Pro+ 年付订阅者可以留在高级请求计费上直到当期结束，届时要么转入新体系，要么被降级为 Free。"
+        },
+        {
+          "question": "自带的 AI 积分用完后会发生什么？",
+          "answer": "不会立刻中断：个人套餐下，你可以为额外用量设定一个美元预算，超出部分按积分单价从预算中扣减，或者等待每月重置——重置发生在每月第一个日历日的 UTC 零点，未用完的积分不结转。周期中途升级只补差价，此前的用量会并入升级后更大的额度计算。Business 与 Enterprise 下，是否允许超额由管理员决定；若不允许，Copilot 会暂停到下一计费周期。"
+        },
+        {
+          "question": "代码补全会被限量或计量收费吗？",
+          "answer": "代码补全和后续编辑建议不消耗任何 AI 积分——在所有付费套餐下均无限量，即使把额外用量预算关闭也不受影响。唯一的上限在 Copilot Free：其补全次数按月限量，具体数字见上方套餐表。"
+        },
+        {
+          "question": "哪些 IDE 真正具备智能体能力，而不只是自动补全？",
+          "answer": "智能体模式和聊天原生运行于 VS Code、Visual Studio、JetBrains IDE、Eclipse 和 Xcode，其中 VS Code 是功能最完整的界面。Neovim 只支持补全——没有聊天、智能体模式或 MCP。所有套餐都包含 Copilot CLI 和 Copilot 应用；Free 套餐也支持智能体模式和 CLI，但只能使用自动选择的模型。"
+        },
+        {
+          "question": "Copilot Pro 适合每天重度跑智能体吗？",
+          "answer": "补全加适度聊天：够用——Pro 包含无限量补全和一份每月 AI 积分额度。但在高级模型上持续跑智能体会很快用完——GitHub 自己也会提示重度用户升级。务实的缓解办法：较轻的模型单次交互便宜得多（入门级模型与前沿模型的 token 单价差距悬殊），且付费套餐下使用自动模型选择可获得一定比例的模型费用折扣。"
+        },
+        {
+          "question": "Copilot 能自己开出拉取请求吗？",
+          "answer": "可以，但人工评审是必经关口。你在 github.com、Copilot 应用或移动端指派 issue 或向 Copilot 提出工作请求，云端智能体会研究代码库、在云环境的分支上工作并开出拉取请求；合并前会经过 Copilot 代码评审和你自己设置的必需检查。Claude Code、Codex 等第三方智能体在付费套餐下也通过同一套拉取请求工作流返回改动。"
+        }
+      ]
+    }
+  },
+
   "sources": [
     { "title": "Plans for GitHub Copilot — GitHub Docs", "url": "https://docs.github.com/en/copilot/get-started/plans", "accessedAt": "2026-12-05" },
     { "title": "Usage-based billing for individuals — GitHub Docs", "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing", "accessedAt": "2026-12-05" },

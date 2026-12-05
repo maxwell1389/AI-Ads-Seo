@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { composedRoutes } from "@/lib/compose";
+import { HREFLANG } from "@/lib/i18n";
 import { absoluteUrl, isPlaceholderDomain } from "@/lib/seo/text";
-import { siteConfig } from "@/lib/store";
+import { alternatesFor, siteConfig } from "@/lib/store";
 import type { Archetype } from "@/lib/store";
 
 const CHANGE_FREQUENCY: Record<Archetype, "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never"> = {
@@ -38,14 +39,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: page.updatedAt ? new Date(page.updatedAt) : now,
     changeFrequency: CHANGE_FREQUENCY[route.archetype],
     priority: route.priority,
+    // Sitemap hreflang must agree with the on-page hreflang, or Google treats
+    // the signals as contradictory and may ignore both.
+    alternates: {
+      languages: Object.fromEntries(
+        alternatesFor(route.path).map((alternate) => [
+          HREFLANG[alternate.locale],
+          absoluteUrl(config.domain, alternate.path),
+        ]),
+      ),
+    },
   }));
 
-  const staticPages: MetadataRoute.Sitemap = ["/methodology", "/contact"].map((path) => ({
-    url: absoluteUrl(config.domain, path),
-    lastModified: now,
-    changeFrequency: "yearly",
-    priority: 0.3,
-  }));
+  const staticPages: MetadataRoute.Sitemap = ["/methodology", "/contact", "/zh/methodology", "/zh/contact"].map(
+    (path) => ({
+      url: absoluteUrl(config.domain, path),
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    }),
+  );
 
   return [...composed, ...staticPages];
 }

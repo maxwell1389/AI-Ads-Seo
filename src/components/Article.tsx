@@ -5,6 +5,7 @@
  */
 
 import type { ComposedPage, Section } from "@/lib/compose";
+import { messagesFor, type Locale } from "@/lib/i18n";
 import type { Source } from "@/lib/schema";
 
 function DataTable({ caption, head, rows }: { caption?: string; head: string[]; rows: string[][] }) {
@@ -98,19 +99,21 @@ function Breadcrumbs({ items }: { items: ComposedPage["breadcrumbs"] }) {
   );
 }
 
-function ReviewStamp({ updatedAt }: { updatedAt?: string }) {
+function ReviewStamp({ updatedAt, locale }: { updatedAt?: string; locale: Locale }) {
+  const m = messagesFor(locale);
   const date = updatedAt ? new Date(updatedAt) : null;
   const valid = date && !Number.isNaN(date.getTime());
   return (
     <p className="text-sm text-ink-muted">
       {valid
-        ? `Last checked by a human reviewer on ${date.toISOString().slice(0, 10)}.`
-        : "Last checked by a human reviewer before publication."}
+        ? m.reviewStampDated(date.toISOString().slice(0, 10))
+        : m.reviewStampUndated}
     </p>
   );
 }
 
-function SourceList({ sources }: { sources: Source[] }) {
+function SourceList({ sources, locale }: { sources: Source[]; locale: Locale }) {
+  const m = messagesFor(locale);
   if (sources.length === 0) return null;
 
   // The same vendor page is cited by several records; showing it four times
@@ -124,12 +127,9 @@ function SourceList({ sources }: { sources: Source[] }) {
   return (
     <aside className="border-t border-rule pt-6" aria-labelledby="sources-heading">
       <h2 id="sources-heading" className="font-serif text-lg text-ink">
-        Sources
+        {m.sourcesHeading}
       </h2>
-      <p className="mt-1 text-sm text-ink-muted">
-        Facts on this page are drawn from the following, checked on the date shown. A figure we
-        could not confirm reads &ldquo;not disclosed&rdquo; rather than being estimated.
-      </p>
+      <p className="mt-1 text-sm text-ink-muted">{m.sourcesNote}</p>
       <ol className="mt-3 space-y-1.5 text-sm">
         {list.map((source) => (
           <li key={source.url} className="flex gap-2">
@@ -145,7 +145,10 @@ function SourceList({ sources }: { sources: Source[] }) {
               >
                 {source.title}
               </a>
-              <span className="text-ink-muted"> · checked {source.accessedAt}</span>
+              <span className="text-ink-muted">
+                {" "}
+                · {m.sourcesChecked} {source.accessedAt}
+              </span>
             </span>
           </li>
         ))}
@@ -154,12 +157,13 @@ function SourceList({ sources }: { sources: Source[] }) {
   );
 }
 
-function RelatedLinks({ links }: { links: ComposedPage["related"] }) {
+function RelatedLinks({ links, locale }: { links: ComposedPage["related"]; locale: Locale }) {
+  const m = messagesFor(locale);
   if (links.length === 0) return null;
   return (
     <nav className="border-t border-rule pt-6" aria-labelledby="related-heading">
       <h2 id="related-heading" className="font-serif text-lg text-ink">
-        Related
+        {m.relatedHeading}
       </h2>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {links.map((link) => (
@@ -189,7 +193,7 @@ export function Article({ page, children }: { page: ComposedPage; children?: Rea
         <h1 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">{page.h1}</h1>
         <p className="mt-3 text-lg text-ink-soft">{page.lede}</p>
         <div className="mt-4">
-          <ReviewStamp updatedAt={page.updatedAt} />
+          <ReviewStamp updatedAt={page.updatedAt} locale={page.locale} />
         </div>
       </header>
 
@@ -202,8 +206,8 @@ export function Article({ page, children }: { page: ComposedPage; children?: Rea
       {children}
 
       <div className="mt-10 space-y-8">
-        <RelatedLinks links={page.related} />
-        <SourceList sources={page.sources} />
+        <RelatedLinks links={page.related} locale={page.locale} />
+        <SourceList sources={page.sources} locale={page.locale} />
       </div>
     </article>
   );

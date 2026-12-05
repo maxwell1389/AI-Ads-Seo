@@ -7,6 +7,8 @@
  * measured here so the check cannot be satisfied by padding.
  */
 
+import { containsCjk, segmentCjk } from "./cjk.ts";
+
 export interface ThinnessInput {
   /** Rendered body copy. Navigation, footer and shared chrome must be excluded. */
   bodyText: string;
@@ -40,9 +42,19 @@ export function stripMarkdown(text: string): string {
     .trim();
 }
 
+/**
+ * Prose length in words.
+ *
+ * CJK goes through ICU segmentation: whitespace splitting would count an entire
+ * Chinese paragraph as one word, so every Chinese page would read as thin no
+ * matter how much it actually said. Stopwords are counted here — this measures
+ * how much prose a reader gets, not how much of it is distinctive, which is
+ * `similarity.ts`'s job.
+ */
 export function countWords(text: string): number {
   const stripped = stripMarkdown(text);
   if (stripped === "") return 0;
+  if (containsCjk(stripped)) return segmentCjk(stripped).length;
   return stripped.split(/\s+/).filter(Boolean).length;
 }
 

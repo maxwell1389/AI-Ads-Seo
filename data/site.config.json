@@ -16,6 +16,18 @@
     "minWords": 220,
     "minFacts": 8,
     "duplicateThreshold": 0.72,
-    "maxTemplateRatio": 0.85
+    "maxTemplateRatio": 0.85,
+    "minCjkRatio": 0.6
+  },
+  "locales": {
+    "zh": {
+      "tagline": "AI 编程工具评测，全部对照一手资料核实",
+      "description": "本站对照厂商官方文档和公开价格评测 AI 编程工具，每个页面在上线前都由具名审核人核对。排名不受厂商付费影响，数字无法核实就不写。",
+      "cta": {
+        "headline": "获取评测资料包",
+        "body": "包含完整对比表格、价格测算工作表，以及厂商改动条款后我们重跑调研的结果。准备好后发一封邮件，仅此一封。",
+        "buttonLabel": "获取资料包"
+      }
+    }
   }
 }

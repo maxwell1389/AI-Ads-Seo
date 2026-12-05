@@ -16,6 +16,8 @@
  * testable and what lets `check-quality.ts` and the build hook share it.
  */
 
+import { DEFAULT_LOCALE, isLocale, type Locale } from "../i18n.ts";
+import { localeConsistency } from "./locale.ts";
 import { findNearDuplicates, templateDominance, type DuplicatePair, type SiblingPage } from "./similarity.ts";
 import { assessThinness } from "./thinness.ts";
 
@@ -24,6 +26,8 @@ export interface QualityThresholds {
   minFacts: number;
   duplicateThreshold: number;
   maxTemplateRatio: number;
+  /** Minimum share of CJK content tokens required on a `zh` page. */
+  minCjkRatio?: number;
   /** Per-archetype floors, keyed by archetype name. */
   overrides?: Record<string, { minWords?: number; minFacts?: number }>;
 }
@@ -34,6 +38,8 @@ export interface QualityPage {
   bodyText: string;
   /** Distinct facts the page renders. */
   facts: string[];
+  /** Defaults to the site's default locale when omitted. */
+  locale?: string;
 }
 
 export interface PageCheck {
@@ -88,11 +94,19 @@ export function runQualityChecks({
       minWords: override.minWords ?? thresholds.minWords,
       minFacts: override.minFacts ?? thresholds.minFacts,
     });
+
+    // Language is checked separately from substance: a page can be long,
+    // fact-rich and still be half-English, which is its own kind of failure.
+    const locale = (page.locale ?? DEFAULT_LOCALE) as Locale;
+    const language = isLocale(locale)
+      ? localeConsistency(page.bodyText, locale, thresholds.minCjkRatio ?? 0.6)
+      : { ok: true, problems: [] as string[] };
+
     return {
       path: page.route.path,
       archetype: page.route.archetype,
-      ok: result.ok,
-      problems: result.problems,
+      ok: result.ok && language.ok,
+      problems: [...result.problems, ...language.problems],
       words: result.words,
       facts: result.facts,
     };
@@ -100,16 +114,18 @@ export function runQualityChecks({
 
   const groups = new Map<string, QualityPage[]>();
   for (const page of pages) {
-    const group = groups.get(page.route.archetype) ?? [];
+    const key = `${page.locale ?? DEFAULT_LOCALE}:${page.route.archetype}`;
+    const group = groups.get(key) ?? [];
     group.push(page);
-    groups.set(page.route.archetype, group);
+    groups.set(key, group);
   }
 
   const duplicates: DuplicateFinding[] = [];
   const dominance: DominanceFinding[] = [];
 
-  for (const archetype of [...groups.keys()].sort()) {
-    const group = groups.get(archetype)!;
+  for (const key of [...groups.keys()].sort()) {
+    const archetype = key.split(":")[1]!;
+    const group = groups.get(key)!;
     const siblings: SiblingPage[] = group.map((page) => ({
       id: page.route.path,
       bodyText: page.bodyText,

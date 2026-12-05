@@ -13,7 +13,8 @@
 import type { Metadata } from "next";
 import type { ComposedPage } from "../compose.ts";
 import type { Product } from "../schema.ts";
-import { siteConfig } from "../store.ts";
+import { HREFLANG } from "../i18n.ts";
+import { alternatesFor, siteConfig } from "../store.ts";
 import { absoluteUrl, truncate, DESCRIPTION_LIMIT, TITLE_LIMIT } from "./text.ts";
 
 type JsonLd = Record<string, unknown>;
@@ -32,10 +33,23 @@ export function buildMetadata(page: ComposedPage): Metadata {
       ? truncate(page.title, TITLE_LIMIT)
       : `${truncate(page.title, budget)}${suffix}`;
 
+  /*
+   * hreflang in both directions. Each locale version must point at every other
+   * version *and at itself*; omitting the self-reference is the common mistake
+   * and it makes Google treat the set as incomplete. Only locales that actually
+   * have a published page are listed, so a half-translated catalog does not
+   * advertise a URL that 404s.
+   */
+  const languages: Record<string, string> = {};
+  for (const alternate of alternatesFor(page.route.path)) {
+    languages[HREFLANG[alternate.locale]] = absoluteUrl(config.domain, alternate.path);
+  }
+  languages["x-default"] = url;
+
   return {
     title: { absolute: title },
     description: truncate(page.metaDescription, DESCRIPTION_LIMIT),
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     openGraph: {
       type: "website",
       url,

@@ -57,6 +57,108 @@ export const slugSchema = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "slug must be lowercase kebab-case");
 
 // ---------------------------------------------------------------------------
+// Localised prose
+// ---------------------------------------------------------------------------
+
+/**
+ * Translated prose for one record.
+ *
+ * Two properties are load-bearing and both are enforced by what is absent:
+ *
+ *   - **No numbers, no URLs, no enums.** There is no field here that could hold
+ *     a second copy of a price or a limit. Facts have exactly one source, so
+ *     the English and Chinese pages cannot disagree about what something costs.
+ *   - **Keyed by the English source string, not by array position.** Reordering
+ *     the English `specs` array cannot silently misalign the translation, and a
+ *     missing key is a visible gap rather than a wrong sentence attached to the
+ *     right row.
+ */
+export const ProductLocaleSchema = z.object({
+  tagline: z.string().min(8),
+  overview: z.string().min(150),
+  bestFor: z.array(z.string().min(6)).min(2),
+  notFor: z.array(z.string().min(6)).default([]),
+  pros: z.array(z.string().min(6)).min(3),
+  cons: z.array(z.string().min(6)).min(2),
+  pricingVerdict: z.string().min(60),
+  ratingRationale: z.string().min(40),
+
+  /**
+   * Short strings, keyed by their exact English text: spec labels, spec group
+   * names, plan billing units, plan inclusions and limit labels. One flat map
+   * rather than one per field, because they are all the same kind of thing and
+   * the same English string should not need translating twice.
+   */
+  terms: z.record(z.string(), z.string()).default({}),
+
+  /** Keyed by the English feature name. */
+  features: z
+    .record(z.string(), z.object({ name: z.string().min(1), description: z.string().min(15) }))
+    .default({}),
+
+  /** Keyed by the English integration name. */
+  integrations: z
+    .record(
+      z.string(),
+      z.object({
+        note: z.string().min(8),
+        setup: z.array(z.string().min(8)).optional(),
+        limitations: z.array(z.string().min(6)).optional(),
+      }),
+    )
+    .default({}),
+
+  /** Order-independent; matched to the English FAQ by position after sorting. */
+  faq: z.array(z.object({ question: z.string().min(5), answer: z.string().min(30) })).default([]),
+});
+export type ProductLocale = z.infer<typeof ProductLocaleSchema>;
+
+export const ComparisonLocaleSchema = z.object({
+  decision: z.string().min(15),
+  summary: z.string().min(80),
+  /** Keyed by the English dimension name. */
+  dimensionReasoning: z.record(z.string(), z.string()).default({}),
+  chooseFirstIf: z.array(z.string().min(8)).min(2),
+  chooseSecondIf: z.array(z.string().min(8)).min(2),
+});
+export type ComparisonLocale = z.infer<typeof ComparisonLocaleSchema>;
+
+export const UseCaseLocaleSchema = z.object({
+  name: z.string().min(1),
+  intent: z.string().min(15),
+  body: z.string().min(150),
+  criteria: z.array(z.string().min(8)).min(3),
+  /** Keyed by product slug. */
+  pickWhys: z.record(z.string(), z.string()).default({}),
+});
+export type UseCaseLocale = z.infer<typeof UseCaseLocaleSchema>;
+
+export const CategoryLocaleSchema = z.object({
+  name: z.string().min(1),
+  description: z.string().min(80),
+  buyingGuide: z.string().min(120),
+});
+export type CategoryLocale = z.infer<typeof CategoryLocaleSchema>;
+
+export const QuestionLocaleSchema = z.object({
+  question: z.string().min(5),
+  shortAnswer: z.string().min(30),
+  body: z.string().min(150),
+});
+export type QuestionLocale = z.infer<typeof QuestionLocaleSchema>;
+
+/**
+ * A record's translations, keyed by locale.
+ *
+ * Optional per locale, and an incomplete translation does not produce a
+ * half-translated page — the route simply is not emitted. See
+ * `missingTranslations` in `translate.ts`.
+ */
+export function localesSchema<T extends z.ZodTypeAny>(schema: T) {
+  return z.object({ zh: schema.optional() }).default({});
+}
+
+// ---------------------------------------------------------------------------
 // Site configuration
 // ---------------------------------------------------------------------------
 
@@ -77,12 +179,43 @@ export const SiteConfigSchema = z.object({
     href: z.string().min(1),
   }),
   contactEmail: z.string().email(),
+  /**
+   * Localised overrides for site-level copy. The CTA is the one piece of
+   * marketing prose that lives in config rather than in a record, so it needs
+   * its own translation path. href is not overridable: it is a route, and the
+   * locale prefix is added by the component.
+   */
+  locales: z
+    .object({
+      zh: z
+        .object({
+          tagline: z.string().min(1).optional(),
+          description: z.string().min(20).optional(),
+          cta: z
+            .object({
+              headline: z.string().min(1),
+              body: z.string().min(1),
+              buttonLabel: z.string().min(1),
+            })
+            .optional(),
+        })
+        .optional(),
+    })
+    .default({}),
   /** Per-archetype quality floors. Deliberately data, not constants. */
   quality: z.object({
     minWords: z.number().int().positive(),
     minFacts: z.number().int().positive(),
     duplicateThreshold: z.number().min(0).max(1),
     maxTemplateRatio: z.number().min(0).max(1),
+    /**
+     * Minimum share of content tokens that must be CJK on a zh page.
+     *
+     * Not 1.0, because product names, model names and units legitimately stay
+     * Latin on a Chinese page. Low enough to allow those, high enough that a
+     * page with untranslated English sentences cannot pass.
+     */
+    minCjkRatio: z.number().min(0).max(1).default(0.6),
     /**
      * Archetype-specific floors, keyed by archetype name.
      *
@@ -218,6 +351,8 @@ export const ProductSchema = z.object({
   /** Slugs of use cases this product genuinely serves. */
   useCases: z.array(slugSchema).default([]),
 
+  locales: localesSchema(ProductLocaleSchema),
+
   sources: z.array(SourceSchema).min(1),
   provenance: ProvenanceSchema,
   review: ReviewSchema,
@@ -238,6 +373,7 @@ export const UseCaseSchema = z.object({
   criteria: z.array(z.string().min(20)).min(3),
   /** Ranked product slugs with a one-line justification each. */
   picks: z.array(z.object({ product: slugSchema, why: z.string().min(40) })).min(2),
+  locales: localesSchema(UseCaseLocaleSchema),
   sources: z.array(SourceSchema).min(1),
   provenance: ProvenanceSchema,
   review: ReviewSchema,
@@ -250,6 +386,7 @@ export const CategorySchema = z.object({
   description: z.string().min(200),
   /** How a buyer should narrow this category down. */
   buyingGuide: z.string().min(300),
+  locales: localesSchema(CategoryLocaleSchema),
   sources: z.array(SourceSchema).min(1),
   provenance: ProvenanceSchema,
   review: ReviewSchema,
@@ -280,6 +417,7 @@ export const ComparisonSchema = z.object({
   /** "Choose A if… / choose B if…" — the part a reader can act on. */
   chooseFirstIf: z.array(z.string().min(20)).min(2),
   chooseSecondIf: z.array(z.string().min(20)).min(2),
+  locales: localesSchema(ComparisonLocaleSchema),
   sources: z.array(SourceSchema).min(1),
   provenance: ProvenanceSchema,
   review: ReviewSchema,
@@ -294,6 +432,7 @@ export const QuestionSchema = z.object({
   shortAnswer: z.string().min(60).max(400),
   body: z.string().min(400),
   products: z.array(slugSchema).default([]),
+  locales: localesSchema(QuestionLocaleSchema),
   sources: z.array(SourceSchema).min(1),
   provenance: ProvenanceSchema,
   review: ReviewSchema,

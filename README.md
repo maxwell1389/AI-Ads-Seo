@@ -183,6 +183,42 @@ long-tail intent, from research you have already done.
 
 ---
 
+## Two languages, one composition path
+
+English at the root path, Chinese under `/zh/`, on one domain so they share
+authority. `hreflang` is emitted in both directions from the page metadata and
+the sitemap, and each locale has its own root layout so `<html lang>` is correct.
+
+The design constraint that matters: **facts are never translated.** A record's
+`locales.zh` block has no numeric fields at all — no prices, no limits, no URLs.
+There is nowhere to put a second copy of a number, so the Chinese page cannot
+quote a different price from the English one. For a site whose entire claim is
+that its numbers are checked, two copies of a price is not a translation
+problem, it is the failure mode that ends the site.
+
+Composers never branch on language. They are handed a record whose prose is
+already translated plus a `Copy` bundle of already-translated headings and
+sentence templates, so one code path serves both locales instead of two that
+drift.
+
+**An incomplete translation produces no page, not a half-translated one.** A
+record joins the Chinese catalog only when every translatable string is covered;
+until then its `/zh/` routes do not exist. `node scripts/check-record.ts <path>`
+prints the exact remaining list, which doubles as the work order.
+
+And because a page can be long, fact-rich and still half-English, the gate also
+measures language: a `zh` page below 60% CJK content tokens fails the build, as
+does an `en` page that is mostly Chinese. See `src/lib/quality/locale.ts`.
+
+CJK also needed a fix to the similarity metrics themselves. Splitting on
+non-alphanumerics turns a whole Chinese clause into one token, which made
+near-duplicate detection read 0 for everything — a gate that passes silently
+rather than one that fails loudly. `src/lib/quality/cjk.ts` now segments with
+ICU, and deliberately keeps negation (`不`, `没有`) as content: `支持` and
+`不支持` are opposite facts one character apart.
+
+---
+
 ## Deployment
 
 ### GitHub

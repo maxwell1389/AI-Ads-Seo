@@ -101,15 +101,53 @@ Test fixtures for similarity must use real words, not `a b c` — single letters
 collide with the stopword list and the test will assert something other than
 what you think.
 
+## Localisation
+
+Two locales: English at the root path, Chinese under `/zh/`. Both are served by
+one composition path — composers never branch on language, they are handed a
+record whose prose is already translated and a `Copy` bundle of already-
+translated headings and sentence templates.
+
+The rules that keep this honest:
+
+**Never put a reader-visible literal in `compose.ts`.** All prose comes from
+`src/lib/content-copy.ts` (`COPY.en` / `COPY.zh`) or from a record's
+`locales.zh` block. `Copy` is inferred from the English object and the Chinese
+one is typed against it, so a missing key is a compile error.
+
+**Facts are never translated.** The `locales.zh` blocks contain no numeric
+fields at all — no prices, no limits, no URLs. That is structural, not
+disciplinary: there is nowhere to put a second copy of a number, so the two
+languages cannot quote different prices.
+
+**An incomplete translation produces no page.** `localizedProducts(locale)`
+returns only records that are fully translated, so a half-done catalog omits
+routes rather than rendering English inside a page tagged `zh`. Check what is
+still missing with `node scripts/check-record.ts <path>`, which prints the exact
+list of untranslated strings.
+
+**The locale-consistency gate enforces all of the above.** A `zh` page whose
+content tokens are less than 60% CJK fails the build, which catches English
+connective sentences that slipped past the translation. Symmetrically, an `en`
+page that is mostly Chinese fails too — that means the locale tag is wrong.
+
+Near-duplicate and template-dominance checks are scoped by locale as well as
+archetype: an English page and its Chinese counterpart share a template by
+design and must not be compared with each other.
+
 ## Known traps
 
-- **CJK content will not work with the similarity gate yet.** `normalizeTokens`
-  in `src/lib/quality/similarity.ts` splits on non-alphanumerics, so Chinese or
-  Japanese prose arrives as one token per run of characters. It needs a segmenter
-  before those ratios mean anything. See the module docstring.
+- **CJK tokenisation depends on ICU.** `Intl.Segmenter` segments Chinese into
+  words; without it, a whole clause becomes one token and every similarity
+  metric reads zero. Node ships ICU, so this works, but it means the quality
+  gate's numbers are only meaningful on a runtime with full ICU.
 - **`process.cwd()` is the data root.** Scripts must be run from the repo root.
 - **Do not import `store.ts`, `compose.ts`, or `seo/metadata.ts` into a client
-  component.** They read the filesystem. `seo/text.ts` and `slug.ts` are safe.
+  component.** They read the filesystem. `seo/text.ts`, `slug.ts`, `i18n.ts` and
+  `content-copy.ts` are safe — they are pure data.
 - **Canonical comparison slugs are alphabetical.** `/compare/a-vs-b` only; the
   catalog validator rejects the reverse spelling because it would split one
   query's authority across two pages.
+- **There are two root layouts**, `app/(en)/layout.tsx` and `app/zh/layout.tsx`,
+  each rendering its own `<html lang>`. There is deliberately no `app/layout.tsx`
+  — adding one breaks both. Language switching is therefore a full navigation.

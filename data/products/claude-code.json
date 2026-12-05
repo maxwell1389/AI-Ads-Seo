@@ -221,6 +221,262 @@
 
   "alternatives": ["cursor", "github-copilot"],
 
+  "locales": {
+    "zh": {
+      "tagline": "Anthropic 的智能体编程工具：在终端中读取仓库、编辑文件并运行命令，同时提供 VS Code、JetBrains、Desktop 与网页界面。",
+      "overview": "Claude Code 是 Anthropic 的智能体编程工具：用自然语言下达任务，它会读取仓库、跨多个文件编辑、运行命令与测试，并驱动 git 完成暂存改动、写提交信息和开启 pull request。它于 2025 年 5 月 22 日正式发布（按官方 changelog 为 v1.0.0），此后发版接近每天，v2.1.337 发布于 2026 年 12 月 4 日。CLI 是主要界面，也是功能最完整的界面——脚本化、Agent SDK 和第三方提供方都在 CLI 一侧——但同一引擎同样运行在 VS Code、JetBrains IDE、桌面应用、claude.ai/code 网页以及 iOS/Android 应用中，共用同一套 CLAUDE.md 记忆文件、设置与 MCP 服务器。它真正的差异化在于扩展深度：hooks 在每个动作前后运行确定性的 shell 命令，skills 把可重复的工作流打包成按需加载的能力，plugins 可从 git URL 安装，subagents 将冗长工作隔离进各自的上下文窗口，MCP 则把智能体连接到 Jira、Linear、Google Drive 或内部 API 等外部工具。使用它不免费：claude.com/pricing 上 Claude Code 一行对 Free 方案明确标注为否，因此入门订阅是 Pro；Max 提供 5 倍于 Pro 的用量，Ultra 为 10 倍。也可以改用 Claude Console 的 API key 按 token 付费：Anthropic 官方成本文档公布了企业部署下每位开发者活跃日均与月均的典型花费，九成用户的单日花费低于其中较低的分位阈值。当前 Anthropic API 的默认模型别名解析为 Opus 5.5、Sonnet 5.5 与 Haiku 5.5，上下文窗口最高 1M token、因模型而异；多数当前 1M 模型的会话会在接近 400K 的默认目标附近自动压缩。商务条款方面（Team、Enterprise、API、Bedrock、Google Cloud 的 Agent Platform、Microsoft Foundry），Anthropic 默认不使用你的代码训练生成模型；消费者方案下是否训练取决于你可自行关闭的数据改进设置，不开启时数据保留 30 天。",
+      "bestFor": [
+        "习惯终端优先的开发者：希望智能体能读懂整个仓库、跑测试套件、直接通过 git 提交，而不必手动搬运上下文",
+        "需要在 CI 侧做自动化的团队：在 GitHub Actions 或 GitLab CI/CD 中运行 Claude，Team 与 Enterprise 方案还提供逐 PR 的 Code Review 与 PR Steward",
+        "必须通过 Amazon Bedrock、Claude Platform on AWS、Google Cloud 的 Agent Platform 或 Microsoft Foundry 运行推理，并需要锁定模型版本、由管理员强制设置的企业"
+      ],
+      "notFor": [
+        "需要离线工作的人——Claude Code 必须联网，所有推理都在服务端执行",
+        "需要硬性、可预测月度封顶的预算负责人——方案用量限额只公布相对倍数而非绝对次数，API 计费的人均日均花费也存在长尾",
+        "标准化在 Sublime Text、Neovim 或 Eclipse 上、并希望有第一方编辑器插件的团队——官方 IDE 界面只有 VS Code 与 JetBrains，其余编辑器只能在内置终端里运行 CLI"
+      ],
+      "pros": [
+        "一套引擎、多种界面：终端、VS Code、JetBrains、Desktop、网页与移动端共用同一套 CLAUDE.md、设置与 MCP 配置",
+        "扩展性很深：hooks、skills、plugins、subagents 与 MCP 全部集中在一个主文档站点说明",
+        "Anthropic 公开真实的用量经济学数据（API 计费下开发者活跃日均花费的官方均值），而不是让团队自己估算",
+        "提供方灵活：Anthropic API、Claude for Teams/Enterprise、Amazon Bedrock、Claude Platform on AWS、Google Cloud 的 Agent Platform、Microsoft Foundry，还支持经 LLM 网关接入",
+        "商用条款默认不使用你的代码训练模型：不开启数据改进时仅保留 30 天，符合条件的 Enterprise 账号可申请零数据保留"
+      ],
+      "cons": [
+        "不包含在免费方案里：最便宜的席位就是 Pro 订阅，再往上直接是价格数倍于它的 Max，中间没有过渡档",
+        "方案限额只以 Pro 用量的倍数描述（Max 为 5 倍、Ultra 为 10 倍），且按滚动 5 小时与每周窗口计算，重度使用周很难提前预估",
+        "接近每天的发版节奏（2026 年 12 月 1 日至 4 日之间就有 v2.1.333 到 v2.1.337）意味着行为——包括成本核算——经常变化",
+        "原生 Windows 是最不成熟的界面：按平台文档，CLI 的 computer use 仅限 macOS，而且官方建议安装 Git for Windows，只为让 Bash 工具有一个可用 shell"
+      ],
+      "pricingVerdict": "可以把 Pro 当作试用席位，而不是主力价位：一旦触及滚动的 5 小时与每周用量上限，订阅上唯一的升档就是价格数倍于它的 Max，中间没有过渡档，定价页也不提供绝对用量数字供你规划。按 API 计费时，Anthropic 官方文档公布的人均活跃日均与月均典型花费见本页数据，重度日常使用下单一订阅通常比按 token 付费划算，但九成分位之外的长尾花费会明显抬升。混合团队可按席位费加用量做预算，并先试点一个月再决定是否签年付。",
+      "ratingRationale": "这是对照其主文档测得的最完整的终端优先编程智能体：多界面引擎、hooks/skills/plugins/subagents、五种部署后端和公开的成本数据，发版激进但透明。价值分被 Pro 与 Max 之间缺少中间档拉低——重度用户被迫付出数倍订阅费；智能体范式加上近乎每天的行为变化也抬高了易上手成本。支持只给中等偏上：有帮助中心文章、产品内反馈渠道和公开的 GitHub issue 跟踪，但付费个人除了反馈通道外没有直达人工的途径。",
+      "terms": {
+        "Paid subscription (Pro, Max, Ultra, Team, Enterprise) or usage-based API billing at per-token list prices": "付费订阅（Pro、Max、Ultra、Team、Enterprise），或按每 token 目录价的用量型 API 计费",
+        "The $0 Free plan does not include Claude Code - the feature comparison on claude.com/pricing lists Claude Code as 'No' for Free and 'Yes' for Pro, Max and Ultra. The only no-subscription path is API billing through a Claude Console account.": "$0 的 Free 方案不含 Claude Code——claude.com/pricing 的功能对比中，Claude Code 在 Free 一栏为 'No'，在 Pro、Max 与 Ultra 为 'Yes'。无需订阅的唯一途径是通过 Claude Console 账号走 API 计费。",
+        "Supported platforms": "支持的平台",
+        "System requirements": "系统要求",
+        "macOS 13.0+, Windows 10 1809+ or Server 2019+, Ubuntu 20.04+, Debian 10+, WSL; x64 or ARM64; 4 GB+ RAM; internet connection required": "macOS 13.0+、Windows 10 1809+ 或 Server 2019+、Ubuntu 20.04+、Debian 10+、WSL；x64 或 ARM64；内存 4 GB 以上；需要联网",
+        "Surfaces": "产品界面",
+        "Platforms": "平台",
+        "Terminal CLI, VS Code, JetBrains, Desktop app (macOS, Windows, Linux in beta), web at claude.ai/code, iOS and Android apps": "终端 CLI、VS Code、JetBrains、桌面应用（macOS、Windows，Linux 处于 beta）、claude.ai/code 网页版，以及 iOS 与 Android 应用",
+        "Release history": "发布历史",
+        "Versioning": "版本",
+        "GA on May 22, 2025 (v1.0.0); latest v2.1.337 on December 4, 2026; releases are near-daily": "2025 年 5 月 22 日 GA（v1.0.0）；最新版 v2.1.337 发布于 2026 年 12 月 4 日；发版频率接近每天",
+        "Default models": "默认模型",
+        "Models": "模型",
+        "On the Anthropic API the aliases resolve to Opus 5.5, Sonnet 5.5, Haiku 5.5; no Fable model is the default on any plan or provider - it must be selected explicitly": "在 Anthropic API 上，别名解析为 Opus 5.5、Sonnet 5.5、Haiku 5.5；任何方案或提供方都不默认使用 Fable 模型——必须显式选择",
+        "Context window": "上下文窗口",
+        "Up to 1M tokens, varying by model; Sonnet 5.x and Opus 4.7+ have native 1M windows; auto-compact's default target moved to near 400K tokens on most current 1M models in v2.1.334": "最高 1M token，因模型而异；Sonnet 5.x 与 Opus 4.7+ 原生支持 1M 窗口；v2.1.334 起，多数当前 1M 模型的 auto-compact 默认目标移至接近 400K token",
+        "API list prices": "API 目录价",
+        "Pricing": "定价",
+        "Per million tokens (input/output): Opus 5.5 $4/$20; Sonnet 5.5 $2/$10; Fable 5.2 $8/$40; Haiku 5.5 $0.10/$0.50 up to 100K prompt size, $0.50/$2.50 beyond": "按百万 token 计（输入/输出）：Opus 5.5 $4/$20；Sonnet 5.5 $2/$10；Fable 5.2 $8/$40；Haiku 5.5 在提示规模 100K 以内为 $0.10/$0.50，超出则为 $0.50/$2.50",
+        "Fast mode and residency": "Fast mode 与数据驻留",
+        "Fast mode for Opus 5.5 and Fable 5.2 costs 2x standard rates for up to 2.5x speed, in research preview in Claude Code; US-only inference is priced at 1.1x": "Opus 5.5 与 Fable 5.2 的 Fast mode 按标准费率的 2x 计费，速度最高 2.5x，在 Claude Code 中处于研究预览；仅限美国的推理按 1.1x 定价",
+        "Usage windows": "用量窗口",
+        "Limits": "限制",
+        "Subscription usage resets on a rolling five-hour window and a weekly window; Ultra removes the 5-hour cap for verified accounts; Team/Enterprise seats carry a per-seat allowance shared with Claude chat and Cowork": "订阅用量按滚动 5 小时窗口和每周窗口重置；Ultra 为已验证账号取消 5 小时上限；Team/Enterprise 席位带有的每席额度与 Claude 聊天及 Cowork 共享",
+        "Deployment options": "部署选项",
+        "Enterprise": "企业",
+        "Anthropic API / Console, Claude for Teams/Enterprise, Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform (formerly Vertex AI), Microsoft Foundry; corporate proxies and LLM gateways supported": "Anthropic API / Console、Claude for Teams/Enterprise、Amazon Bedrock、Claude Platform on AWS、Google Cloud 的 Agent Platform（原 Vertex AI）、Microsoft Foundry；支持企业代理与 LLM 网关",
+        "Data policy": "数据政策",
+        "Data and compliance": "数据与合规",
+        "Commercial plans (Team, Enterprise, API, cloud providers): no model training on code by default. Consumer plans: training only when the opt-out data-improvement setting is on. Retention: 30 days without opt-in, 5 years with; zero data retention for qualified Enterprise accounts": "商用方案（Team、Enterprise、API、云提供方）：默认不使用你的代码训练模型。消费者方案：仅当未关闭的数据改进设置处于开启状态时才训练。保留期：不开启为 30 天，开启为 5 年；符合条件的 Enterprise 账号支持零数据保留",
+        "Install methods": "安装方式",
+        "Native curl/PowerShell/CMD script (auto-updates), Homebrew (stable and @latest casks), WinGet, apt/dnf/apk": "原生 curl/PowerShell/CMD 脚本（自动更新）、Homebrew（stable 与 @latest cask）、WinGet、apt/dnf/apk",
+        "user": "用户",
+        "Trying Claude chat; not usable for Claude Code at all": "想试用 Claude 聊天；完全无法使用 Claude Code",
+        "Claude chat on web, desktop and mobile": "网页、桌面与移动端的 Claude 聊天",
+        "Web search and code execution in chat": "聊天内置的网页搜索与代码执行",
+        "Artifacts": "Artifacts",
+        "Claude Code": "Claude Code",
+        "Not included": "不包含",
+        "Usage": "用量",
+        "Limited usage every 5 hours and every week": "每 5 小时与每周均为有限用量",
+        "Billing cycle": "计费周期",
+        "seat (one user)": "席位（单个用户）",
+        "Individuals using Claude Code a few sessions a week": "每周用 Claude Code 处理若干会话的个人开发者",
+        "Claude Code in terminal, IDE, Desktop and web": "终端、IDE、Desktop 与网页端的 Claude Code",
+        "Claude chat, Data, Projects": "Claude 聊天、Data、Projects",
+        "Usage credits can be turned on for extra usage": "可开启用量额度以获得超出方案的用量",
+        "Annual plan": "年付方案",
+        "$200 billed up front, a $17/month effective rate": "$200 一次性支付年费，折合每月实际 $17",
+        "Rolling 5-hour and weekly limits; more usage than Free": "滚动 5 小时与每周限额；用量高于 Free",
+        "Fable models": "Fable 模型",
+        "Requires usage credits on this plan": "该方案下需使用用量额度才能调用",
+        "Overage": "超额",
+        "Optional usage credits with a monthly spend limit": "可选购用量额度，并设月度消费上限",
+        "Developers who code with Claude all day and hit Pro's 5-hour ceiling": "整天与 Claude 结对编码、会触及 Pro 的 5 小时上限的开发者",
+        "Everything in Pro": "Pro 的全部内容",
+        "Priority access at high traffic times": "流量高峰时段优先访问",
+        "Early access to advanced Claude features": "抢先体验 Claude 高级功能",
+        "5x Pro usage every 5 hours and every week": "每 5 小时与每周用量为 Pro 的 5 倍",
+        "Included up to half the weekly limit": "包含在内，最高可用到每周额度的一半",
+        "API credits": "API 额度",
+        "$100/month in Claude Platform API credits": "每月 $100 的 Claude Platform API 额度",
+        "Monthly only (annual option not shown on claude.com/pricing)": "仅支持月付（claude.com/pricing 上未列出年付选项）",
+        "People running very long or parallel agent tasks who need the 5-hour window removed": "运行超长或并行智能体任务、需要取消 5 小时窗口的用户",
+        "Everything in Max": "Max 的全部内容",
+        "Hand off and schedule tasks": "任务交接与定时调度",
+        "Usage credits beyond plan limits": "超出方案限额的用量额度",
+        "10x Pro usage every week": "每周用量为 Pro 的 10 倍",
+        "5-hour limit": "5 小时上限",
+        "Removed for verified accounts": "已验证账号取消该上限",
+        "$200/month in Claude Platform API credits": "每月 $200 的 Claude Platform API 额度",
+        "seat (per user)": "席位（按用户）",
+        "Team members who use Claude Code occasionally alongside chat": "在聊天之余偶尔使用 Claude Code 的团队成员",
+        "Claude Code and Claude Cowork": "Claude Code 与 Claude Cowork",
+        "SSO and central billing": "SSO 与集中计费",
+        "No model training on your content by default": "默认不使用你的内容训练模型",
+        "Up to $500/month pooled API credits": "每月最高 $500 的共享 API 额度池",
+        "Organization size": "组织规模",
+        "Teams of 2 to 150": "2 至 150 人的团队",
+        "More usage than Pro, per-seat allowance in rolling 5-hour and weekly windows": "用量高于 Pro，按席位在滚动 5 小时与每周窗口内分配额度",
+        "Seat tiers": "席位档位",
+        "Standard and Premium seats can be mixed": "Standard 与 Premium 席位可混配",
+        "Monthly or annual": "月付或年付",
+        "Team members who code with Claude all day": "整天与 Claude 结对编码的团队成员",
+        "Everything in Team Standard": "Team Standard 的全部内容",
+        "Admin controls and spend limits per member": "管理员控制与按成员设置的消费上限",
+        "Code Review, PR Steward and Claude Approvals (Team/Enterprise features)": "Code Review、PR Steward 与 Claude Approvals（Team/Enterprise 功能）",
+        "5x the usage of a Standard seat": "用量为 Standard 席位的 5 倍",
+        "Allowance sharing": "额度共享",
+        "Seat allowance is shared with Claude chat and Cowork": "席位额度与 Claude 聊天及 Cowork 共享",
+        "seat (per user, billed annually)": "席位（按用户，年付）",
+        "Large organizations needing SCIM, audit logs and network-level access control": "需要 SCIM、审计日志与网络级访问控制的大型组织",
+        "All Team features": "Team 的全部功能",
+        "Role-based access and fine-grained permissions": "基于角色的访问与细粒度权限",
+        "SCIM, audit logs, Compliance API": "SCIM、审计日志与 Compliance API",
+        "Custom data retention, IP allowlisting": "自定义数据保留期与 IP 白名单",
+        "HIPAA-ready offering": "满足 HIPAA 要求的交付选项",
+        "Starting price": "起价",
+        "US$20/seat/month plus tax, billed annually, 20-seat minimum": "US$20/席位/月（另加税费），按年计费，最低 20 席",
+        "Seat price plus usage billed at API rates on top": "席位费之外，用量按 API 费率另行计费",
+        "Annual": "年付",
+        "Zero data retention": "零数据保留",
+        "Qualified Enterprise accounts only, enabled per organization by the account team": "仅限符合条件的 Enterprise 账号，由客户团队按组织逐个启用",
+        "million tokens (per model, pay-as-you-go)": "百万 token（按模型，按量计费）",
+        "Scripting, CI, and teams that want per-token metering or cloud-provider billing": "脚本与 CI 场景，以及希望按 token 计量或走云提供方账单的团队",
+        "Full CLI and Agent SDK access": "完整的 CLI 与 Agent SDK 访问",
+        "Per-user reporting via Console dashboard and Claude Code Analytics API": "通过 Console 控制台与 Claude Code Analytics API 提供按用户的报表",
+        "OpenTelemetry export for self-metering": "支持 OpenTelemetry 导出以便自行计量",
+        "List prices (input/output per MTok)": "目录价（输入/输出，每 MTok）",
+        "Opus 5.5 $4/$20; Sonnet 5.5 $2/$10; Fable 5.2 $8/$40; Haiku 5.5 $0.10-$0.50/$0.50-$2.50 by prompt size": "Opus 5.5 $4/$20；Sonnet 5.5 $2/$10；Fable 5.2 $8/$40；Haiku 5.5 按提示规模 $0.10-$0.50/$0.50-$2.50",
+        "Typical spend": "典型花费",
+        "~$13/dev/active day and $150-250/dev/month average in Anthropic enterprise deployments": "Anthropic 企业部署中的均值：每位开发者每个活跃日约 $13，每人每月 $150-250",
+        "Controls": "控制项",
+        "Workspace spend limits; a dedicated 'Claude Code' API key workspace is auto-created": "支持工作区消费上限；系统会自动创建存放 'Claude Code' API key 的专用工作区",
+        "Core": "核心",
+        "Context": "上下文",
+        "Extensibility": "扩展性",
+        "Agents": "智能体",
+        "Automation": "自动化",
+        "IDE": "IDE",
+        "CI / code review": "CI / 代码审查",
+        "CI": "CI",
+        "chat": "聊天",
+        "tools and data": "工具与数据",
+        "cloud provider": "云提供方"
+      },
+      "features": {
+        "Agentic multi-file coding": {
+          "name": "智能体式多文件编码",
+          "description": "描述任务后，Claude 会自行规划方案、跨多个文件编辑、运行命令与测试，并在遇到失败时继续处理。Plan mode 先探索代码库、在动手前给出方案；按 Escape 可中止运行，/rewind 能把对话和代码恢复到早先的检查点。"
+        },
+        "Repo understanding and memory": {
+          "name": "仓库理解与记忆",
+          "description": "项目、用户与组织级的 CLAUDE.md 文件每次会话都会加载，用于存放编码规范与架构说明；若已有 AGENTS.md，会直接读取它。Claude 还会跨会话构建自动记忆，代码库导入功能用智能体搜索在几秒内映射大型仓库。"
+        },
+        "MCP (Model Context Protocol) support": {
+          "name": "MCP（Model Context Protocol）支持",
+          "description": "通过开放的 MCP 标准把 Claude Code 连接到外部工具与数据——设计文档、Jira、Slack 或内部 API。工具定义默认延后加载，进入上下文的只有工具名与服务器说明，真正调用某个工具时才载入其完整定义；/mcp 用于管理已配置的服务器。"
+        },
+        "Hooks": {
+          "name": "Hooks（钩子）",
+          "description": "在 Claude 每个动作的前后运行确定性的 shell 命令：每次编辑后自动格式化、提交前先 lint，或用 PreToolUse 钩子把测试输出裁剪为最后 100 行再交给模型，从而把数万 token 压缩到几百。"
+        },
+        "Skills, plugins and mods": {
+          "name": "Skills、plugins 与 mods",
+          "description": "skills 把可重复的工作流（例如 /review-pr）打包成按需加载的能力，不会撑大基础上下文；plugins 捆绑 skills、hooks 与 MCP 服务器，自 v2.1.337 起可从 git URL 安装；mods 为终端界面增加面板、命令与工具调用规则，组织可通过 managed-settings 统一管控。"
+        },
+        "Subagents, background agents and agent teams": {
+          "name": "Subagents、后台智能体与智能体团队",
+          "description": "把冗长的工作（跑测试、筛日志、取文档）委派给拥有各自上下文窗口的 subagents，只把摘要带回主会话。后台智能体可以在一个视图里并行运行完整会话；agent teams 默认关闭，需通过 CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS 开启，由一个主控智能体与若干队友协作，token 消耗约为普通的 7 倍。"
+        },
+        "Headless mode and Agent SDK": {
+          "name": "Headless 模式与 Agent SDK",
+          "description": "claude -p 接受管道输入并返回结果，适合脚本与 CI（例如把 git diff 喂给它做安全审查），--max-budget-usd 可为单次运行设置费用上限。Agent SDK 基于 Claude Code 的工具、权限与编排层构建自定义智能体。"
+        },
+        "Code review and PR automation": {
+          "name": "代码审查与 PR 自动化",
+          "description": "GitHub Actions 在被 @claude 提及时运行 Claude，分诊 issue 并开启 PR；GitLab CI/CD 提供同等能力。Team 与 Enterprise 方案下，Code Review 会在每个 PR 上以经核实的发现做行内评论，PR Steward 针对失败的检查和评审意见自动推送修复，/ship 则从终端开 PR 并全程跟进。"
+        }
+      },
+      "integrations": {
+        "VS Code": {
+          "note": "第一方扩展，支持行内 diff、@ 提及、计划审阅与会话历史；同一扩展也适用于 Cursor。"
+        },
+        "JetBrains IDEs": {
+          "note": "面向 IntelliJ、PyCharm、WebStorm 等的插件市场插件，支持交互式查看 diff 与共享选区；需要另行安装 Claude Code CLI。"
+        },
+        "GitHub": {
+          "note": "GitHub Actions 集成响应 @claude 提及，可把 issue 转成 PR；Team/Enterprise 增加逐 PR 的 Code Review、PR Steward 与 Claude Approvals，并支持 GitHub Enterprise Server。"
+        },
+        "GitLab": {
+          "note": "官方 GitLab CI/CD 集成在流水线任务中运行 Claude，用于审查与自动化，与 GitHub Actions 的集成方式相对应。"
+        },
+        "Slack": {
+          "note": "Claude Tag 在 Team 与 Enterprise 方案下让 @Claude 以组织的共享身份运行，把团队频道里的缺陷反馈以 pull request 形式路由回来。"
+        },
+        "MCP servers": {
+          "note": "基于开放的 Model Context Protocol 连接 Google Drive、Jira、Linear、Notion 或内部 API；管理员可通过托管配置对整个组织设置服务器的允许或禁止名单。"
+        },
+        "Amazon Bedrock": {
+          "note": "受支持的推理提供方，按 token 计入你的 AWS 账号；遥测与错误上报默认关闭，建议用 ANTHROPIC_DEFAULT_* 环境变量锁定模型版本。"
+        },
+        "Google Cloud's Agent Platform": {
+          "note": "原名 Vertex AI；走 GCP 计费并以 GCP 凭据认证，也是企业版 Desktop 部署开箱即用的唯一第三方提供方。"
+        },
+        "Sublime Text": {
+          "note": "没有第一方扩展：官方平台列表中的 IDE 界面只有 VS Code 与 JetBrains，Sublime 用户需在编辑器内置终端里运行 CLI。"
+        }
+      },
+      "faq": [
+        {
+          "question": "Claude Code 包含在免费的 Claude 方案里吗？",
+          "answer": "不包含。claude.com/pricing 的功能对比将 Claude Code 在 Free 方案一栏标为否，在 Pro、Max 与 Ultra 标为是。带访问权限的最低订阅是 Pro，选择年付时折合每月更便宜，具体价格以本页价目表为准。另一条途径是用 Claude Console 的 API key 按 token 付费，无需任何订阅。"
+        },
+        {
+          "question": "每位开发者每月实际要花多少钱？",
+          "answer": "Anthropic 的官方成本文档显示：在企业部署中按 API 计费时，每位开发者活跃日均与月均都有公布的平均值（见本页 API 方案的典型花费一行），九成用户的单日花费低于较低的分位阈值。公司建议先做一个月试点、统计真实用量，再决定是否全面推广。"
+        },
+        {
+          "question": "写代码时 Pro、Max 和 Ultra 有什么区别？",
+          "answer": "Pro 在滚动 5 小时与每周窗口内提供高于 Free 的用量，Fable 模型只能凭用量额度调用。Max 的价格与用量都是 Pro 的 5 倍：同样的窗口内用量翻五倍，Fable 最高可用到每周额度的一半，附带 Claude Platform API 额度（金额见价目表），并在流量高峰时优先访问。Ultra 在此基础上提供 10 倍于 Pro 的每周用量，对已验证账号取消 5 小时上限，API 额度也更高。"
+        },
+        {
+          "question": "Anthropic 会拿我发给 Claude Code 的代码训练模型吗？",
+          "answer": "在商用条款下——Team、Enterprise、API、Bedrock、Google Cloud 的 Agent Platform 与 Microsoft Foundry——默认不使用你的代码训练模型，除非管理员显式开启。在消费者方案（Free、Pro、Max、Ultra）下，Anthropic 仅当数据改进设置处于开启状态时才会使用账号数据（包括 Claude Code 的使用数据）训练，该设置属于可自行关闭的选项。保留期为不开启 30 天、开启 5 年；符合条件的 Enterprise 账号可申请零数据保留。"
+        },
+        {
+          "question": "可以在我的 IDE 里使用 Claude Code 吗？",
+          "answer": "可以。VS Code 与 JetBrains 系（IntelliJ、PyCharm、WebStorm 等）都有官方扩展，支持行内 diff、计划审阅与选区共享；VS Code 扩展也可以装进 Cursor。JetBrains 插件要求单独安装 CLI。其他编辑器能在内置终端里运行 CLI，但没有原生的 diff 界面。"
+        },
+        {
+          "question": "能通过 AWS、Google Cloud 或 Azure 使用 Claude Code 吗？",
+          "answer": "可以。Claude Code 能通过 Amazon Bedrock、Claude Platform on AWS、Google Cloud 的 Agent Platform（原 Vertex AI）与 Microsoft Foundry 运行推理，费用按 token 计入你的云账号。在这些提供方上，遥测与错误上报默认关闭，管理员还可锁定具体模型版本，避免别名升级让整个机群措手不及。"
+        },
+        {
+          "question": "系统要求是什么？",
+          "answer": "macOS 13.0+、Windows 10 1809+（或 Windows Server 2019+）、Ubuntu 20.04+ 或 Debian 10+（含 WSL），x64 或 ARM64 架构，内存 4 GB 以上，并且需要联网。Git 是可选的，但在原生 Windows 上建议安装 Git for Windows，让 Bash 工具使用 Git Bash 而不是 PowerShell。"
+        },
+        {
+          "question": "Claude Code 的上下文能装下多大的对话或代码库？",
+          "answer": "最高 1M token，视模型而定：方案对比写明上限 1M 且因模型而异，当前的 Opus 与 Sonnet 别名（Opus 5.5、Sonnet 5.5）原生带 1M 窗口。会话不会长期停留在 1M：接近 auto-compact 窗口时，较早的历史会被摘要压缩；v2.1.334（2026 年 12 月 1 日）起，多数当前 1M 模型的默认目标移至接近 400K token。"
+        }
+      ]
+    }
+  },
+
   "sources": [
     { "title": "Plans & pricing | Claude by Anthropic", "url": "https://claude.com/pricing", "accessedAt": "2026-12-05" },
     { "title": "Manage costs effectively - Claude Code Docs", "url": "https://code.claude.com/docs/en/costs", "accessedAt": "2026-12-05" },

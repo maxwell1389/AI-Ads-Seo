@@ -31,8 +31,8 @@ export function PageView({
         />
       ))}
       <Article page={page}>
-        {variant === "cta" ? <CtaBlock /> : null}
-        {variant === "form" ? <LeadForm source={page.route.path} /> : null}
+        {variant === "cta" ? <CtaBlock locale={page.locale} /> : null}
+        {variant === "form" ? <LeadForm source={page.route.path} locale={page.locale} /> : null}
       </Article>
     </>
   );

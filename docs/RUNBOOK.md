@@ -68,6 +68,57 @@ previous approval covered the previous content, not yours.
 
 ---
 
+## Translate a record into Chinese
+
+Chinese pages live under `/zh/` and are produced by the same composers as the
+English ones — only the data handed to them differs. You add a `locales.zh`
+block to an existing record; you never create a second record.
+
+```bash
+node scripts/check-record.ts data/products/<slug>.json
+```
+
+With no `zh` block it prints `no zh locale block on this record`. Once you start
+translating, it prints every remaining gap by name:
+
+```
+○ zh: 14 string(s) still untranslated — no zh pages yet
+    · spec label: Context window
+    · plan includes (Pro): Unlimited completions
+    · feature: Subagents
+    · faq: 3 translated, 8 in English
+```
+
+That list is the work order. When it reports `✓ zh: translation complete`, the
+`/zh/` routes for that record start existing on the next build.
+
+Two rules that are easy to get wrong:
+
+- **Put no numbers in the `zh` block.** It has no numeric fields by design. If a
+  Chinese sentence needs a price, phrase it so the price comes from the data, or
+  leave it out. A second copy of a number is how the two languages start
+  disagreeing.
+- **Keep proper nouns in Latin script.** Product names, model names, version
+  numbers and units stay as they are. Where the coverage checker demands a term
+  that genuinely should not be translated (an integration kind of `IDE`), map it
+  to itself — an explicit identity mapping is correct, a skipped one is not.
+
+Translating a record that is already `approved` invalidates that approval for
+the new content. Set it back to `draft` and have it re-read.
+
+### If a Chinese page fails the locale check
+
+```
+only 41% of content tokens are Chinese (minimum 60%) — untranslated English
+text remains on a zh page
+```
+
+Some generated sentence was not routed through `content-copy.ts`. Grep
+`src/lib/compose.ts` for literal English text — there should be none outside
+fact labels (which are never rendered) and the `Copy` keys.
+
+---
+
 ## The gate failed. Now what
 
 Read the output in order. Each section has a different cause.
