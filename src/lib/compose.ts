@@ -936,7 +936,10 @@ function composeComparison(entry: Comparison, route: Route, copy: Copy): Compose
 
   const sections: Section[] = [
     section(copy.h.decision, {
-      paragraphs: [entry.decision, entry.summary],
+      // `entry.decision` is already the page lede. Repeating it as the first
+      // paragraph would print the same sentence twice above the fold, which
+      // reads as padding and costs the reader the first thing they came for.
+      paragraphs: paragraphs(entry.summary),
       facts: [
         `Comparison decision: ${entry.decision}`,
         `Comparison summary: ${entry.summary}`,
