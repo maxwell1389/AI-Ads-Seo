@@ -79,7 +79,13 @@ export function missingTranslations(product: TranslatableProduct, locale: Locale
   };
 
   needTerm(product.pricingModel, "pricing model");
-  if (product.pricing.freeTier && product.pricing.freeTierNote) {
+  // Required whenever the note exists, not only when a free tier does.
+  // `localizeProduct` translates this field unconditionally, so gating the
+  // requirement on `freeTier` would let the checker and the renderer disagree
+  // about what reaches the page — the exact drift this checklist exists to
+  // prevent. A record can legitimately carry a note explaining the *absence*
+  // of a free tier, and that note is still prose a reader may see.
+  if (product.pricing.freeTierNote) {
     needTerm(product.pricing.freeTierNote, "free tier note");
   }
 

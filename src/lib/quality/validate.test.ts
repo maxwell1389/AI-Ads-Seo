@@ -106,6 +106,22 @@ describe("runQualityChecks", () => {
     expect(report.ok).toBe(true);
   });
 
+  it("applies a per-archetype template-dominance override", () => {
+    const pages = ["Acme", "Globex", "Initech"].map((brand, i) =>
+      page(`/tools/${brand.toLowerCase()}/alternatives`, "alternatives", clonedText(brand), factsFor(`f${i}`)),
+    );
+    // Without an override these fail; with one raised above the measured ratio
+    // they pass. The override exists so an archetype whose pages legitimately
+    // share vocabulary can be calibrated without loosening the whole site.
+    expect(runQualityChecks({ pages, thresholds }).dominance[0]!.ok).toBe(false);
+    const relaxed = runQualityChecks({
+      pages,
+      thresholds: { ...thresholds, overrides: { alternatives: { maxTemplateRatio: 0.99 } } },
+    });
+    expect(relaxed.dominance[0]!.ok).toBe(true);
+    expect(relaxed.dominance[0]!.threshold).toBe(0.99);
+  });
+
   it("flags an archetype whose pages are mostly one shared mould", () => {
     const report = runQualityChecks({
       pages: ["Acme", "Globex", "Initech"].map((brand, i) =>

@@ -90,9 +90,19 @@ interface Cache {
 
 let cache: Cache | null = null;
 
+/**
+ * Load and memoise the catalog.
+ *
+ * Memoisation is skipped outside production. Records are edited while the dev
+ * server is running — that is the whole point of the preview workflow — and a
+ * process-lifetime cache would silently serve the pre-edit data, making a
+ * freshly added translation look like a 404. Production builds read the disk
+ * once per build, where the cache is pure upside.
+ */
 function load(): Cache {
-  if (cache) return cache;
-  cache = {
+  const memoise = process.env.NODE_ENV === "production";
+  if (memoise && cache) return cache;
+  const loaded: Cache = {
     siteConfig: readJsonFile("site.config.json", SiteConfigSchema),
     categories: readJsonDir("categories", CategorySchema),
     products: readJsonDir("products", ProductSchema),
@@ -100,7 +110,13 @@ function load(): Cache {
     useCases: readJsonDir("use-cases", UseCaseSchema),
     questions: readJsonDir("questions", QuestionSchema),
   };
-  return cache;
+
+  // Translation coverage is derived from the same records, so it has to be
+  // invalidated on the same schedule or the two would disagree about which
+  // locale pages exist.
+  gapCache.clear();
+  if (memoise) cache = loaded;
+  return loaded;
 }
 
 /** Drop the memo. Used by the CLI tools after they write to `data/`. */

@@ -262,5 +262,264 @@
   "review": {
     "reviewStatus": "draft",
     "reviewNote": "REBRAND QUESTION - VERIFIED TRUE: Cursor was renamed 'Grok Build' on November 30, 2026. Evidence from fetched primary sources: (1) official announcement 'Cursor is now Grok Build' on forum.cursor.com/t/179623 (staff post by Colin, Nov 30, 2026: desktop app renamed, Grok Build TUI companion, IDE/sessions/third-party models unchanged, @Build replaces @Cursor from Dec 7, Agents Window open beta); (2) site-wide banner 'Cursor is now Grok Build' on every fetched cursor.com page, linking grok.com/product/build; (3) 'Cursor is now a part of SpaceX' blog (cursor.com/blog/joining-spacex, Aug 14, 2026) - acquisition completed, process started April 2026 with a SpaceXAI model-training partnership. NOT VERIFIED FROM FETCHED SOURCES - reviewer checklist: (a) cursor.com/pricing, cursor.com/docs/models-and-pricing, x.ai/pricing, grok.com (all pages) and web.archive.org snapshots all timed out from this build; plan figures therefore come from official forum STAFF posts (Colin/Mohit), which I treated as primary but are not the live pricing page - re-check against the page before approving. (b) Tier multipliers 'Premium 4x Plus / Super 15x / Ultra 50x' and the staff-adjacent claim that included usage is metered by model cost rather than tokens appear only in NON-staff forum posts quoting the pricing page - deliberately excluded from this record. (c) Annual prices verified by staff only for Plus ($80) and Ultra ($2,000); Premium annual (reported $300) and Super annual (reported $1,000) are set null. (d) Super's $100 is staff phrasing 'plans around $100/month (Super)' - confirm the exact figure. (e) Legacy Pro+ $60 and legacy Cursor Ultra $200 appear only in user posts; the June 1, 2026 Teams blog's $40/$32/$120/$96 predates The X Subscription teams tiers and may now be fully dead - verify status. (f) The $60 billion acquisition price is in secondary press coverage (streetinsider, Business Insider) only - the official blog states no price; excluded from the record. (g) Acquirer naming is inconsistent in primary text: blog says 'SpaceX' and 'SpaceXAI', forum announcement says 'SpaceXSI' - the vendor string may need a human pick. (h) launchedAt=2023 uses the Organization JSON-LD on cursor.com/careers and /brand ('foundingDate':'2023'), while cursor.com/about says 2022; neither states the product's March-2023 launch month. (i) Cursor Start (INR 649) was verified only as its July 28, 2026 launch - its availability under The X Subscription is unconfirmed; remove the row if dead. (j) '64% of Fortune 500' and all rating scores are vendor claim / editorial judgement. (k) Docs moved to docs.grok.com per a staff reply snippet in search results ('where is my dashboard' thread) - not fetched; the record avoids citing docs URLs except forum/changelog links. (l) Bugbot per-review pricing, 'Cursor Token Rate' ($0.25/MTok in secondary sources), model context windows for Grok 4.6/4.5, and Composer pricing: unverifiable, left out. (m) Grok 4.7 Terminal-Bench figure differs between two fetched sources (forum post says 38.0%, cursor.com/grok table says 37.6%) - benchmarks excluded from the record entirely."
+  },
+
+  "locales": {
+    "zh": {
+      "tagline": "源自 VS Code 的 AI 编辑器 Cursor，于 2026 年 11 月更名为 Grok Build：本地与云端 agent、不限次数的 Tab、评审机器人，以及每周刷新的 Grok 用量池。",
+      "overview": "Cursor 是一款 AI 代码编辑器，最初由 Anysphere fork 自 VS Code，如今位于 SpaceX 旗下。公司官方博客在 2026 年 8 月 14 日宣布 'Cursor 已被 SpaceX 正式收购'，为这一始于 2026 年 4 月与 SpaceXAI 在模型训练上的合作画上了句号。2026 年 11 月 30 日，Cursor 论坛发布官方公告停用旧名称：编辑器成为 Grok Build 桌面应用，并新增沿用了 Cursor agent 框架和第三方模型的终端产品 Grok Build TUI，而核心 IDE、agent 会话与第三方模型访问据称照常可用。cursor.com 挂出了全站 'Cursor is now Grok Build' 横幅，并继续提供下载、文档链接和更新日志。产品能力本身没有实质变化：Tab 补全、跨文件 Agent、运行在独立计算机上的云端 agent、协调子 agent 的 Projects、Bugbot 代码评审、Security Review 与 Rollouts 机器人、Origin 代码托管、带托管部署的 Live Apps、Agent SDK、CLI、iOS 远程控制和语音聊天。商业侧的变化比产品更快。2026 年 10 月 12 日，Cursor 个人套餐被 The X Subscription 取代：一个套餐覆盖 Grok、Grok Bot、Cursor 和 X Premium，共享一个按周刷新的 Grok 模型用量池；员工确认了从 Plus 到 Ultra 的各档价格，并确认第三方模型（Claude、GPT）在 Premium 及以上按 API 牌价从预付额度扣费——Plus 和 Free 则完全不含。旧 Cursor 套餐（如 Pro 等）不再向新订阅者出售，但存量用户可继续使用直到主动切换，且员工警告切换是单向的。因此，2026 年 12 月的买家评估的是一款强劲、迭代极快的编辑器，而它的品牌、模型阵容和计费体系在四个月内全部换了。",
+      "bestFor": [
+        "已经在为 Grok 或 X Premium 付费，希望把编码 agent、云端 agent 和评审机器人并入同一个每周用量池、而不是再买第二份订阅的开发者",
+        "希望从单一厂商获得编辑器内生的 Tab、Agent、Bugbot 和 Origin 代码托管，并接受套餐实际付费的模型是 Grok 4.5-4.7 与 Composer 2.5 的团队",
+        "不想离开 IntelliJ IDEA、PyCharm 或 WebStorm 又想用上 Cursor 的 agent 的 JetBrains 用户；自 2026 年 3 月起，付费套餐通过 Agent Client Protocol 提供该能力",
+        "按席位统一订阅的工程组织：Teams 席位价与个人同档一致（仅限月付），含 SSO、管理控制、用量分析与消费告警"
+      ],
+      "notFor": [
+        "日常主力是通过订阅内含额度使用 Claude 或 GPT 的开发者——Plus 和 Free 完全不含第三方模型，Premium 及以上从第一次请求起就按 API 牌价计费",
+        "需要供应商中立的买家：编辑器、第一方模型和用量池现在同属 SpaceX 的体系，而且从旧 Cursor 套餐切换到 The X Subscription 是单向的，还会合并你的账户",
+        "希望席位按年计费的财务团队：根据员工答复，自助团队套餐目前仅支持月付，因此 50 席位的预算需要走 Enterprise 销售报价"
+      ],
+      "pros": [
+        "品类中覆盖面最广的产品形态：桌面 IDE、网页、iOS、CLI、SDK、云端 agent、代码托管（Origin）、应用部署、语音聊天和评审机器人集于一身",
+        "Tab 补全在所有付费套餐上不限次数，且不占用每周用量池，以补全为核心的工作流成本可预测",
+        "第一方 Grok 4.5-4.7 与 Composer 2.5 由套餐内含池覆盖，且池按周刷新，单日高强度使用不会吃掉整月额度",
+        "员工在官方论坛回答价格与计费问题速度快且具体，包括公开纠正自己此前的答复",
+        "VS Code 血统让迁移成本低：帮助中心提供导入 VS Code 和 JetBrains 配置的指南，agent 还能通过 ACP 接入 JetBrains"
+      ],
+      "cons": [
+        "第三方模型不再由订阅付费覆盖：Premium 及以上 Claude 和 GPT 按 API 牌价计费，Plus 则完全不可用——这恰恰给许多用户当初购买 Cursor 的核心工作流重新定了价",
+        "自 2026 年 11 月 30 日更名以来，名称、文档、后台与论坛品牌仍在过渡期，链接、账单和套餐页面分散指向 cursor.com、grok.com 和 x.ai",
+        "套餐历史更迭频繁：2026 年 6 月重定 Teams 席位，10 月 12 日用 The X Subscription 取代个人套餐，11 月 30 日产品更名——五个月内三次商业侧变动",
+        "The X Subscription 对旧套餐持有者不可逆，且会把 Cursor 账户与 Grok 账户合并；入门档不含 Auto、Cloud Agents、Automations、Bugbot 和 Origin",
+        "用量上限是按周刷新的模型成本池而非请求次数，而量化它的页面（cursor.com/pricing、Models & Pricing 文档）在本次构建中无法核实"
+      ],
+      "pricingVerdict": "标价如今是最不重要的数字：Plus 买到的是 Tab 不限次数、但不含 Claude 或 GPT 的编辑器；重度 agent 用户可能在两个工作日内用完 Premium 的每周池，真正的开销落在按 API 牌价计费的第三方预付扣款上。决定花费的是模型选择而非套餐名称——员工自己说明内含用量是按成本计量的共享 Grok 模型池，Claude/GPT 在所有档位都在池外。如果你还在旧 Cursor 套餐上，请把切换视为不可逆，并与单独再买一份 Claude Code 或 Copilot 订阅来获取第三方用量的方案作对比。做预算时按人头对照套餐表逐档估算：轻度使用者看 Plus，需要云端 agent 与 Bugbot 的现实单人开发者看 Premium，全天候跑 agent 看 Super/Ultra；团队按席位对照 Teams 行，另加你实际消耗的第三方 token 费用。",
+      "ratingRationale": "综合分 3.5：产品本身可给 4.5——品类中已验证功能面最广（编辑器、不限次数 Tab、云端 agent、评审/安全/部署机器人、代码托管、应用、语音），员工响应异常积极。拖低综合分的是商业层：第三方模型自 2026 年 10 月起不再由订阅覆盖，恰恰为那些因模型选择而买 Cursor 的用户贬了值；单向账户合并、团队仅月付、到 2026 年 12 月仍在进行的名称/文档/后台迁移，都增加了竞品没有的购买风险。易用性保持高位，因为编辑体验和 VS Code 迁移确实低摩擦；支持为 3.5，是因为论坛员工出色而迅速，但销售响应只有个案依据，且计费界面横跨三个域名。",
+      "terms": {
+        "Individual subscriptions via The X Subscription (Free/Plus/Premium/Super/Ultra, monthly or annual), Teams seats at the same per-seat prices billed monthly only, Enterprise via sales quote; third-party models billed at API list prices from prepaid credit on Premium and above": "个人订阅走 The X Subscription（Free/Plus/Premium/Super/Ultra，可月付或年付）；Teams 按席位计价，每席位价格与同档个人价一致，仅支持月付；Enterprise 需向销售索取报价；Premium 及以上的第三方模型按 API 牌价从预付额度扣费",
+        "A Free plan exists on both structures. On The X Subscription its small allowance refreshes weekly; accounts still on the original Cursor Free plan reset monthly from signup day. Free Agent runs on the locked model Cursor Grok 4.6 Medium and does not use your own API keys; third-party models and BYOK start at Premium. All facts confirmed by Cursor staff forum replies (Oct 12 - Nov 11, 2026).": "两套订阅结构下都有 Free 套餐。在 The X Subscription 中，其少量额度每周刷新；仍留在原 Cursor Free 计划的账户自注册日起按月重置。Free 的 Agent 固定运行在锁定模型 Cursor Grok 4.6 Medium 上，不使用你自己的 API key；第三方模型和自带密钥（BYOK）从 Premium 起才可用。以上事实均由 Cursor 员工论坛回复确认（2026 年 10 月 12 日至 11 月 11 日）。",
+        "Product name": "产品名称",
+        "Vendor status": "厂商状态",
+        "Launched": "发布时间",
+        "Editor lineage": "编辑器源流",
+        "Surfaces": "产品形态",
+        "First-party models": "第一方模型",
+        "Grok 4.7 context window": "Grok 4.7 上下文窗口",
+        "Grok 4.7 API rates (staff-published table, per MTok)": "Grok 4.7 API 费率（员工发布的价目表，每 MTok）",
+        "Individual plan prices": "个人套餐价格",
+        "Usage pool mechanics": "用量池机制",
+        "Security and compliance": "安全与合规",
+        "Enterprise adoption claim": "企业采用率宣称",
+        "Naming": "命名",
+        "Company": "公司",
+        "Platform": "平台",
+        "Models": "模型",
+        "Pricing": "定价",
+        "Limits": "限制",
+        "Enterprise": "企业版",
+        "Renamed to Grok Build on November 30, 2026 (desktop app + TUI); cursor.com and downloads continue to serve it": "2026 年 11 月 30 日更名为 Grok Build（桌面应用 + TUI）；cursor.com 和下载渠道继续提供服务",
+        "Acquired by SpaceX; acquisition completed August 14, 2026 per official blog, following an April 2026 partnership with SpaceXAI on model training": "被 SpaceX 收购；官方博客称收购于 2026 年 8 月 14 日完成，此前 2026 年 4 月已与 SpaceXAI 就模型训练建立合作",
+        "2023 per Cursor's own Organization structured data (about page carries foundingDate 2022 for Anysphere)": "2023，依据 Cursor 自己的 Organization 结构化数据（关于页标注 Anysphere 的 foundingDate 为 2022）",
+        "VS Code-derived editor; help center ships 'Migrate from VS Code' and 'Migrate from JetBrains' guides; the new Agents Window is no longer built on VS Code internals": "源自 VS Code 的编辑器；帮助中心提供 'Migrate from VS Code' 与 'Migrate from JetBrains' 迁移指南；新的 Agents Window 不再构建于 VS Code 内部机制之上",
+        "Desktop (Windows, macOS, Linux), web, iOS app, CLI, SDK, Grok Bot, Marketplace": "桌面端（Windows、macOS、Linux）、网页、iOS 应用、CLI、SDK、Grok Bot、Marketplace",
+        "Grok 4.5, 4.6 (Aug 12, 2026), 4.7 (Sep 21, 2026); Composer 2/2.5; Auto routing (Cursor Router, Jul 22, 2026)": "Grok 4.5、4.6（2026 年 8 月 12 日）、4.7（2026 年 9 月 21 日）；Composer 2/2.5；Auto 路由（Cursor Router，2026 年 7 月 22 日）",
+        "256k standard, 500k long context, per the official model page": "标准 256k、长上下文 500k，依据官方模型页",
+        "$2.00 input / $0.50 cached / $6.00 output; Fast and 500k variants $4/$1/$12; 500k Fast $6/$1.50/$18": "输入 $2.00 / 缓存 $0.50 / 输出 $6.00；Fast 与 500k 变体 $4/$1/$12；500k Fast $6/$1.50/$18",
+        "Free $0; Plus $8/mo (annual $80); Premium $30/mo; Super $100/mo; Ultra $200/mo (annual $2,000); team seats same as personal tiers, monthly only": "Free $0；Plus $8/月（年付 $80）；Premium $30/月；Super $100/月；Ultra $200/月（年付 $2,000）；团队席位与个人同档同价，仅支持月付",
+        "One shared weekly pool of Grok-model usage across Grok apps, X and Cursor; third-party models billed separately at API list prices on Premium+; Tab unlimited and outside the pool": "Grok 应用、X 和 Cursor 共享同一个按周刷新的 Grok 模型用量池；Premium 及以上的第三方模型按 API 牌价单独计费；Tab 不限次数且不占用额度池",
+        "SOC 2, ISO 27001, ISO 42001, AIUC-1 (agent security certification earned Aug 13, 2026); Privacy Mode with zero data retention for voice chat": "SOC 2、ISO 27001、ISO 42001、AIUC-1（2026 年 8 月 13 日获得的 agent 安全认证）；语音聊天在 Privacy Mode 下零数据保留",
+        "Vendor claim on cursor.com/enterprise: 'Trusted by 64% of Fortune 500 companies'": "厂商在 cursor.com/enterprise 上的宣称：'被 64% 的财富 500 强公司采用'",
+        "user": "每用户",
+        "seat (per user)": "席位（按用户）",
+        "seat (quoted per org)": "席位（按组织报价）",
+        "user or seat": "每用户或每席位",
+        "Trying the editor and Tab; not enough pool for daily agent work": "体验编辑器和 Tab；用量池不足以支撑日常 agent 工作",
+        "Entry tier: one developer who codes on Grok/Composer models and does not need Claude or GPT in-plan": "入门档：单人开发者，主要用 Grok/Composer 模型编码，不需要套餐内含 Claude 或 GPT",
+        "The tier a former Pro $20 user is pointed to; adds every team-facing feature and third-party model access": "原 Pro 用户被引导选择的档位；补齐全部面向团队的功能和第三方模型访问",
+        "Heavy single users who exhaust Premium's weekly pool before the reset": "在每周重置前就会用完 Premium 用量池的重度个人用户",
+        "All-day agent users; the only tier whose annual price staff have confirmed ($2,000/person/year, vs $200/month plus tax)": "全天候跑 agent 的用户；员工唯一确认过年付价格的档位（$2,000/人/年，对比 $200/月另计税）",
+        "Companies standardizing on Premium, Super or Ultra seats; price shown for the Premium seat, which staff confirm equals personal tiers": "统一采购 Premium、Super 或 Ultra 席位的公司；此处显示 Premium 席位价，员工确认与个人同档一致",
+        "Organizations that must manage Grok and Cursor from one dashboard with a single usage pool": "需要在一个后台、一个用量池中统一管理 Grok 和 Cursor 的组织",
+        "Existing subscribers, who keep these plans and their included third-party usage until they switch": "已订阅的存量用户：在主动切换前可继续使用这些套餐及其内含的第三方用量",
+        "Developers in India paying via UPI for everyday agent work": "印度的开发者，通过 UPI 付费，用于日常 agent 工作",
+        "The full Grok Build / Cursor editor": "完整的 Grok Build / Cursor 编辑器",
+        "Agent with included free usage": "Agent，附带内含的免费用量",
+        "Desktop, web, iOS and CLI surfaces": "桌面、网页、iOS 和 CLI 全形态",
+        "Unlimited Tab completion": "不限次数的 Tab 补全",
+        "Base shared Grok-usage pool usable in Cursor, Grok apps and on X": "基础共享 Grok 用量池，可在 Cursor、Grok 应用和 X 上使用",
+        "X tools (creator tools, fewer ads)": "X 工具（创作者工具、更少广告）",
+        "Everything in Plus": "包含 Plus 的全部内容",
+        "Auto, Cloud Agents, Automations, Bugbot and Origin": "Auto、Cloud Agents、Automations、Bugbot 和 Origin",
+        "Grok Bot": "Grok Bot",
+        "X Premium features (checkmark, ad-free scrolling per announcement)": "X Premium 功能（按公告：认证勾选标识、无广告信息流）",
+        "Everything in Premium": "包含 Premium 的全部内容",
+        "More included weekly usage": "每周内含用量更多",
+        "Priority access": "优先使用权",
+        "Everything in Super": "包含 Super 的全部内容",
+        "Largest weekly shared usage pool of Grok models": "Grok 模型每周共享用量池中最大的一档",
+        "Ad-free X timeline": "无广告的 X 信息流",
+        "SSO": "单点登录（SSO）",
+        "Admin controls and consolidated billing": "管理员控制与合并出账",
+        "Usage analytics": "用量分析",
+        "SOC 2": "SOC 2",
+        "One dashboard across Grok and Cursor": "Grok 与 Cursor 统一后台",
+        "Single usage pool": "统一用量池",
+        "Invoice/PO and annual agreements via sales": "发票/采购单与年度协议需通过销售办理",
+        "Included third-party model usage until you switch": "内含的第三方模型用量，直到你切换为止",
+        "Grandfathered monthly pools instead of weekly ones": "沿用旧制的按月用量池（而非按周）",
+        "Generous access to Grok 4.5 and Composer": "Grok 4.5 与 Composer 的宽松用量",
+        "More agent requests than Free": "比 Free 更多的 agent 请求数",
+        "Always-on cloud agents": "常驻的云端 agent",
+        "iOS app, plugins, MCP servers, hooks, skills": "iOS 应用、插件、MCP 服务器、hooks、skills",
+        "Usage": "用量",
+        "Third-party models": "第三方模型",
+        "Annual rate": "年付价格",
+        "Not on Plus": "Plus 不含",
+        "Tab": "Tab 补全",
+        "BYOK": "自带密钥（BYOK）",
+        "Price confirmation": "价格确认",
+        "Annual billing": "按年计费",
+        "Not the old Ultra": "并非旧 Ultra",
+        "Seat prices": "席位价格",
+        "Billing cycle": "计费周期",
+        "Vs legacy Teams": "对比旧 Teams",
+        "Solo teams": "单人团队",
+        "Remote control": "远程控制",
+        "Pro": "Pro",
+        "Older Teams seats": "更早的 Teams 席位",
+        "Switching": "关于切换",
+        "Price": "价格",
+        "Current status": "当前状态",
+        "Small included allowance; on X Subscription accounts it refreshes weekly, on legacy Cursor Free accounts monthly from signup day": "内含额度较小；The X Subscription 账户每周刷新，旧的 Cursor Free 账户自注册日起按月重置",
+        "Agent runs on the locked model Cursor Grok 4.6 Medium; own API keys not used on Free": "Agent 固定运行在锁定模型 Cursor Grok 4.6 Medium 上；Free 不使用自己的 API key",
+        "Not included; Claude and GPT require Premium or above": "不包含；Claude 和 GPT 需要 Premium 及以上档位",
+        "$80/year confirmed by staff; downgrade renews monthly at $8, annual terms are not restored": "员工确认 $80/年；降级后按 $8 月度续费，年度条款不恢复",
+        "Cursor's own models only at fixed settings: Grok 4.7, Grok 4.6, Grok 4.5, Composer 2.5": "仅含 Cursor 自家模型且为固定设置：Grok 4.7、Grok 4.6、Grok 4.5、Composer 2.5",
+        "Auto, Cloud Agents, Automations, Bugbot, Origin, third-party models, BYOK - all start at Premium": "Auto、Cloud Agents、Automations、Bugbot、Origin、第三方模型、BYOK 均从 Premium 起提供",
+        "Unlimited on all paid plans and does not count against the weekly pool": "所有付费套餐均不限次数，且不占用每周用量池",
+        "Included as access, billed separately at API list prices from prepaid credit, with spending caps; staff did not quote an annual price": "内含的是访问资格，费用按 API 牌价从预付额度单独结算，并设有消费上限；员工未给出年付价格",
+        "Own Anthropic key supported; a Claude Pro subscription does not carry over into Cursor": "支持使用自己的 Anthropic key；Claude Pro 订阅不能在 Cursor 内抵用",
+        "Weekly pool with more included usage than Plus; multiplier stated only on pages this build could not fetch": "每周用量池，内含用量多于 Plus；具体倍率仅见于本次未能抓取的页面",
+        "Staff describe it as the plan 'around $100/month' in the new lineup; annual price not stated by staff": "员工在新价目中将其描述为'约 $100/月'的档位；年付价格未获员工说明",
+        "Larger weekly shared pool than Premium": "每周共享用量池大于 Premium",
+        "Individual plans only; self-serve team plans are monthly-only": "仅个人套餐支持；自助团队套餐只能月付",
+        "Staff: this is a new plan with a shared Grok pool, distinct from the discontinued Cursor Ultra plan and not sold on the same terms": "员工：这是带共享 Grok 用量池的新套餐，与已停售的 Cursor Ultra 不同，也不按相同条款出售",
+        "Premium, Super and Ultra seats at the same per-seat monthly prices as individual plans ($30/$100/$200)": "Premium、Super、Ultra 席位与个人套餐同价按月计费（$30/$100/$200）",
+        "Monthly only for self-serve teams; annual team agreements go through sales": "自助团队仅支持月付；团队年度协议需走销售",
+        "Staff: lower per seat than the older Cursor Teams plan, with 3x more coding usage": "员工：单席位比旧的 Cursor Teams 更便宜，编码用量为其 3 倍",
+        "A one-person team seat costs the same and gets the same weekly usage as personal Premium; converting a team back to personal is not supported": "单人团队的席位价格与每周用量同个人 Premium；不支持把团队席位转回个人套餐",
+        "Not published; sales quote required (staff announcement and contact-sales links)": "未公开；需销售报价（见员工公告与联系销售链接）",
+        "Off by default for Enterprise orgs; admins enable it in org security settings (Oct 6, 2026 changelog)": "Enterprise 组织默认关闭；由管理员在组织安全设置中开启（2026 年 10 月 6 日更新日志）",
+        "$20/month per staff (Oct 20, 2026); staff point new Pro users at Premium ($30) as the closest equivalent": "员工口径为 $20/月（2026 年 10 月 20 日）；新 Pro 用户被引导选择 Premium（$30）作为最接近的替代",
+        "Standard was $40/month or $32 annual; Premium seat was $120/month or $96 annual with 5x usage (official June 1, 2026 pricing post)": "Standard 为 $40/月或 $32/年；Premium 席位为 $120/月或 $96/年，含 5 倍用量（官方 2026 年 6 月 1 日定价帖）",
+        "One-way: subscribing to The X Subscription combines your Cursor and Grok accounts and cannot be undone": "单向：订阅 The X Subscription 会合并你的 Cursor 和 Grok 账户，且无法撤销",
+        "Rs 649 per month, tax-inclusive, payable via UPI (staff announcement July 28, 2026)": "每月 Rs 649，含税，可通过 UPI 支付（员工公告，2026 年 7 月 28 日）",
+        "Launched pre-X Subscription; whether it still sells alongside Plus/Premium is unverified": "发布于 The X Subscription 之前；目前是否仍与 Plus/Premium 同售未获证实",
+        "Editor": "编辑器",
+        "Agents": "Agent",
+        "Automation": "自动化",
+        "Extensibility": "扩展能力",
+        "IDE": "IDE",
+        "code hosting / CI events": "代码托管 / CI 事件",
+        "chat": "聊天工具",
+        "CI": "CI",
+        "telemetry / monitoring": "遥测 / 监控",
+        "deployment platform": "部署平台",
+        "model provider": "模型供应商"
+      },
+      "features": {
+        "Tab completion": {
+          "name": "Tab 补全",
+          "description": "针对你即将进行的编辑，给出多行、感知整个项目的补全。所有付费套餐不限次数，且不计入每周用量池，因此永远不会与 agent 开销争抢额度（员工确认，2026 年 10 月）。"
+        },
+        "Agents: local, cloud and Projects": {
+          "name": "Agent：本地、云端与 Projects",
+          "description": "Agent 通过模型专属 harness 跨文件编辑；云端 agent 在各自独立的计算机上运行，可订阅 PR/Slack/cron 事件并把工作推进到完成；Projects 能为长达数月的工作协调数千个子 agent，并自带云端机器（2026 年 8-9 月发布）。"
+        },
+        "Code review, security and deploy bots": {
+          "name": "代码评审、安全与部署机器人",
+          "description": "Bugbot 审查 PR；Security Review 按 PR 报告可被利用的漏洞；Rollouts 对照你的遥测数据盯部署并标记回归。Rollouts 与 Security Review 仅在 Teams 和 Enterprise 提供（2026 年 9 月 23 日）。"
+        },
+        "Origin: code hosting and app marketplace": {
+          "name": "Origin：代码托管与应用市场",
+          "description": "Cursor 托管仓库、PR 与检查，并与 GitHub 双向同步，自 2026 年 8 月 17 日起对所有付费套餐开放；Origin 市场列出 20 多个覆盖部署、CI、评审、安全与监控的应用（Cloudflare、Vercel、Buildkite、Sentry、Linear、Semgrep 等，2026 年 10 月 13 日）。"
+        },
+        "Live Apps": {
+          "name": "Live Apps",
+          "description": "云端 agent 可搭建 Web 应用脚手架、开通 Postgres、在 Cursor SSO 后配置鉴权，并在安全检查后部署到公网 URL；管理员能看到每个应用与密钥，并可封禁或取消发布（2026 年 11 月 5 日，限开通云端 agent 的付费套餐）。"
+        },
+        "Grok 4.7 with 256k/500k context": {
+          "name": "Grok 4.7（256k/500k 上下文）",
+          "description": "2026 年 9 月 21 日发布的第一方前沿模型，面向长周期编码与知识工作；标准窗口 256k，长上下文 500k；官方模型页称'与 Grok 4.6 同价同速'；在个人与团队套餐中由内含用量覆盖。"
+        },
+        "Agent SDK, CLI and voice": {
+          "name": "Agent SDK、CLI 与语音",
+          "description": "以 agents-as-code 方式开发，支持评测与一条命令部署（2026 年 10 月 20 日 GA）；CLI 可通过 Agent Client Protocol 嵌入其他编辑器；基于 Grok Voice 的实时语音聊天在 Privacy Mode 下零数据保留（2026 年 11 月 6 日），在 iOS 上可用 'Hey Siri, call Cursor' 唤起。"
+        }
+      },
+      "integrations": {
+        "JetBrains IDEs": {
+          "note": "自 2026 年 3 月 4 日起官方支持：在 JetBrains 的 AI 聊天中用 Cursor CLI 运行 'agent acp'；覆盖 OpenAI、Anthropic、Google 和 Cursor 模型；所有付费套餐免费可用——嵌入的是 agent，而非编辑器。"
+        },
+        "GitHub": {
+          "note": "Agent SDK 机器人可被 GitHub PR、评论和 CI 事件唤醒，无需公开 webhook；Origin 与 GitHub 仓库双向同步 PR 评论；自 2026 年 12 月 7 日起，标记 @Build 取代 @Cursor。"
+        },
+        "GitLab": {
+          "note": "GitLab 的 PR 与 CI 事件可触发 Agent SDK 机器人（2026 年 10 月 20 日更新日志）；截至 2026 年 11 月 5 日发布，基于 GitLab 的 Live Apps 部署仍标注'即将推出'。"
+        },
+        "Slack": {
+          "note": "Slack 提及与私信可唤醒 Agent SDK 机器人，并按线程保持会话连续（2026 年 10 月 20 日）；团队消费告警经 Slack 送达（2026 年 6 月定价帖）；自 2026 年 12 月 7 日起 @Build 取代 @Cursor。"
+        },
+        "Buildkite": {
+          "note": "面向 Origin 仓库的第一方 CI 应用：Buildkite 可在 Cursor 托管的代码上运行既有 GitHub Actions workflow 及其原生 pipeline（2026 年 8 月 17 日更新日志；市场列表见 2026 年 10 月 13 日）。"
+        },
+        "Datadog": {
+          "note": "Rollouts 对接包括 Datadog 在内的遥测供应商，按环境对照日志、指标与 trace 验证部署，并在 PR 上报告结论（2026 年 9 月 23 日更新日志）。"
+        },
+        "Vercel": {
+          "note": "Origin 应用扩展为每个 PR 提供预览部署，并在合并后发布到生产（2026 年 8 月 17 日）；Vercel 也出现在 Origin 市场的部署分类中（2026 年 10 月 13 日）。"
+        },
+        "Anthropic (Claude models)": {
+          "note": "2026 年间员工宣布 Claude Opus 5、Sonnet 5 和 Fable 5/5.1 进入 Cursor；在 The X Subscription 下，第三方模型需要 Premium 及以上，按 API 牌价从预付额度扣费，Premium+ 可使用自己的 Anthropic API key。"
+        },
+        "Neovim": {
+          "note": "不存在 Neovim 集成，因为 Cursor 本身就是编辑器——它是 VS Code fork 而非插件；想在 Neovim 中用上 Cursor 的 agent 的人可在任意终端运行其 CLI，但没有编辑器界面。"
+        }
+      },
+      "faq": [
+        {
+          "question": "Cursor 还叫 Cursor 吗，还是已经更名为 Grok Build？",
+          "answer": "已更名。2026 年 11 月 30 日的官方公告停用了 Cursor 之名：编辑器成为 Grok Build 桌面应用，并新增面向终端的 Grok Build TUI；此前 SpaceX 完成的收购已于 2026 年 8 月 14 日官宣。cursor.com 仍托管该产品并展示 'Cursor is now Grok Build' 横幅；员工表示 IDE、agent 会话与第三方模型照常可用。"
+        },
+        {
+          "question": "2026 年 12 月，Cursor（Grok Build）怎么收费？",
+          "answer": "新客户购买的是 The X Subscription，个人档从 Free、Plus、Premium 到 Super、Ultra 共五档，月付/年付的具体价格以本页套餐表为准，均为员工确认的口径。Teams 席位价与个人同档一致（$30/$100/$200 每月），仅支持月付。Enterprise 只接受销售报价。Pro 等旧 Cursor 套餐已不再向新订阅者出售。"
+        },
+        {
+          "question": "Claude 和 GPT 现在还算在 Cursor 的订阅里吗？",
+          "answer": "不再是以前的方式。Plus 和 Free 完全不含第三方模型（Plus 只覆盖固定设置下的 Grok 4.5/4.6/4.7 与 Composer 2.5，甚至不含 BYOK）。从 Premium 起可用 Claude 和 GPT，但按 API 牌价从预付额度单独计费，并设消费上限。若从旧套餐切换，内含的第三方用量随切换即告终止，且切换不可逆。"
+        },
+        {
+          "question": "Cursor 的用量限制到底怎么运作？",
+          "answer": "付费的 X Subscription 套餐共享一个按周刷新的 Grok 模型用量池，在 Grok 应用、X 上的 Grok 标签页和 Cursor 之间通用——不按月上，也不按请求次数计。Tab 补全在付费套餐上不限次数且不占用额度池。旧的 Cursor Free 仍自注册日起按月重置；X Subscription 的 Free 账户按周重置。"
+        },
+        {
+          "question": "我该从旧 Cursor 套餐切换到 The X Subscription 吗？",
+          "answer": "只有当共享的 Grok 池确实能取代你另行付费的工具时才值得。员工明确说：切换会合并你的 Cursor 与 Grok 账户、不可逆，并且会失去旧套餐保留的第三方内含用量。若工作流以 Claude 或 GPT 为主，Premium 按牌价计费的第三方开销可能比旧 Pro 与现 Premium 之间的月费差更大；若以 Grok 为主，官方称单位美元用量优于被替换的旧套餐。"
+        },
+        {
+          "question": "我能在 IntelliJ 或 PyCharm 里用 Cursor 的 agent 吗？",
+          "answer": "可以，自 2026 年 3 月 4 日起通过 Agent Client Protocol：在 Cursor CLI 中运行 'agent acp'，并在 JetBrains 的 AI 聊天中接入，使用你的 Cursor 账户认证。它提供的是 Cursor 的 agent 与多供应商模型访问，而非 Tab 补全或编辑器本身；所有付费套餐用户均可使用。"
+        },
+        {
+          "question": "免费档到底能做什么？",
+          "answer": "编辑器本身完全可用，Agent 也能用内含的免费额度运行——但固定在锁定模型 Cursor Grok 4.6 Medium 上，不能用自己的 API key，且员工形容额度小到一次 agent 会话就可能用尽当期。Bugbot、Origin、云端 agent 和第三方模型属于付费范围，从 Premium 起提供。"
+        },
+        {
+          "question": "计费出问题时谁来支持 Cursor，响应有多快？",
+          "answer": "支持走官方论坛和邮箱（The X Subscription 合并后为 support@x.ai，此前为 hi@cursor.com）。Colin、Mohit 等员工会在数天内回复计费帖，并公开纠正自己先前的说法。也存在缺口：2026 年 10 月有机构买家反映多日联系销售团队无人回复，且文档/后台链接正处于 cursor.com、grok.com 和 x.ai 之间的迁移中。"
+        }
+      ]
+    }
   }
 }

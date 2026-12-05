@@ -66,6 +66,8 @@ const EN = {
   whyLeave: (name: string) => `Why you would leave ${name}`,
   altsAtGlance: (count: number, name: string) =>
     `${count} ${name} alternative${count === 1 ? "" : "s"}, at a glance`,
+  altsLede: (count: number, name: string) =>
+    `We cover ${count} product${count === 1 ? "" : "s"} that compete directly with ${name}, scored on the same criteria and priced from vendor pages rather than from a sales conversation.`,
   altSection: (name: string) => name,
 
   // --- table column headers, keyed by the English label ------------------
@@ -409,6 +411,8 @@ const ZH: Copy = {
   stayingRight: (name: string) => `什么情况下继续用 ${name} 才对`,
   whyLeave: (name: string) => `你为什么会想离开 ${name}`,
   altsAtGlance: (count: number, name: string) => `${count} 个 ${name} 替代品一览`,
+  altsLede: (count: number, name: string) =>
+    `我们收录了 ${count} 个与 ${name} 直接竞争的产品，评分标准一致，价格取自厂商公开页面而非销售报价。`,
   altSection: (name: string) => name,
 
   th: {

@@ -785,7 +785,7 @@ function composeAlternatives(p: Product, route: Route, copy: Copy): ComposedPage
     title: copy.title.alternatives(alts.length, p.name, year),
     metaDescription: copy.meta.alternatives(p.name),
     h1: copy.title.alternatives(alts.length, p.name, year),
-    lede: copy.s.entryPriceNote,
+    lede: copy.altsLede(alts.length, p.name),
     sections,
     breadcrumbs: [
       { name: messages.breadcrumbHome, path: `${prefix}/` },

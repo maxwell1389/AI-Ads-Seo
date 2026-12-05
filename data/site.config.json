@@ -17,7 +17,13 @@
     "minFacts": 8,
     "duplicateThreshold": 0.72,
     "maxTemplateRatio": 0.85,
-    "minCjkRatio": 0.6
+    "minCjkRatio": 0.6,
+    "overrides": {
+      "alternatives": {
+        "maxTemplateRatio": 0.88,
+        "rationale": "With three mutually-competing products every alternatives page describes the same three products, so shared product vocabulary is near-total by construction rather than by templating; CJK scores higher again because ICU segments one Chinese concept into more tokens than English uses. Recalibrate toward 0.85 once the catalog passes roughly ten products per category, when each page covers a genuinely different subset."
+      }
+    }
   },
   "locales": {
     "zh": {

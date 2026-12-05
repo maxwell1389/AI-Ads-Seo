@@ -166,6 +166,29 @@ describe("missingTranslations", () => {
     expect(missing).toContain("spec value (Context window): 200k tokens");
   });
 
+  // The checker and `localizeProduct` have to agree about what reaches the
+  // page. localizeProduct renders freeTierNote whenever it exists, so the
+  // checker must require it whenever it exists — gating the requirement on
+  // `freeTier` let a record report "translation complete" while shipping an
+  // untranslated note, which is the one failure this checklist exists to stop.
+  it("requires the free tier note even when there is no free tier", () => {
+    const withoutFreeTier = (zh: ProductLocale) => ({
+      ...product(zh),
+      pricing: { ...product(zh).pricing, freeTier: false },
+    });
+
+    // Covered: no gap, and turning the free tier off does not create one.
+    expect(missingTranslations(withoutFreeTier(completeZh), "zh")).toEqual([]);
+
+    // Uncovered: still reported, because localizeProduct renders the note
+    // whether or not a free tier exists.
+    const incomplete = { ...completeZh, terms: { ...completeZh.terms } };
+    delete incomplete.terms["Limited to short sessions"];
+    expect(missingTranslations(withoutFreeTier(incomplete), "zh")).toContain(
+      "free tier note: Limited to short sessions",
+    );
+  });
+
   // Version strings and bare numbers are not prose. Demanding a translation
   // for them would bury the real gaps in noise.
   it("does not require a translation for a value with no English words in it", () => {

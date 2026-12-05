@@ -230,6 +230,8 @@ export const SiteConfigSchema = z.object({
         z.object({
           minWords: z.number().int().positive().optional(),
           minFacts: z.number().int().positive().optional(),
+          duplicateThreshold: z.number().min(0).max(1).optional(),
+          maxTemplateRatio: z.number().min(0).max(1).optional(),
           /**
            * Required whenever a floor is lowered below the global one. The
            * reason lives next to the number, in version control, where whoever

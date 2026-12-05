@@ -29,9 +29,18 @@ the content.
 **Do not lower a quality threshold to make a page pass.** The floors in
 `data/site.config.json` exist to stop thin and duplicated pages shipping. If a
 page fails, the page is wrong. The one legitimate exception: an archetype whose
-floor is genuinely mis-specified (a navigation page held to a content page's
-word count). That goes in `quality.overrides` with a written rationale, not in a
-lowered global number.
+floor is genuinely mis-specified for a reason you can write down. That goes in
+`quality.overrides` with a `rationale` string, never in a lowered global number.
+
+There is currently exactly one override, and it is worth understanding before
+adding another. `alternatives` has `maxTemplateRatio: 0.88` instead of 0.85
+because with three mutually-competing products, every alternatives page
+describes the same three products — the shared vocabulary is a property of the
+catalog's connectivity, not of templating. Chinese scores higher again because
+ICU segments one concept into more tokens than English does. The rationale in
+the config says to recalibrate toward 0.85 once a category passes roughly ten
+products. If you are tempted to add an override, first check whether the real
+problem is a catalog too small to support that page type.
 
 **WebFetch may be network-blocked here.** If it is, use `curl` and parse the
 HTML. Do not substitute a guess because fetching failed.

@@ -29,7 +29,15 @@ export interface QualityThresholds {
   /** Minimum share of CJK content tokens required on a `zh` page. */
   minCjkRatio?: number;
   /** Per-archetype floors, keyed by archetype name. */
-  overrides?: Record<string, { minWords?: number; minFacts?: number }>;
+  overrides?: Record<
+    string,
+    {
+      minWords?: number;
+      minFacts?: number;
+      duplicateThreshold?: number;
+      maxTemplateRatio?: number;
+    }
+  >;
 }
 
 export interface QualityPage {
@@ -131,11 +139,15 @@ export function runQualityChecks({
       bodyText: page.bodyText,
     }));
 
-    for (const pair of findNearDuplicates(siblings, { threshold: thresholds.duplicateThreshold })) {
+    const override = thresholds.overrides?.[archetype] ?? {};
+    const duplicateThreshold = override.duplicateThreshold ?? thresholds.duplicateThreshold;
+    const maxTemplateRatio = override.maxTemplateRatio ?? thresholds.maxTemplateRatio;
+
+    for (const pair of findNearDuplicates(siblings, { threshold: duplicateThreshold })) {
       duplicates.push({ ...pair, archetype });
     }
 
-    const result = templateDominance(siblings, { maxTemplateRatio: thresholds.maxTemplateRatio });
+    const result = templateDominance(siblings, { maxTemplateRatio });
     let worst = { id: "", templateRatio: 0 };
     for (const page of result.pages) {
       if (page.templateRatio > worst.templateRatio) worst = { id: page.id, templateRatio: page.templateRatio };
@@ -146,7 +158,7 @@ export function runQualityChecks({
       sampled: result.sampled,
       worst: worst.templateRatio,
       worstPath: worst.id,
-      threshold: thresholds.maxTemplateRatio,
+      threshold: maxTemplateRatio,
     });
   }
 
