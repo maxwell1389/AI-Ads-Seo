@@ -251,7 +251,19 @@ export type SiteConfig = z.infer<typeof SiteConfigSchema>;
 
 export const PricingPlanSchema = z.object({
   name: z.string().min(1),
-  /** Null means "not disclosed" — never invent a number. */
+  /**
+   * Both fields are a MONTHLY rate, in the plan currency.
+   *
+   * `priceAnnual` is the effective per-month price when the plan is billed
+   * annually — not the annual total. This matches how vendors advertise
+   * ("$20/month, or $17/month billed annually") and how buyers read a plan
+   * table, and it keeps the two columns directly comparable. Storing an annual
+   * total here instead would put $200 under a column headed "annual" next to
+   * $20 under "monthly", on a site whose entire claim is that its prices are
+   * checked.
+   *
+   * Null means "not disclosed" — never invent a number.
+   */
   priceMonthly: z.number().nonnegative().nullable(),
   priceAnnual: z.number().nonnegative().nullable(),
   currency: z.string().length(3),

@@ -1,0 +1,225 @@
+{
+  "slug": "cursor-vs-github-copilot",
+  "products": ["cursor", "github-copilot"],
+  "decision": "You are choosing between replacing your editor and extending it. Cursor — now sold as Grok Build, after SpaceX completed its acquisition — is a VS Code-derived editor whose subscription pays for its own models from a weekly usage pool while Claude and GPT bill separately from prepaid credit. GitHub Copilot runs inside the editors you already use and meters everything except completions in dollar-pegged credits on GitHub itself. Decide by which models you actually use every day, and by which meter you can reconcile.",
+  "summary": "This comparison hinges on two questions: where you actually write code, and which billing mechanism you can reconcile. Cursor — rebranded Grok Build in November 2026, after SpaceX's completed acquisition — is editor-first: a VS Code-derived IDE whose subscription covers its own Grok and Composer models from a shared weekly usage pool, with Tab completion unlimited on paid plans and outside that pool entirely. GitHub Copilot is distribution-first: it runs inside the editors and surfaces you already use, leaves completions and next-edit suggestions unmetered on paid plans, and meters chat, agents, code review and the CLI through GitHub AI Credits pegged to dollar usage at published per-model token rates.\n\nCursor's case is breadth and first-party economics. One subscription carries the editor, cloud agents that subscribe to pull-request, Slack and scheduled events, review, security and deploy bots, code hosting that mirrors GitHub, hosted app deployment, voice chat and iOS remote control, and the first-party pool refreshes weekly so one heavy day cannot consume a month. Its caveats are commercial. Third-party models including Claude and GPT are excluded entirely from the entry tier — along with your own API keys — and on the tiers above they bill at API list prices from a separate prepaid credit outside the weekly pool, which re-prices exactly the workflow many people bought Cursor for. The rebrand also leaves docs, invoices and plan pages pointing across several domains, and this catalog's Cursor-side figures rest on official forum staff posts because the pricing pages were unreachable while the record was researched.\n\nCopilot's case is meeting developers where they are and keeping one bill. It ships natively in VS Code, Visual Studio, the JetBrains family, Eclipse, Xcode and Neovim — though Neovim is completions only — plus github.com, GitHub Mobile, GitHub Desktop, a CLI and a dedicated app, and its cloud agent turns an assigned issue into a reviewed pull request without leaving GitHub. Its caveats are metering and posture. Credits replaced per-interaction premium requests in June 2026, the entry individual allowance is thin for daily frontier-model agent work, premium model access is tier-gated, and on individual plans GitHub may use your code for training unless you opt out — the explicit no-training commitment lives on Business and Enterprise, and Copilot remains unavailable on GitHub Enterprise Server.\n\nRead the billing contrast carefully, because buyers routinely misread it in both directions: Cursor's ceiling is a weekly pool of model cost shared with the Grok apps, with third-party usage billed separately on top of it, while Copilot's ceiling is a monthly credit allowance that resets without rollover and whose only unlimited, unmetered lane is completions. Prices, allowances and plan limits below are rendered directly from the two product records rather than restated in this prose, so they cannot quietly drift here; where the Cursor record could not confirm a figure from a primary source, it reads as unverified there, and this comparison inherits that uncertainty.",
+  "dimensions": [
+    {
+      "name": "Editor and platform coverage",
+      "winner": "github-copilot",
+      "reasoning": "Copilot is native in VS Code, Visual Studio, the JetBrains family, Eclipse, Xcode and Neovim, so nobody has to change editors — though Neovim gets completions only, with chat, agent mode and MCP absent, and the feature matrix varies per IDE. Cursor is the editor: a VS Code-derived IDE, with JetBrains reached only as an embedded agent that brings no Tab completion or editor features, and no Neovim integration at all."
+    },
+    {
+      "name": "What the usage meter actually measures",
+      "winner": "tie",
+      "reasoning": "These are the same shape of meter on different clocks, and neither is obviously kinder. Cursor's paid plans run one shared weekly pool of first-party model cost across the Grok apps, X and the editor, measured by cost rather than request counts, with completions outside the pool. Copilot exempts completions and next-edit suggestions from metering on paid plans and consumes dollar-pegged AI Credits for chat, agents, code review and the CLI, resetting monthly with no rollover. Weekly refresh against a cross-product pool versus monthly reset of a per-seat allowance is a difference in rhythm and scope, not a clear win."
+    },
+    {
+      "name": "First-party model economics",
+      "winner": "cursor",
+      "reasoning": "Inside a Cursor plan, the bundled Grok and Composer models draw only on the weekly pool, which refreshes before sustained heavy use can drain a whole month, and Tab never competes for it. Copilot meters all of its catalog — including entry-tier models — against the same credit allowance, and its own record describes Pro's allowance as quickly exhausted by daily agent sessions, pushing sustained individual users onto Pro+ or Max."
+    },
+    {
+      "name": "Third-party model economics",
+      "winner": "github-copilot",
+      "reasoning": "Copilot bills Claude, GPT, Gemini and the rest of its model catalog from the same credit allowance; premium models are gated to higher tiers, but they stay inside one bill. Cursor excludes third-party models entirely on its entry paid tier — even your own keys — and on Premium and above they bill at API list prices from separate prepaid credit outside the weekly pool. If your daily driver is Claude or GPT, Copilot's single meter is the simpler commercial story."
+    },
+    {
+      "name": "Verifiability of the limits at the time of writing",
+      "winner": "github-copilot",
+      "reasoning": "GitHub's plan documentation and per-model token rate tables were reachable while this record was written, so a buyer can reconcile the credit meter against live primary pages today. The Cursor record's pool sizes could not be verified: the pricing and models pages were unreachable during research, and the figures rest on official forum staff posts. This is a statement about what is currently confirmable, not about which ceiling is actually larger — re-check it if Cursor's pages become reachable."
+    },
+    {
+      "name": "Product surface beyond the editor",
+      "winner": "cursor",
+      "reasoning": "One Cursor subscription includes code hosting that keeps two-way sync with GitHub, cloud agents that subscribe to pull-request, Slack and scheduled events, review, security and deploy bots, hosted app deployment, voice chat and iOS remote control. Copilot's surrounding surface is the GitHub platform itself — it hosts no code and deploys no apps. The caveats are maturity: the hosting product shipped as an early beta, GitLab-backed app deployment was still listed as coming soon, and the deploy-monitoring and security-review bots are limited to Teams and Enterprise."
+    },
+    {
+      "name": "Depth inside the GitHub workflow",
+      "winner": "github-copilot",
+      "reasoning": "Copilot's cloud agent takes an assigned issue, works in a cloud environment and opens a pull request under GitHub's own review gate, with code review, agentic workflows in GitHub Actions, mobile session continuation and organization-billing options all first-party on the platform. Cursor reaches GitHub through mirrored hosting, event-driven Agent SDK bots and an MCP plugin, but for synced repositories it is never the origin remote, and event-triggered cloud agents start above its entry tier."
+    },
+    {
+      "name": "Training-data posture for organisations",
+      "winner": "github-copilot",
+      "reasoning": "GitHub states that Copilot Business and Enterprise customer data is not used to train models, offers individual-plan subscribers a feature-preserving opt-out, carries zero-retention commitments in its provider agreements with a named preview-model exception, and ships content exclusion and organization policies. Cursor's record lists SOC 2, ISO 27001, ISO 42001 and an agent-security certification, plus a privacy mode, but no equivalent explicit statement about training on customer code — the question procurement asks first."
+    },
+    {
+      "name": "Bring your own model keys",
+      "winner": "cursor",
+      "reasoning": "Cursor supports a personal Anthropic key on Premium and above, with spending caps and per-model switches, though user reports say cloud agents ignore the key and that the OpenAI base-URL override breaks it. Copilot marks BYOK as preview across its feature matrix on every IDE, and enterprise-managed accounts get the third-party harnesses disabled by default even when provider credentials exist."
+    },
+    {
+      "name": "Stability of the commercial terms",
+      "winner": "github-copilot",
+      "reasoning": "Cursor re-cut Teams seats in June 2026, replaced individual plans with The X Subscription in October 2026, and renamed the product at the end of November 2026, leaving docs, invoices and links mid-transition across several domains, and switching a legacy plan is one-way and merges accounts. Copilot changed its metering unit in June 2026 and paused Pro trials in April 2026, but its plan names, per-seat structure and documentation domains have not moved underneath the buyer."
+    }
+  ],
+  "chooseFirstIf": [
+    "Your daily work is the editor itself: you want unlimited Tab that never competes with agent usage, and an agent you steer beside your cursor rather than one driven by issues",
+    "You mostly use the bundled first-party models and want one weekly pool shared across the Grok apps, X and the editor rather than a second subscription",
+    "You want one vendor for code hosting, review bots, deploy monitoring, hosted app deployment, voice and iOS remote control instead of assembling them yourself",
+    "You need your own Anthropic key honored in local chats with spending caps, which Copilot still marks as preview across its feature matrix",
+    "You are piloting on a tight budget with first-party models only — while accepting that Cursor's plan figures currently rest on staff forum posts rather than a reachable pricing page"
+  ],
+  "chooseSecondIf": [
+    "Nobody on your team will change editors, and your mix includes VS Code, Visual Studio, JetBrains, Eclipse, Xcode or Neovim",
+    "Work should start and finish inside GitHub: an assigned issue becomes a reviewed pull request, with code review and agentic workflows on the same platform",
+    "Procurement needs a stated commitment that your code is not used for model training, which Copilot provides on Business and Enterprise and Cursor's record does not",
+    "You want one bill you can reconcile against published per-model token rates, rather than a subscription pool plus a separate prepaid wallet for third-party models",
+    "Your organization is on GitHub Enterprise Cloud and wants pooled per-user allowances, central policies and admin-set budgets"
+  ],
+  "locales": {
+    "zh": {
+      "decision": "你要在「换编辑器」和「给现有编辑器加助手」之间做选择。Cursor——在 SpaceX 完成收购后现以 Grok Build 出售——是一款源自 VS Code 的编辑器：订阅用按周刷新的额度池覆盖自家模型，而 Claude 和 GPT 要从独立的预付额度另行计费。GitHub Copilot 运行在你已经在用的编辑器和 GitHub 平台里，除补全之外的一切功能都用与美元挂钩的积分计量。决定性的问题是：你每天实际用哪些模型，以及哪套计量方式你能核对清楚。",
+      "summary": "这篇对比取决于两个问题：你实际在哪里写代码，以及哪套计费机制你能核对清楚。Cursor 在被 SpaceX 完成收购后于 2026 年 11 月更名为 Grok Build，它是编辑器优先的产品：一款源自 VS Code 的 IDE，订阅用共享的每周用量池覆盖自家的 Grok 与 Composer 模型，Tab 补全在所有付费套餐上不限次数、完全不占用额度池。GitHub Copilot 则是分发优先：它运行在你已经在用的编辑器和 GitHub 表面里，付费套餐下代码补全与后续编辑建议完全不计量，聊天、智能体、代码评审和 CLI 则通过 GitHub AI Credits（AI 积分）计量，积分与美元挂钩，并按各模型公布的 token 费率扣减。\n\nCursor 的论点是覆盖面和第一方模型经济学：一份订阅同时包含编辑器、可订阅 PR/Slack/定时事件的云端智能体、评审机器人、安全与部署监控机器人、与 GitHub 双向同步的代码托管、应用托管部署、语音聊天和 iOS 远程控制；第一方额度池按周刷新，单日高强度使用不会吃掉整月。它的短板在商业侧。Claude 和 GPT 等第三方模型在入门付费档完全不可用，连自带 API 密钥也被排除；在更高档位则按 API 牌价从独立的预付额度计费，位于每周池之外——这恰恰重新定价了许多人当初购买 Cursor 想要的那个工作流。更名还使文档、账单和套餐页面横跨多个域名；本目录中 Cursor 一侧的数字来自官方论坛的员工帖，因为研究期间定价页面无法访问。\n\nCopilot 的论点是不改变你的工作方式、并保持一张账单：它原生覆盖 VS Code、Visual Studio、JetBrains 全家桶、Eclipse、Xcode 和 Neovim（其中 Neovim 仅有补全），另有 github.com、GitHub Mobile、GitHub Desktop、CLI 和独立的 Copilot 应用；它的云端智能体能把一个被指派的 issue 变成 GitHub 里一个经过人工评审的 pull request，全程无需离开平台。它的短板在计量与数据立场。2026 年 6 月，按交互次数计价的高级请求被积分制取代；Pro 档的额度对天天跑前沿模型智能体的人来说偏薄；高级模型按档位分层开放；个人套餐下 GitHub 默认可能使用你的交互数据训练模型（可以退出，且退出不减功能），明确承诺不拿客户数据训练模型的只有 Business 与 Enterprise，而 Copilot 至今不支持 GitHub Enterprise Server。\n\n两边的计费方式都值得仔细读，因为买家在两个方向上都经常理解错：Cursor 的上限是一个与 Grok 应用共享、按周刷新的模型成本池，第三方用量在池外另计；Copilot 的上限是一份按月重置、不结转的积分额度，其中唯一无限量且不计量的通道是补全。下方表格里的价格、额度与套餐限制直接从两份产品记录渲染，没有在这段文字里复述，因此不会在这里悄悄过期；凡 Cursor 记录无法从一手来源确认的数字，在那边都已如实标注，本对比继承这些不确定性。",
+      "dimensionReasoning": {
+        "Editor and platform coverage": "Copilot 在 VS Code、Visual Studio、JetBrains 家族、Eclipse、Xcode 与 Neovim 中都是原生支持，没有人需要更换编辑器——只是 Neovim 里仅有补全，聊天、智能体模式和 MCP 均不可用，各 IDE 的功能矩阵也不一致。Cursor 本身就是那个编辑器：一款源自 VS Code 的 IDE；它接入 JetBrains 的只有智能体，不带 Tab 补全和编辑器功能，Neovim 则完全没有第一方集成。",
+        "What the usage meter actually measures": "两边其实是同一类计量装了不同的钟，谁也不明显更温和。Cursor 的付费套餐把第一方模型的成本放进一个按周刷新的共享池，在 Grok 应用、X 和编辑器之间通用，按模型成本而非请求次数计量，Tab 完全在池外。Copilot 在付费套餐下把补全和后续编辑建议彻底移出计量，聊天、智能体、评审与 CLI 则消耗与美元挂钩的积分，按月重置且不结转。按周刷新的跨产品池，对照按月重置的人均额度，差别在节奏和范围，不在机制优劣。",
+        "First-party model economics": "Cursor 套餐内的 Grok 与 Composer 模型只消耗每周池，池会在持续高强度用满之前先刷新，单日爆发不会耗尽整月，Tab 也从不与其争抢。Copilot 目录中的全部模型——包括入门档可用的那些——都从同一份积分额度扣减，其记录自己也说明 Pro 档的额度在日常智能体工作下很快会用完，持续使用者被推向 Pro+ 或 Max。",
+        "Third-party model economics": "Copilot 把 Claude、GPT、Gemini 等目录模型从同一份积分额度计量；高级模型按档位分层开放，但始终是一张账单。Cursor 在入门付费档完全排除第三方模型（连自带密钥也不含），在 Premium 及以上则按 API 牌价从独立的预付额度计费，位于每周池之外。对于日常主力就是 Claude 或 GPT 的用户，Copilot 的单一计量口径是更简单的商业故事。",
+        "Verifiability of the limits at the time of writing": "撰写本记录时，GitHub 的套餐文档与按模型公布的 token 费率表均可访问，买家今天就能拿真实页面核对积分消耗。Cursor 一侧的池子规模无法核实：研究期间定价与模型页面无法访问，记录中的数字来自官方论坛的员工帖。这一项说的是当前可核实性，而不是哪边额度实际更大的判断——若 Cursor 的定价页面恢复可达，需要重新评估。",
+        "Product surface beyond the editor": "一份 Cursor 订阅同时包含与 GitHub 双向同步的代码托管、可订阅 PR/Slack/定时事件的云端智能体、评审机器人、安全与部署监控机器人、应用托管部署、语音聊天和 iOS 远程控制；Copilot 的外围就是 GitHub 平台本身，不托管代码、也不部署应用。代价是成熟度：代码托管仍是 early beta，基于 GitLab 的应用部署标注为即将推出，部署监控与安全评审机器人仅限 Teams 和 Enterprise。",
+        "Depth inside the GitHub workflow": "Copilot 的云端智能体接手被指派的 issue，在云环境中工作，并开出经过平台评审闸门的 pull request；代码评审、GitHub Actions 中的智能体化工作流、移动端会话续接与组织计费都是 GitHub 的第一方能力。Cursor 通过代码托管镜像、事件驱动的 Agent SDK 机器人和 MCP 插件接入 GitHub，但对同步的仓库它永远不是源站，事件触发的云端智能体也要从高于入门档的套餐起用。",
+        "Training-data posture for organisations": "GitHub 声明 Business 与 Enterprise 的客户数据不用于训练模型，为个人套餐提供不降级功能的退出开关，其供应商协议带有零数据保留承诺（附一个具名的预览模型例外），并提供内容排除与组织策略。Cursor 的记录列出了 SOC 2、ISO 27001、ISO 42001 和一项智能体安全认证，也有隐私模式，但没有关于是否使用客户代码训练模型的对等明确表述——而这正是采购最先问的问题。",
+        "Bring your own model keys": "Cursor 在 Premium 及以上支持填入自己的 Anthropic 密钥，可设消费上限并按单个模型开关；但用户报告称云端智能体会忽略自带密钥，且 OpenAI 地址覆盖开关会与之冲突。Copilot 在功能矩阵中把 BYOK 在所有 IDE 上标注为预览，受企业管理的账户即便自备供应商凭据，第三方 harness 也默认禁用。",
+        "Stability of the commercial terms": "Cursor 在 2026 年 6 月重定 Teams 席位，10 月用 The X Subscription 取代个人套餐，11 月底产品更名；文档、账单与链接横跨多个域名仍在迁移，且从旧套餐切换是单向的、会合并账户。Copilot 也在 2026 年 6 月更换了计量单位、并在 4 月暂停了 Pro 试用，但套餐名称、按席位定价结构和文档域名没有在购买过程中变动。"
+      },
+      "chooseFirstIf": [
+        "你的主力场景就是编辑器本身：要不限次数、不占用额度池的 Tab，也要在光标旁直接指挥智能体，而不是靠 issue 驱动",
+        "你的日常用量集中在套餐覆盖的第一方模型，希望与 Grok 应用、X 共享同一个每周额度池，而不是再买第二份订阅",
+        "你想要一家厂商同时提供代码托管、评审机器人、部署监控、应用部署、语音与 iOS 远程控制，而不是自己拼装",
+        "你需要在本地对话中使用自己的 Anthropic 密钥并设置消费上限，而这一点 Copilot 全线仍标注为预览",
+        "你的试点预算很紧、只用第一方模型也够用——但同时接受：Cursor 的价格与额度目前只由员工论坛帖确认，定价页面无法核实"
+      ],
+      "chooseSecondIf": [
+        "团队里没有人愿意更换编辑器，而你们的组合包含 VS Code、Visual Studio、JetBrains、Eclipse、Xcode 或 Neovim",
+        "工作应当从 issue 开始、在 pull request 结束：云端智能体、代码评审与智能体化工作流都在 GitHub 平台内第一方完成",
+        "采购要求书面承诺你的代码不被用于模型训练——Copilot 在 Business 与 Enterprise 给出这一承诺，而 Cursor 的记录没有对等表述",
+        "你要一张能对着官方费率表核对的积分账单，而不是订阅额度池加独立预付额度的双轨计费",
+        "你的组织运行在 GitHub Enterprise Cloud 上，需要池化的人均额度、集中策略与管理员预算控制"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "title": "Cursor is now Grok Build - official forum announcement (Nov 30, 2026)",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Introducing The X Subscription - official forum announcement by staff (Oct 12, 2026)",
+      "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor is now a part of SpaceX - official blog (Aug 14, 2026)",
+      "url": "https://cursor.com/blog/joining-spacex",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Improvements to Teams Pricing - official blog (Jun 1, 2026)",
+      "url": "https://cursor.com/blog/teams-pricing-june-2026",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Tab Completion in New 8 USD Plus Plan - staff reply on pool exclusions (Oct 23, 2026)",
+      "url": "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Monthly VS Weekly Usage Restrictions - staff explanation of the weekly pool change (Nov 5, 2026)",
+      "url": "https://forum.cursor.com/t/monthly-vs-weekly-usage-restrictions/162582",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor doesn't work with Anthropic AI models - staff reply on Plus/Premium model access (Oct 23, 2026)",
+      "url": "https://forum.cursor.com/t/cursor-doesnt-work-with-anthropic-ai-models/175911",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Support for BYOK in Cloud Agents - forum feature request with Nov 5, 2026 user reports that own keys are ignored by cloud agents (open, no staff resolution found)",
+      "url": "https://forum.cursor.com/t/support-for-byok-in-cloud-agents/161348",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Cursor is now available in JetBrains IDEs - staff announcement (Mar 4, 2026)",
+      "url": "https://forum.cursor.com/t/cursor-is-now-available-in-jetbrains-ides/153584",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Origin Code Hosting changelog (Aug 17, 2026) - GitHub connect flow, repo settings, Vercel/Depot/Buildkite app extensions",
+      "url": "https://cursor.com/changelog/origin-code-hosting",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Rollouts and Security Review changelog (Sep 23, 2026) - automations-tab enable, telemetry/Datadog connection, Teams and Enterprise only",
+      "url": "https://cursor.com/changelog/rollouts-and-security-reviewer",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Agent SDK changelog (Oct 20, 2026) - init/deploy commands, channels, GitHub event pull without webhook, github replay",
+      "url": "https://cursor.com/changelog/agent-sdk",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Plans for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Usage-based billing for individuals — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Models and pricing for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "What changed with Copilot billing (request-based, legacy) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Hosting of models for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Copilot feature matrix (IDE support) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Where to use GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "About GitHub Copilot agents — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "GitHub Copilot · Plans & pricing (official page incl. privacy FAQ)",
+      "url": "https://github.com/features/copilot/plans",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Creating GitHub Agentic Workflows (markdown + .lock.yml, gh aw CLI, permissions: copilot-requests) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+      "accessedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-opus-5-5",
+    "draftedAt": "2026-12-06",
+    "promptRef": "Author data/comparisons/cursor-vs-github-copilot.json (English + zh) synthesised strictly from data/products/cursor.json and data/products/github-copilot.json: no numbers in prose, inherit the Cursor-side pricing uncertainty, treat the Dec 7, 2026 @Build cutover as upcoming rather than fact"
+  },
+  "review": {
+    "reviewStatus": "draft",
+    "reviewNote": "Synthesised entirely from data/products/cursor.json and data/products/github-copilot.json — no new primary research, so this page can only be as correct as those two records. Before approving: (1) The Cursor-side numbers rendered in the tables inherit that record's caveats: the pricing and models pages were unreachable while it was researched (cursor.com/docs and cursor.com/pricing now redirect to domains that refused connections), so the figures rest on official forum staff posts and several prices were never verified. This comparison therefore states no Cursor-side price or pool size in prose at all, and its 'Verifiability of the limits at the time of writing' dimension is explicitly a statement about research status, not a product claim — if the pricing pages become reachable, re-check that dimension first. (2) The Cursor record describes an '@Build replaces @Cursor' tagging cutover dated 2026-12-07; as of drafting (2026-12-06) that had not happened yet, so this record does not present it as true anywhere — add it to the GitHub-workflow dimension only after it is verified live. (3) The Cursor record is mid-rebrand: this record's slug and products entry use 'cursor' to match the product record's slug, while prose names both 'Cursor' and 'Grok Build' — confirm the naming once docs, dashboard and forum branding settle. (4) 'First-party model economics' and 'What the usage meter actually measures' are wins on mechanics (weekly pool refresh against monthly credit reset; separate third-party wallet) rather than on verified allowance sizes; the allowance figures live only in the tables. (5) Copilot-side caveats were checked against that record's own reviewNote — annual prices unpublished, Free/Student credit figures unpublished, the Zed surface unverified — and nothing here relies on those items. (6) Dates are given as month-and-year deliberately; the exact days live in the product records. If you add any price, credit figure or multiplier to a sentence here, it becomes a second copy of a number that can drift from the tables."
+  }
+}

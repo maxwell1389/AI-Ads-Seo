@@ -182,7 +182,9 @@ function planFacts(p: Product): string[] {
     const monthly = plan.priceMonthly === null ? "undisclosed" : `${plan.priceMonthly} ${plan.currency}/month`;
     facts.push(`${p.name} ${plan.name} plan: ${monthly}`);
     if (plan.priceAnnual !== null) {
-      facts.push(`${p.name} ${plan.name} annual: ${plan.priceAnnual} ${plan.currency} per year`);
+      facts.push(
+        `${p.name} ${plan.name} per month when billed annually: ${plan.priceAnnual} ${plan.currency}`,
+      );
     }
     for (const limit of plan.limits) facts.push(`${p.name} ${plan.name} ${limit.label}: ${limit.value}`);
   }

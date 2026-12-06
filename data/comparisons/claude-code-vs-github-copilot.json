@@ -1,0 +1,196 @@
+{
+  "slug": "claude-code-vs-github-copilot",
+  "products": ["claude-code", "github-copilot"],
+  "decision": "Both tools can plan a task, edit across files and open a pull request, so the real question is what you pay for and what you have to change: GitHub Copilot bolts onto the editors and the GitHub workflow a team already has, while Claude Code replaces how you work in the terminal with an agent you can program — a higher capability ceiling against a near-zero adoption cost.",
+  "summary": "GitHub Copilot and Claude Code are the most directly comparable pair in this catalog, and the matchup is asymmetric by design. Copilot is the incumbent — shipping in some form since its 2021 technical preview — and it runs natively in VS Code, Visual Studio, the JetBrains family, Eclipse, Xcode and Neovim, plus github.com, GitHub Mobile, GitHub Desktop and a CLI, with inline completions that are unlimited on paid plans and consume no usage credits at all. Claude Code, generally available since May 2025, never entered the autocomplete business: you brief it in a terminal, it reads the repository, edits across files, runs the tests and drives git, with VS Code and JetBrains panels riding on the same engine. We score Claude Code higher overall — see the score table below — but the win is about the agent ceiling, not about reach.\n\nThe billing models are the part buyers most often misunderstand, and they are different shapes rather than different prices. Copilot is a per-seat subscription plus GitHub AI Credits: in June 2026 GitHub replaced premium requests — per-interaction units multiplied by a model factor — with token-metered credits at a fixed dollar unit, bundled on each individual plan as a base allowance plus a flex portion GitHub explicitly says varies over time. Completions and next-edit suggestions sit entirely outside that meter; chat, agents, code review and CLI calls draw credits; overage is billed against a budget you or your admin set, and organizations pool credits per seat. Claude Code has no credit layer at all: either a subscription whose usage ceilings are published only as relative multipliers of the entry tier over rolling windows, or a Console API key billed per token, where Anthropic publishes average per-developer spend instead of leaving teams to reverse-engineer their burn rate. One is a meter you budget against; the other is a ceiling you watch — and each vendor concedes the weakness in the other model inside its own record.\n\nClaude Code's case is the capability ceiling. Hooks run deterministic shell commands around every action, skills and plugins package repeatable workflows with plugins installable from git URLs, subagents isolate verbose work in their own context windows, plan mode proposes before files are touched, and headless runs plus the Agent SDK make the whole thing scriptable. It also reaches beyond GitHub: the same agent works in GitLab pipelines, and inference can be pulled inside your own cloud boundary through Bedrock, Google Cloud's Agent Platform, Claude Platform on AWS or Microsoft Foundry — deployment routes Copilot does not offer in any form, and Copilot is not available on GitHub Enterprise Server at all. The caveats are real: nothing runs on Anthropic's free plan, the step from the entry subscription to the next tier is a steep jump with no plan in between, releases land near-daily and change behaviour without ceremony, and native Windows is its least polished surface.\n\nCopilot's case is the denominator. Adoption asks nothing of anyone: the sign-in is the GitHub account people already have, agent mode lives in every mainstream editor except Neovim, which stays completion-only, and the cloud agent turns an assigned issue into a reviewable pull request with no app installation, no secrets and no workflow files. Its model catalog spans Claude, GPT including Codex variants, Gemini, Grok and more from one subscription, although access is tier-gated — premium models sit behind the upper individual plans or an admin policy, and Free and Student accounts get auto selection over entry-level models only. Its caveats mirror Claude Code's: the June 2026 re-metering broke the old link between headcount and bill, the record itself calls the entry tier's credit allowance thin for daily frontier-model agent work, on individual plans GitHub may train on your prompts and snippets unless you opt out, and a long tail of capabilities stays preview-marked in GitHub's own feature matrix.\n\nThe two are also not strictly rivals, which is worth saying plainly: Copilot's paid individual plans let you delegate work to third-party coding agents including Claude Code through GitHub's pull-request flow — under enterprise-managed settings that bridge is disabled by default, so check the policy before planning around it. Plenty of teams will end up running Copilot for completions and Claude Code for agent runs and paying both meters. Prices, plan limits and specifications on this page are generated from the two product records themselves rather than restated in the prose above, so a vendor change updates the tables and nothing can go stale here; anything that could not be confirmed from a primary source shows as not disclosed."
+,
+  "dimensions": [
+    {
+      "name": "Editor and platform coverage",
+      "winner": "github-copilot",
+      "reasoning": "Copilot ships natively in VS Code, Visual Studio, the JetBrains family, Eclipse, Xcode and Neovim, plus github.com, GitHub Mobile, GitHub Desktop and a CLI, so adoption requires nobody to change editors. Claude Code's official IDE surfaces are only VS Code and JetBrains — its own record names shops standardised on Neovim, Sublime Text or Eclipse as a poor fit, where everyone else falls back to the CLI in a plain terminal. The asterisk on the Copilot side: its Neovim support is completion-only, with chat, agent mode and MCP absent."
+    },
+    {
+      "name": "Inline completions",
+      "winner": "github-copilot",
+      "reasoning": "This is a mode Claude Code does not compete in at all — its record describes an agent you brief in natural language, never a ghost-text suggestion layer. Copilot's inline completions and next edit suggestions are unlimited on every paid plan and consume no AI credits, even when the extra-usage budget is switched off, so for developers who write most of the code themselves the assistance is constant and unmetered. The Free plan's completion cap is the single exception."
+    },
+    {
+      "name": "Agentic depth and extensibility",
+      "winner": "claude-code",
+      "reasoning": "Claude Code is built to be programmed: hooks around every action, skills and plugins that install from git URLs, subagents with their own context windows, plan mode before edits, checkpoints to rewind to, and an Agent SDK on the same primitives. Copilot has a genuine agent mode across its main IDEs and a cloud agent on top, but agent skills, custom agents and BYOK remain preview-marked in GitHub's own feature matrix, and under enterprise-managed settings the Claude and Codex harnesses are disabled unless an admin allows them."
+    },
+    {
+      "name": "From issue to pull request",
+      "winner": "tie",
+      "reasoning": "Both take a GitHub issue and return a pull request a human reviews, through different plumbing. Copilot's cloud agent is native to the platform where the issue already lives — it works on a branch in GitHub's environment with the platform's own safeguards, no app install or secrets — though it requires write access on GitHub-hosted repositories and is absent on GitHub Enterprise Server. Claude Code gets there via GitHub Actions after installing the Claude GitHub App, storing a credential and merging a workflow file, and each run bills Actions minutes on top of its own usage; on Team and Enterprise it adds PR Steward, and the same loop works on GitLab."
+    },
+    {
+      "name": "Model choice",
+      "winner": "github-copilot",
+      "reasoning": "One Copilot subscription spans a multi-vendor catalog — Claude, GPT including Codex variants, Gemini, Grok and others — while Claude Code is Anthropic-only by construction, its aliases resolving to the Opus, Sonnet and Haiku lines. The gating cuts against the breadth, though: Free and Student accounts get auto model selection over entry-level models only, and premium models such as Claude Opus require the upper individual tiers or an org policy, so the catalog is only as wide as the plan you buy."
+    },
+    {
+      "name": "Predictability of the bill",
+      "winner": "tie",
+      "reasoning": "Each record concedes a weakness here, in opposite directions. Copilot publishes absolute credit allowances per plan, a fixed dollar price per credit for overage, and visible budgets with usage alerts — but the token-metered model only replaced premium requests in June 2026, the flex part of every allowance is explicitly variable, and historical per-seat costs no longer predict bills. Claude Code publishes no absolute usage counts at all, describing subscription ceilings as multipliers of the entry tier over rolling windows, yet it does publish average per-developer spend on API billing, where Copilot offers per-model rate cards rather than what people actually spend."
+    },
+    {
+      "name": "Cost of entry",
+      "winner": "github-copilot",
+      "reasoning": "Copilot has a free plan that stays usable for light work — capped completions, chat, agent mode and the CLI with auto-selected models — and its Pro tier is free for verified students, teachers and maintainers of popular open-source projects; its cheapest paid seat is also cheaper than Claude Code's cheapest. Claude Code is explicitly excluded from Anthropic's free plan, the entry point is a paid subscription, and the next tier up is a steep jump with no plan in between. The only no-subscription Claude Code route is per-token API billing."
+    },
+    {
+      "name": "Data governance and deployment boundary",
+      "winner": "claude-code",
+      "reasoning": "On Team/Enterprise versus Business/Enterprise terms both vendors exclude customer code from model training, so the difference is control beyond that default. Claude Code can run inference inside your own cloud boundary — Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry — with admin-pinned model versions and a zero-data-retention option on qualified Enterprise accounts. Copilot has no own-boundary path: BYOK is still preview, there is nothing to buy for GitHub Enterprise Server, and on individual plans GitHub may train on prompts, suggestions and code snippets unless you opt out."
+    },
+    {
+      "name": "Scripting, CI and automation",
+      "winner": "claude-code",
+      "reasoning": "Claude Code is the more programmable pipeline: headless runs take piped input for scripts and CI, per-invocation budget caps exist, OpenTelemetry export supports self-metering, hooks trim tool output before the model sees it, and the automation story covers GitLab CI/CD as well as GitHub Actions. Copilot's automation lives on the GitHub platform — agentic workflows authored as markdown in the repository, a CLI usable in Actions, agents triggered by events or schedules — which is excellent inside GitHub and thin outside it. Both need care about double metering in CI: runner minutes plus usage credits or tokens."
+    },
+    {
+      "name": "Ease of adoption",
+      "winner": "github-copilot",
+      "reasoning": "Copilot carries a higher ease-of-use score, and the reasons are structural rather than cosmetic: nothing has to change — the editors, the GitHub sign-in and the review flow all stay put, and VS Code bundles the experience on first sign-in. Claude Code asks a team to accept an agent-driven way of working before it pays off: the tool hands you plans, edits and test runs instead of suggestions you accept with Tab, releases land near-daily and keep relearning parts of the workflow, and native Windows remains its least mature surface."
+    }
+  ],
+  "chooseFirstIf": [
+    "Your day already lives in a terminal and you want one agent that reads the repo, runs the test suite and commits through git instead of shuttling context between a chat panel and an editor",
+    "You want to encode team conventions into the tool itself — CLAUDE.md memory, hooks that lint before every commit, packaged skills — and have them behave the same on every surface",
+    "Your organisation must keep inference inside its own cloud boundary through Bedrock, Google Cloud's Agent Platform or Microsoft Foundry, with pinned model versions across the fleet",
+    "CI is more than GitHub for you: the same agent needs to run in GitLab pipelines too, and you will cap its iterations and spend yourself",
+    "Procurement's first questions are training on your code and retention, and you want commercial no-training defaults plus a zero-data-retention path on qualified Enterprise accounts"
+  ],
+  "chooseSecondIf": [
+    "You mostly write the code yourself and want unlimited, credit-free inline completions and next-edit suggestions inside the editor you already use",
+    "Your team is spread across Visual Studio, Eclipse, Xcode or Neovim and no argument will move everyone to a terminal or a new IDE panel",
+    "You want assigned GitHub issues to come back as reviewable pull requests without installing an app, storing secrets or merging workflow files",
+    "Model breadth matters more than depth: you want Claude, GPT, Gemini and Grok selectable in one subscription and can live with tier gating",
+    "You need a genuinely usable free plan today, or your team includes verified students, teachers or popular open-source maintainers who should pay nothing"
+  ],
+  "locales": {
+    "zh": {
+      "decision": "两边都能规划任务、跨文件编辑、开出拉取请求，所以真正的问题是你为什么付费、要改变什么：GitHub Copilot 把 AI 辅助挂接在团队已有的编辑器和 GitHub 工作流上，Claude Code 则用一个可被编程的智能体接管你在终端里的工作方式——能力上限更高，但采用成本也更高。",
+      "summary": "GitHub Copilot 与 Claude Code 是本目录中最直接可比的一对，而且这场较量的起点并不对称。Copilot 是在位者：自技术预览阶段一路铺开，原生运行在 VS Code、Visual Studio、JetBrains 全家桶、Eclipse、Xcode 与 Neovim 中，另有 github.com、GitHub Mobile、GitHub Desktop 和 CLI；付费套餐下行内补全无限量，而且完全不消耗用量额度。Claude Code 则要晚得多才正式可用，从未进入补全市场：你在终端里给它布置任务，它读仓库、跨文件修改、跑测试、驱动 git，另有共用同一引擎的 VS Code 与 JetBrains 面板。我们给 Claude Code 的综合分更高（见下方评分表），但它赢在智能体上限，不在覆盖面。\n\n计费模型是买家最容易搞混的部分——两者的差别是形状不同，而不只是价格不同。Copilot 是「按席位订阅 + GitHub AI Credits（AI 积分）」：GitHub 用按 token 计量、每积分对应固定美元单价的 AI 积分，取代了旧的高级请求（premium requests，按交互次数乘以模型系数）；每个个人套餐捆绑一份固定基础额度加一份官方明确说明会随时间浮动的弹性额度。补全与后续编辑建议完全不在计量之内；聊天、智能体、代码评审和 CLI 按积分扣费；超额从你或管理员设定的预算里走，组织侧按席位池化共享额度。Claude Code 完全没有积分这一层：要么是订阅——用量上限只以入门档的相对倍数描述，按滚动窗口重置；要么是 Console API key 按 token 付费，Anthropic 公布了开发者人均花费的真实均值，而不是让团队自己反推。前者是对着做预算的电表，后者是需要盯着的天花板——而且两家在各自的记录里都承认了对方那套模式所没有的短板。\n\nClaude Code 的论点是能力上限。hooks 在每个动作前后运行确定性的 shell 命令，skills 与 plugins 把可复用工作流打包、插件可从 git URL 安装，subagents 把冗长任务隔离进各自的上下文窗口，plan mode 在动手改文件前先给方案，headless 模式加 Agent SDK 让整套东西可被脚本化。它还不止 GitHub：同一个智能体能跑进 GitLab 流水线，推理还能经 Bedrock、Google Cloud 的 Agent Platform、Claude Platform on AWS 或 Microsoft Foundry 收进你自己的云边界——这类部署路径 Copilot 一条都没有，而且在 GitHub Enterprise Server 上 Copilot 根本不可用。代价同样真实：Anthropic 免费方案不含 Claude Code；入门订阅到上一档是很陡的台阶，中间没有过渡档；发版接近每天、行为随之变化；原生 Windows 是它最不成熟的界面。\n\nCopilot 的论点是分母。采用它不需要任何人改变什么：登录用的就是现成的 GitHub 账号，智能体模式存在于除 Neovim（只有补全）之外的所有主流编辑器，云端智能体把指派的 issue 直接变成可评审的拉取请求，无需安装应用、存放密钥或合并工作流文件。它的模型目录横跨多家厂商——Claude、GPT（含 Codex 变体）、Gemini、Grok 等都收在一份订阅里——只是访问按档位分层：高级模型锁在更高的个人套餐或组织策略后面，Free 与 Student 只有入门模型的自动选择。它的短板与 Claude Code 互为镜像：计费改制打破了按人头推算账单的旧逻辑；其记录自述入门档积分额度对天天跑前沿模型智能体的用户偏薄；个人套餐下 GitHub 可能用你的提示词、建议和代码片段训练模型，除非主动退出；还有一长串能力在 GitHub 自家的功能矩阵里仍标注为预览。\n\n还有一点值得说透：两者并非严格互斥。Copilot 的付费个人套餐允许把任务通过 GitHub 的拉取请求工作流委派给包括 Claude Code 在内的第三方编码智能体——但在企业管理设置下这条桥默认关闭，规划前请先核对策略。很多团队最终会同时付两套表：Copilot 管补全，Claude Code 跑智能体。本页的价格、套餐限额与规格都由两份产品记录直接渲染，正文不复述任何数字，厂商一改表格即更新、正文不会过期；凡无法从一手来源核实的数字，表中显示为未公开。",
+      "dimensionReasoning": {
+        "Editor and platform coverage": "Copilot 原生覆盖 VS Code、Visual Studio、JetBrains 全家桶、Eclipse、Xcode 与 Neovim，另有 github.com、GitHub Mobile、GitHub Desktop 和 CLI，采用它不需要任何人换编辑器。Claude Code 的官方 IDE 界面只有 VS Code 与 JetBrains——它自己的记录把标准化在 Neovim、Sublime Text、Eclipse 上的团队列为不合适人群，其余编辑器只能退回朴素终端里跑 CLI。Copilot 这边的星号注释：Neovim 只有补全，聊天、智能体模式和 MCP 都不存在。",
+        "Inline completions": "这是 Claude Code 根本不竞争的形态——它的记录描述的是你用自然语言下达任务的智能体，而不是灰字补全层。Copilot 的行内补全与后续编辑建议在所有付费套餐下无限量、且不消耗任何 AI 积分，哪怕把额外用量预算关掉也不受影响；对大多自己写代码的开发者来说，这种辅助是持续且不计量的。唯一的例外是 Free 套餐的补全次数上限。",
+        "Agentic depth and extensibility": "Claude Code 是拿来编程的：每个动作前后的 hooks、可从 git URL 安装的 skills 与 plugins、拥有独立上下文窗口的 subagents、动手前先给方案的 plan mode、可回退的检查点，以及构建在同一套原语上的 Agent SDK。Copilot 在主要 IDE 里有真正的智能体模式，云端还有一层智能体，但 agent skills、custom agents 与 BYOK 在 GitHub 自家功能矩阵中仍是预览状态，且企业管理设置下 Claude 与 Codex harness 默认被禁用，需管理员放行。",
+        "From issue to pull request": "两边都能把一个 GitHub issue 变成经人评审的拉取请求，只是管道不同。Copilot 的云端智能体原生长在 issue 所在的平台上：在 GitHub 的环境里开分支干活、带平台自带的安全护栏，不用装应用也不用存密钥——但需要对仓库有写权限，且在 GitHub Enterprise Server 上不可用。Claude Code 走 GitHub Actions：先安装 Claude GitHub App、存好凭据、合并工作流文件，每次运行还要在自身用量之外支付 Actions 分钟费；Team 与 Enterprise 档另有 PR Steward，同样的闭环在 GitLab 上也成立。",
+        "Model choice": "一份 Copilot 订阅横跨多厂商目录——Claude、GPT（含 Codex 变体）、Gemini、Grok 等；Claude Code 则天生只有 Anthropic，别名解析为 Opus、Sonnet、Haiku 三条产品线。但档位分层削弱了这个广度：Free 与 Student 只有入门模型的自动选择，Claude Opus 这类高级模型要更高的个人套餐或组织策略才放行——目录只在你付费对应的档位上才那么宽。",
+        "Predictability of the bill": "两份记录在这里各认各的账，方向相反。Copilot 公布每档的绝对积分额度、固定美元单价的超额计费、可见预算与用量告警——但这套积分计量体系取代高级请求上线不久，每份额度中的弹性部分官方明说会随时间浮动，按人头推算账单的历史经验已经失效。Claude Code 完全不公布绝对用量数字，订阅上限只以入门档的倍数描述、按滚动窗口计；不过它公布了 API 计费下的人均花费均值，而 Copilot 给的是各模型费率表，不是开发者实际花多少。",
+        "Cost of entry": "Copilot 的免费版对轻量工作是真能用的——有上限的补全、聊天、自动选模型的智能体模式和 CLI；它的 Pro 档对认证学生、教师和热门开源项目维护者免费，最低付费席位也比 Claude Code 最便宜的席位便宜。Claude Code 被明确排除在 Anthropic 免费方案之外，入场就是付费订阅，往上一档台阶很陡、中间没有过渡；唯一不用订阅的路径是按 token 计费的 API。",
+        "Data governance and deployment boundary": "在 Team/Enterprise 对 Business/Enterprise 的条款上，两家都默认不用客户代码训练模型，差别在默认之外的控制权。Claude Code 能把推理放进你自己的云边界——Amazon Bedrock、Google Cloud 的 Agent Platform、Microsoft Foundry——支持管理员锁定模型版本，合格企业账号可申请零数据保留。Copilot 没有任何把推理收进自有边界的选项：BYOK 仍是预览，GitHub Enterprise Server 上根本没有对应产品可买，而且个人套餐下 GitHub 在你不退出时可能用提示词、建议和代码片段训练模型。",
+        "Scripting, CI and automation": "Claude Code 是更可编程的那条管道：headless 运行接受管道输入、可用于脚本与 CI，单次运行可设费用上限，支持 OpenTelemetry 导出以便自行计量，hooks 能在模型看到工具输出前先做裁剪，自动化能力同时覆盖 GitLab CI/CD 与 GitHub Actions。Copilot 的自动化长在 GitHub 平台上——在仓库里以 markdown 编写 agentic workflow、Actions 里可调用 CLI、智能体可由事件或定时触发——在 GitHub 内很好，出了 GitHub 就薄。两家都要注意 CI 里的双重计量：runner 分钟费加上用量积分或 token 费用。",
+        "Ease of adoption": "Copilot 的易用评分更高，理由是结构性的而非观感上的：什么都不用换——编辑器、GitHub 登录、评审流程原样保留，VS Code 首次登录即内置整套体验。Claude Code 要求团队先接受智能体驱动的工作方式才能看到回报：工具交给你的是计划、改动和测试结果，而不是按 Tab 接受的建议；发版接近每天、不断让人重新学习；原生 Windows 仍是其最不成熟的界面。"
+      },
+      "chooseFirstIf": [
+        "你的工作日本来就泡在终端里，希望有一个智能体读仓库、跑测试套件、直接用 git 提交，而不是在聊天面板和编辑器之间手动搬运上下文",
+        "你想把团队规范固化进工具本身——CLAUDE.md 记忆、每次提交前跑 lint 的 hooks、打包好的 skills——并让它在所有界面表现一致",
+        "你的组织必须把推理留在自己的云边界内，经 Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry 部署，并为整个机群锁定模型版本",
+        "你们的 CI 不止 GitHub：同一个智能体还要跑进 GitLab 流水线，而你也愿意自己管好轮次与费用上限",
+        "采购的第一问永远是「会不会拿我们的代码训练」和保留期限，你要的是商用默认不训练、合格企业账号可申请零数据保留"
+      ],
+      "chooseSecondIf": [
+        "代码主要是你自己写的，你要的是在现用编辑器里不限量、不计量的行内补全与后续编辑建议",
+        "团队散落在 Visual Studio、Eclipse、Xcode 或 Neovim 上，任何理由都说服不了所有人换成终端或新的 IDE 面板",
+        "你希望被指派的 GitHub issue 自动变成可评审的拉取请求，且不想为此安装应用、存放密钥或合并工作流文件",
+        "模型的广度比深度重要：你要在一份订阅里挑选 Claude、GPT、Gemini 和 Grok，并接受按档位分层的访问限制",
+        "你们今天就需要一个真能用的免费档，或者团队里有认证学生、教师、知名开源项目维护者应当分文不付"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "title": "Plans & pricing | Claude by Anthropic",
+      "url": "https://claude.com/pricing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Manage costs effectively - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/costs",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Platforms and integrations - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/platforms",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Data usage and retention - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/data-usage",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Claude Code GitHub Actions - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/github-actions",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Claude Code GitLab CI/CD - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/gitlab-ci-cd",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Enterprise deployment overview (third-party integrations) - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/third-party-integrations",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Plans for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Usage-based billing for individuals — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "What changed with Copilot billing (request-based, legacy) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Models and pricing for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Copilot feature matrix (IDE support) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Where to use GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "About GitHub Copilot agents — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "GitHub Copilot · Plans & pricing (official page incl. privacy FAQ)",
+      "url": "https://github.com/features/copilot/plans",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Introducing GitHub Copilot: your AI pair programmer — The GitHub Blog",
+      "url": "https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-opus-5-5",
+    "draftedAt": "2026-12-06",
+    "promptRef": "Author data/comparisons/claude-code-vs-github-copilot.json (EN + zh) synthesised solely from data/products/claude-code.json and data/products/github-copilot.json; no new primary research; prose deliberately number-free with tables rendered from the product records."
+  },
+  "review": {
+    "reviewStatus": "draft",
+    "reviewNote": "Synthesised entirely from data/products/claude-code.json and data/products/github-copilot.json — no new primary research, so this page can only be as correct as those two records, both of which are still themselves in draft status. Before approving, check: (1) every claim against the two records, since they were researched separately and this page restates their conclusions; in particular the Copilot billing description (credits replacing premium requests on 2026-06-01, base+flex allowances, credit-free unlimited completions, fixed-per-credit overage, pooled org credits) inherits that record's caveats — annual prices were never verified, the Free/Student credit figures are unpublished, per-model tier availability relies on docs prose because the model table's icons did not survive extraction, and the Zed surface remains unverified in that record (deliberately not mentioned anywhere here). (2) Places where I inferred rather than read: 'Claude Code does not compete in inline completions' is an argument from absence — the record never lists a completion feature but never disclaims one either; confirm. The entry-price comparison (Copilot's cheapest paid seat under Claude Code's) is derived from the two plan tables, not quoted here. (3) The two tie verdicts are judgement calls, not vendor statements: 'From issue to pull request' balances Copilot's zero-plumbing native path against Claude Code's setup cost, Actions double-billing and GitLab parity; 'Predictability of the bill' balances Copilot's published absolutes-but-new metering against Anthropic's multipliers-but-published averages. Re-read both against the records' pricing verdicts and rating rationales. (4) Consumer-plan training defaults were NOT scored as a differentiator because both records describe opt-out-style settings on individual tiers; the differentiator used is the deployment boundary (Bedrock / Agent Platform / Foundry vs none, plus no GHES). Verify that framing still matches the records' privacy statements. (5) The complementarity claim — Copilot paid individual plans can delegate to Claude Code, disabled by default under enterprise-managed settings — comes straight from the Copilot record's plan inclusions and VS Code limitations; re-check it at approval time, it is the sort of thing that changes. (6) No prices, credit figures, percentages or context-window sizes appear in any prose field on this page by design; the tables render them from the records. If a number creeps into a sentence, it becomes a second copy that goes stale. (7) The zh block mirrors the English prose but intentionally drops the calendar dates that appear in the English (technical-preview era, GA month, the June 2026 re-metering) so that locales.zh carries no Arabic digits at all; the exact dates live in the product records and the English page. (8) Wording was written to stay distinct from claude-code-vs-cursor.json; if the gate flags the pair, rewrite toward this pair's specifics (credits vs multipliers, editor breadth, GHES, enterprise settings) rather than touching thresholds."
+  }
+}
