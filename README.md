@@ -102,6 +102,26 @@ at all, which is the exact failure the gate exists to prevent.
 
 ## The workflow
 
+### Or use the console
+
+```bash
+pnpm admin          # → http://127.0.0.1:4173
+```
+
+The same workflow as a local web page: the pending queue, the numbers each
+record will publish beside their sources, the researcher's own list of what they
+could not verify, every page a record renders in both languages, and approve /
+reject buttons.
+
+It is **not** a route in the app and cannot be deployed. Approval is the one
+guarantee the whole system rests on; if the console shipped to Vercel, anyone
+who found it could approve content. So it lives in `scripts/`, binds to loopback
+only, refuses to start under `NODE_ENV=production`, and requires a per-run token.
+Approvals shell out to `scripts/review.ts`, so the UI and the CLI enforce
+identical rules rather than two copies that drift.
+
+The commands below remain the canonical description of what the console does.
+
 ### 1. Find out what is worth generating
 
 ```bash
