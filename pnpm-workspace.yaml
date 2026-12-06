@@ -1,0 +1,21 @@
+# pnpm settings.
+#
+# Since pnpm 10 this is where package-manager settings live — a "pnpm" key in
+# package.json is silently ignored, with only a warning to tell you so.
+#
+# pnpm blocks dependency install scripts by default, which is a sensible
+# supply-chain posture: an unreviewed postinstall runs arbitrary code with your
+# credentials. Each entry below is an explicit decision to allow one.
+#
+# Two naming traps, both hit while setting this up:
+#   - pnpm 12 calls this `allowBuilds`. The older `onlyBuiltDependencies` is
+#     still readable via `pnpm config get`, so it looks configured while every
+#     install keeps failing with ERR_PNPM_IGNORED_BUILDS.
+#   - It is a MAP of name to boolean, not a list. A list is a YAML parse error
+#     ("unexpected event"), which pnpm reports as a config load failure.
+
+# esbuild is pulled in by vitest and tsx. Its postinstall verifies and links the
+# platform binary. Both consumers are devDependencies, so nothing here reaches a
+# production bundle.
+allowBuilds:
+  esbuild: true
