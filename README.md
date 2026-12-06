@@ -219,6 +219,36 @@ ICU, and deliberately keeps negation (`不`, `没有`) as content: `支持` and
 
 ---
 
+## Collecting leads
+
+The form appears inline on the three archetypes where a reader is close to a
+decision — product review, pricing, head-to-head — and as a linked CTA block
+everywhere else. Showing a full form on index and category pages trains readers
+to scroll past it, and showing a button that links to a form already on the page
+wastes a click.
+
+Submission goes to `/api/lead`, which drives two independent channels:
+
+- **Notification** — `LEAD_WEBHOOK_URL` + `LEAD_WEBHOOK_FORMAT` (`json`,
+  `feishu`, `dingtalk`, `slack`). Chat robots silently drop an envelope they do
+  not recognise, so the format is explicit rather than discovered by watching
+  leads fail to arrive.
+- **Persistence** — `LEAD_STORE`, either `feishu-bitable` or `postgres`
+  (`scripts/schema.sql` creates the table, with `status`/`note`/`handled_by`
+  columns so it stays usable as a working list).
+
+A chat message is not a record and a table is not a notification, so both run
+and a failure in one does not cancel the other. Every lead carries `locale` and
+`source`, which together tell you which page in which language produced it — the
+first thing you want when deciding what to write next.
+
+**In production an unconfigured or misconfigured endpoint returns 503, not
+200.** A form that reports success while dropping every lead is discovered
+months late, as an absence of leads rather than as an error. See
+`docs/RUNBOOK.md` for setup.
+
+---
+
 ## Deployment
 
 ### GitHub

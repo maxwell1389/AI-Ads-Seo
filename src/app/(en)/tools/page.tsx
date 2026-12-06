@@ -17,5 +17,5 @@ export default function ToolsIndexPage() {
   const route = routeFor("/tools");
   const page = route ? composePage(route) : undefined;
   if (!page) notFound();
-  return <PageView page={page} variant="cta" />;
+  return <PageView page={page} />;
 }

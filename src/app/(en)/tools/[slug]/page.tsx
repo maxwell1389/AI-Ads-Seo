@@ -32,5 +32,5 @@ export default async function ProductPage({ params }: Props) {
   const route = routeFor(`/tools/${slug}`);
   const page = route ? composePage(route) : undefined;
   if (!page) notFound();
-  return <PageView page={page} product={product(slug)} variant="cta" />;
+  return <PageView page={page} product={product(slug)} />;
 }

@@ -166,6 +166,104 @@ or reduce how many pages of that type you publish.
 
 ---
 
+## Leads
+
+Two independent channels. Either alone is a partial answer, so both are
+attempted and a failure in one does not cancel the other.
+
+| Channel | Env | What it is for |
+|---|---|---|
+| Notification | `LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_FORMAT` | Tells you a lead arrived, right now |
+| Persistence | `LEAD_STORE` + backend vars | The list you work through six weeks later |
+
+A chat message is not a record: you cannot filter it, deduplicate it, or mark
+rows handled. A table is not a notification: you will not notice a lead for
+days. Set both.
+
+### Feishu Bitable (recommended for a China-based operator)
+
+The data lands somewhere readable without a VPN, inside a tool already open,
+with no infrastructure to provision.
+
+1. Feishu → create a **custom app** (自建应用), grant it the `bitable:app`
+   scope, publish a version.
+2. Create a Bitable base, then a table with **exactly** these column headers:
+   `邮箱` `语言` `来源页面` `团队规模` `需求` `收到时间`
+3. Add the app as a collaborator on the base (可编辑).
+4. Set the four variables. `APP_TOKEN` is the `bascn…` id in the base URL;
+   `TABLE_ID` is the `tbl…` id in the table URL.
+
+```
+LEAD_STORE=feishu-bitable
+LEAD_FEISHU_APP_ID=cli_...
+LEAD_FEISHU_APP_SECRET=...
+LEAD_FEISHU_APP_TOKEN=bascn...
+LEAD_FEISHU_TABLE_ID=tbl...
+```
+
+### Postgres
+
+```bash
+psql "$DATABASE_URL" -f scripts/schema.sql
+```
+
+```
+LEAD_STORE=postgres
+DATABASE_URL=postgres://...
+DATABASE_SSL=require      # require | no-verify | disable
+```
+
+The schema adds `status`, `note`, `handled_at` and `handled_by`, so the table
+stays the single source of truth until you outgrow it. `status` is constrained
+to `new | contacted | qualified | won | lost | spam`. Useful queries are at the
+foot of `scripts/schema.sql`.
+
+### Chat notification formats
+
+`LEAD_WEBHOOK_FORMAT` must match the destination. Chat robots **silently drop**
+a body whose envelope they do not recognise, so a wrong value looks configured
+while delivering nothing.
+
+| Value | Destination |
+|---|---|
+| `json` (default) | Zapier, Make, n8n, a CRM ingest URL, your own function |
+| `feishu` | Feishu custom robot |
+| `dingtalk` | DingTalk custom robot |
+| `slack` | Slack incoming webhook |
+
+Feishu and DingTalk robots with **signature verification** enabled are not
+supported. Use a keyword-triggered robot — put a keyword such as `线索` in the
+robot's settings, which the message already contains — or terminate the
+signature upstream.
+
+### Testing without deploying
+
+```bash
+curl -X POST http://localhost:3000/api/lead -H 'Content-Type: application/json' \
+  -d '{"email":"you@company.com","context":"test","teamSize":"2-10","locale":"zh","source":"/zh/contact"}'
+```
+
+`{"ok":true,"stored":true,"notified":true}` means both channels took it. A
+`false` in either field is echoed back rather than hidden, and the reason is in
+the server log along with the full lead, so a failed write can be re-inserted by
+hand.
+
+### In production, a misconfigured endpoint returns 503
+
+Not 200. A form that says "thanks, that is in" while dropping every lead is
+discovered months later as an absence of leads rather than as an error, so the
+first test submission fails loudly instead. Locally the check is skipped, where
+nothing is being lost and requiring credentials would make the form untestable.
+
+### Still missing
+
+No rate limiting and no CAPTCHA. Before driving real traffic, put a Vercel WAF
+rule or Upstash Ratelimit in front of `/api/lead` — the form is public and
+scriptable, and `LEAD_WEBHOOK_URL` gives an attacker a way to fill your chat
+channel.
+
+---
+
 ## Deploy
 
 ```bash

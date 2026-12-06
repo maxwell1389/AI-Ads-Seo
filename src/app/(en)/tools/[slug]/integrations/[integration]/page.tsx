@@ -37,5 +37,5 @@ export default async function IntegrationPage({ params }: Props) {
   const route = routeFor(`/tools/${slug}/integrations/${integration}`);
   const page = route ? composePage(route) : undefined;
   if (!page) notFound();
-  return <PageView page={page} product={product(slug)} variant="cta" />;
+  return <PageView page={page} product={product(slug)} />;
 }

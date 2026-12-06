@@ -27,5 +27,5 @@ export default async function QuestionPage({ params }: Props) {
   const route = routeFor(`/questions/${slug}`);
   const page = route ? composePage(route) : undefined;
   if (!page) notFound();
-  return <PageView page={page} variant="cta" />;
+  return <PageView page={page} />;
 }

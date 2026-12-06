@@ -56,7 +56,7 @@ export default async function ZhPage({ params }: Props) {
     <PageView
       page={page}
       product={isProductPage ? localizedProduct(route.entities[0]!, "zh") : undefined}
-      variant="cta"
+     
     />
   );
 }

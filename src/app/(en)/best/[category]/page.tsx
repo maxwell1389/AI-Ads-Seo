@@ -27,5 +27,5 @@ export default async function CategoryPage({ params }: Props) {
   const route = routeFor(`/best/${category}`);
   const page = route ? composePage(route) : undefined;
   if (!page) notFound();
-  return <PageView page={page} variant="cta" />;
+  return <PageView page={page} />;
 }
