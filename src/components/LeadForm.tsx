@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COPY } from "@/lib/content-copy";
 import type { Locale } from "@/lib/i18n";
 
@@ -21,6 +21,11 @@ export function LeadForm({ source, locale }: { source: string; locale: Locale })
   const f = COPY[locale].form;
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const mountedAt = useRef<number>(Date.now());
+
+  useEffect(() => {
+    mountedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,6 +43,11 @@ export function LeadForm({ source, locale }: { source: string; locale: Locale })
           teamSize: String(form.get("teamSize") ?? ""),
           locale,
           source,
+          // Honeypot: a field no person sees, so anything in it came from a
+          // script walking every input it found. Named to look like a field a
+          // bot would helpfully fill.
+          company: String(form.get("company") ?? ""),
+          elapsedMs: Date.now() - mountedAt.current,
         }),
       });
 
@@ -68,6 +78,15 @@ export function LeadForm({ source, locale }: { source: string; locale: Locale })
       <p className="mt-1 text-sm text-ink-muted">{f.body}</p>
 
       <div className="mt-4 space-y-3">
+        {/* Hidden from people, not from scripts. Kept in the DOM rather than
+            display:none because some spam bots skip display:none fields. */}
+        <div className="absolute -left-[9999px]" aria-hidden="true">
+          <label>
+            Company
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+
         <label className="block text-sm">
           <span className="mb-1 block font-medium text-ink">{f.emailLabel}</span>
           <input

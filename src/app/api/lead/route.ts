@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { formatOf, parseLead, webhookBody, webhookSucceeded, type Lead } from "@/lib/leads";
+import { isLikelyBot, takeRateSlot } from "@/lib/lead-guard";
 import { persistLead, resolveStore, storeProblems } from "@/lib/lead-store";
 
 export const runtime = "nodejs";
@@ -7,6 +8,23 @@ export const dynamic = "force-dynamic";
 
 /** Reject anything past this; a lead payload is a few hundred bytes. */
 const MAX_BYTES = 4_000;
+
+/** Submissions per source IP per window. Generous: a real person fills this once. */
+const RATE_LIMIT = { limit: 5, windowMs: 60 * 60 * 1000 };
+
+/*
+ * Module-scoped, so it bounds bursts on a warm instance. On a serverless
+ * deployment each cold instance starts empty, which is a real limitation and
+ * the reason this is not the primary defence — see lead-guard.ts.
+ */
+const rateStore = new Map<string, number[]>();
+
+/** Best-effort client identity. Vercel sets x-forwarded-for; may be a list. */
+function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const first = forwarded?.split(",")[0]?.trim();
+  return first || request.headers.get("x-real-ip") || "unknown";
+}
 
 /**
  * Capture a lead, notify, and persist.
@@ -43,6 +61,34 @@ export async function POST(request: Request) {
     body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: "Body must be JSON" }, { status: 400 });
+  }
+
+  const record = body as Record<string, unknown>;
+
+  /*
+   * Bot checks run before validation and before any delivery, and a detected
+   * bot gets a success response. Telling a script it failed teaches whoever
+   * wrote it which signal to fix; a silent no-op costs them nothing to keep
+   * doing and gets them nothing.
+   */
+  const verdict = isLikelyBot({
+    honeypot: typeof record.company === "string" ? record.company : "",
+    elapsedMs: typeof record.elapsedMs === "number" ? record.elapsedMs : undefined,
+  });
+  if (verdict.bot) {
+    console.info(`[lead] discarded as ${verdict.reason} from ${clientKey(request)}`);
+    return NextResponse.json({ ok: true, discarded: true });
+  }
+
+  const key = clientKey(request);
+  const slot = takeRateSlot(rateStore, key, Date.now(), RATE_LIMIT);
+  if (!slot.allowed) {
+    const retryAfter = Math.ceil((slot.retryAfterMs ?? 0) / 1000);
+    console.warn(`[lead] rate limited ${key}; retry after ${retryAfter}s`);
+    return NextResponse.json(
+      { error: "Too many submissions. Try again later." },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
   }
 
   const parsed = parseLead(body);

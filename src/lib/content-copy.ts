@@ -237,7 +237,8 @@ const EN = {
       `matters as much as the number.`,
     comparisonSpecsIntro:
       "Every figure below is from the vendor's own documentation. A cell reading not disclosed " +
-      "means we could not confirm it, not that the capability is absent.",
+      "means we could not confirm it, not that the capability is absent. Specifications on which " +
+      "the two agree are left out, because a row that says the same thing twice decides nothing.",
     comparisonDimension: (dimension: string, winner: string, reasoning: string) =>
       `${dimension} — ${winner}. ${reasoning}`,
     winnerTie: "Neither — this one is a tie",
@@ -549,7 +550,7 @@ const ZH: Copy = {
       `${priceA}。${priceB}。两者的计价模型不同——${a} 是${modelA}，${b} 是${modelB}——所以下面的月费` +
       `并不是全部真相，计费单位和数字本身同样重要。`,
     comparisonSpecsIntro:
-      "下表每个数字都来自厂商官方文档。写着「未公开」的单元格意思是我们无法确认，而不是这个能力不存在。",
+      "下表每个数字都来自厂商官方文档。写着「未公开」的单元格意思是我们无法确认，而不是这个能力不存在。两者取值相同的规格不列入表中——一行两边说同一件事，对做决定没有帮助。",
     comparisonDimension: (dimension: string, winner: string, reasoning: string) =>
       `${dimension} —— ${winner}。${reasoning}`,
     winnerTie: "打平，这一项分不出高下",

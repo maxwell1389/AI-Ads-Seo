@@ -919,9 +919,21 @@ function composeComparison(entry: Comparison, route: Route, copy: Copy): Compose
   const winnerName = (winner: string) =>
     winner === "tie" ? copy.s.winnerTie : winner === a.slug ? a.name : b.name;
 
-  const specLabels = [...new Set([...a.specs.map((s) => s.label), ...b.specs.map((s) => s.label)])];
   const specValue = (p: Product, label: string) =>
     p.specs.find((s) => s.label === label)?.value ?? copy.s.notDisclosed;
+  /*
+   * Only the rows where the two products actually differ. A comparison that
+   * lists every specification, including the ones both share, repeats the same
+   * product data on every page that product appears on — which for a catalog
+   * where every product is compared with every other means the pages converge
+   * on the same vocabulary. Showing the difference is both the better page and
+   * the more distinct one.
+   */
+  const specLabels = [
+    ...new Set([...a.specs.map((s) => s.label), ...b.specs.map((s) => s.label)]),
+  ].filter(
+    (label) => specValue(a, label).toLowerCase() !== specValue(b, label).toLowerCase(),
+  );
 
   const sections: Section[] = [
     section(copy.h.decision, {

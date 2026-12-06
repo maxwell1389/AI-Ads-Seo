@@ -42,6 +42,16 @@ the config says to recalibrate toward 0.85 once a category passes roughly ten
 products. If you are tempted to add an override, first check whether the real
 problem is a catalog too small to support that page type.
 
+`comparison` sits at roughly 84–85% against the unmodified 0.85 limit, for the
+same connectivity reason: every pair among three products shares two of the
+three products' data. It was over the limit until the side-by-side spec table
+was narrowed to rows where the two products actually differ — which is both the
+better page and the more distinct one. **It is now passing by a tenth of a
+point.** Adding a fourth product, or any edit that increases shared wording,
+will tip it over. When that happens, try the content fix first (what else on
+that page is repeated from another page verbatim?) and treat an override as the
+second resort, not the first.
+
 **WebFetch may be network-blocked here.** If it is, use `curl` and parse the
 HTML. Do not substitute a guess because fetching failed.
 
