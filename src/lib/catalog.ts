@@ -11,6 +11,8 @@
  * already been crawled.
  */
 
+import { slugify } from "./slug.ts";
+
 export interface CatalogIssue {
   level: "error" | "warning";
   message: string;
@@ -22,7 +24,13 @@ export interface CatalogIssue {
  * next to what they actually touch.
  */
 export interface CatalogInput {
-  products: Array<{ slug: string; category?: string; alternatives?: string[]; useCases?: string[] }>;
+  products: Array<{
+    slug: string;
+    category?: string;
+    alternatives?: string[];
+    useCases?: string[];
+    integrations?: Array<{ name: string }>;
+  }>;
   comparisons: Array<{ slug: string; products: [string, string] }>;
   useCases: Array<{ slug: string; picks?: Array<{ product: string }> }>;
   questions: Array<{ slug: string; products?: string[] }>;
@@ -62,6 +70,28 @@ export function catalogIssues(catalog: CatalogInput): CatalogIssue[] {
     for (const record of records) {
       if (seen.has(record.slug)) error(`duplicate ${kind} slug "${record.slug}"`);
       seen.add(record.slug);
+    }
+  }
+
+  // Two integrations whose names slugify alike would both claim the same
+  // `/tools/<product>/integrations/<slug>` URL. Whichever the route enumeration
+  // reaches first wins and the other never renders, so nothing looks broken —
+  // the page just quietly describes the wrong integration. Caught here rather
+  // than at build time because the build succeeds either way.
+  for (const product of products) {
+    const bySlug = new Map<string, string[]>();
+    for (const integration of product.integrations ?? []) {
+      const slug = slugify(integration.name);
+      const names = bySlug.get(slug) ?? [];
+      names.push(integration.name);
+      bySlug.set(slug, names);
+    }
+    for (const [slug, names] of bySlug) {
+      if (names.length > 1) {
+        error(
+          `product "${product.slug}" has two integrations mapping to the slug "${slug}": ${names.join(", ")}`,
+        );
+      }
     }
   }
 

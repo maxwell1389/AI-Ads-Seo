@@ -7,7 +7,6 @@
   "website": "https://cursor.com",
   "launchedAt": "2023",
   "pricingModel": "Individual subscriptions via The X Subscription (Free/Plus/Premium/Super/Ultra, monthly or annual), Teams seats at the same per-seat prices billed monthly only, Enterprise via sales quote; third-party models billed at API list prices from prepaid credit on Premium and above",
-
   "overview": "Cursor is the AI code editor that started as a VS Code fork by Anysphere and now sits inside SpaceX. The company's own blog dated August 14, 2026 announces that \"Cursor has officially been acquired by SpaceX\", completing a process that began with an April 2026 partnership with SpaceXAI on model training. On November 30, 2026 an official announcement on Cursor's forum retired the name: the editor became the Grok Build desktop app, joined by a Grok Build TUI terminal product carrying Cursor's agent harness and third-party models, while the core IDE, agent sessions and third-party model access are stated to work as before. cursor.com carries a site-wide \"Cursor is now Grok Build\" banner and still serves downloads, docs links and the changelog. What the product does is unchanged in substance: Tab completion, a multi-file Agent, cloud agents with their own computers, Projects that coordinate subagents, Bugbot code review, Security Review and Rollouts bots, Origin code hosting, Live Apps with hosted deployment, an Agent SDK, a CLI, iOS remote control, and voice chat. The commercial story moved faster than the product. On October 12, 2026 Cursor's individual plans were replaced by The X Subscription, one plan covering Grok, Grok Bot, Cursor and X Premium, with a single shared pool of Grok-model usage that refreshes weekly; staff confirm entry pricing of $8/month (Plus) up to $200/month or $2,000/year (Ultra), and that third-party models (Claude, GPT) now bill at API list prices from prepaid credit on Premium and above - they are excluded entirely from Plus and Free. Legacy Cursor plans (Pro at $20/month and others) are no longer sold to new subscribers but continue for existing ones until they switch, and staff warn the switch is one-way. Buyers in December 2026 are therefore evaluating a strong, fast-moving editor attached to a brand, model lineup and billing stack that all changed within four months.",
   "bestFor": [
     "Developers already paying for Grok or X Premium who want coding agents, cloud agents and review bots folded into the same weekly usage pool instead of a second subscription",
@@ -34,7 +33,6 @@
     "The X Subscription cannot be undone for legacy holders and combines a Cursor account with a Grok account; the entry tier excludes Auto, Cloud Agents, Automations, Bugbot and Origin",
     "Usage ceilings are pools of model cost refreshed weekly rather than request counts, and the plan pages that quantify them (cursor.com/pricing, Models & Pricing docs) could not be verified from this build"
   ],
-
   "pricing": {
     "freeTier": true,
     "freeTierNote": "A Free plan exists on both structures. On The X Subscription its small allowance refreshes weekly; accounts still on the original Cursor Free plan reset monthly from signup day. Free Agent runs on the locked model Cursor Grok 4.6 Medium and does not use your own API keys; third-party models and BYOK start at Premium. All facts confirmed by Cursor staff forum replies (Oct 12 - Nov 11, 2026).",
@@ -47,11 +45,24 @@
         "billingUnit": "user",
         "bestFor": "Trying the editor and Tab; not enough pool for daily agent work",
         "limits": [
-          { "label": "Usage", "value": "Small included allowance; on X Subscription accounts it refreshes weekly, on legacy Cursor Free accounts monthly from signup day" },
-          { "label": "Models", "value": "Agent runs on the locked model Cursor Grok 4.6 Medium; own API keys not used on Free" },
-          { "label": "Third-party models", "value": "Not included; Claude and GPT require Premium or above" }
+          {
+            "label": "Usage",
+            "value": "Small included allowance; on X Subscription accounts it refreshes weekly, on legacy Cursor Free accounts monthly from signup day"
+          },
+          {
+            "label": "Models",
+            "value": "Agent runs on the locked model Cursor Grok 4.6 Medium; own API keys not used on Free"
+          },
+          {
+            "label": "Third-party models",
+            "value": "Not included; Claude and GPT require Premium or above"
+          }
         ],
-        "includes": ["The full Grok Build / Cursor editor", "Agent with included free usage", "Desktop, web, iOS and CLI surfaces"],
+        "includes": [
+          "The full Grok Build / Cursor editor",
+          "Agent with included free usage",
+          "Desktop, web, iOS and CLI surfaces"
+        ],
         "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450"
       },
       {
@@ -62,12 +73,28 @@
         "billingUnit": "user",
         "bestFor": "Entry tier: one developer who codes on Grok/Composer models and does not need Claude or GPT in-plan",
         "limits": [
-          { "label": "Annual rate", "value": "$80/year confirmed by staff; downgrade renews monthly at $8, annual terms are not restored" },
-          { "label": "Models", "value": "Cursor's own models only at fixed settings: Grok 4.7, Grok 4.6, Grok 4.5, Composer 2.5" },
-          { "label": "Not on Plus", "value": "Auto, Cloud Agents, Automations, Bugbot, Origin, third-party models, BYOK - all start at Premium" },
-          { "label": "Tab", "value": "Unlimited on all paid plans and does not count against the weekly pool" }
+          {
+            "label": "Annual rate",
+            "value": "$80/year confirmed by staff; downgrade renews monthly at $8, annual terms are not restored"
+          },
+          {
+            "label": "Models",
+            "value": "Cursor's own models only at fixed settings: Grok 4.7, Grok 4.6, Grok 4.5, Composer 2.5"
+          },
+          {
+            "label": "Not on Plus",
+            "value": "Auto, Cloud Agents, Automations, Bugbot, Origin, third-party models, BYOK - all start at Premium"
+          },
+          {
+            "label": "Tab",
+            "value": "Unlimited on all paid plans and does not count against the weekly pool"
+          }
         ],
-        "includes": ["Unlimited Tab completion", "Base shared Grok-usage pool usable in Cursor, Grok apps and on X", "X tools (creator tools, fewer ads)"],
+        "includes": [
+          "Unlimited Tab completion",
+          "Base shared Grok-usage pool usable in Cursor, Grok apps and on X",
+          "X tools (creator tools, fewer ads)"
+        ],
         "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450"
       },
       {
@@ -78,11 +105,25 @@
         "billingUnit": "user",
         "bestFor": "The tier a former Pro $20 user is pointed to; adds every team-facing feature and third-party model access",
         "limits": [
-          { "label": "Third-party models", "value": "Included as access, billed separately at API list prices from prepaid credit, with spending caps; staff did not quote an annual price" },
-          { "label": "BYOK", "value": "Own Anthropic key supported; a Claude Pro subscription does not carry over into Cursor" },
-          { "label": "Usage", "value": "Weekly pool with more included usage than Plus; multiplier stated only on pages this build could not fetch" }
+          {
+            "label": "Third-party models",
+            "value": "Included as access, billed separately at API list prices from prepaid credit, with spending caps; staff did not quote an annual price"
+          },
+          {
+            "label": "BYOK",
+            "value": "Own Anthropic key supported; a Claude Pro subscription does not carry over into Cursor"
+          },
+          {
+            "label": "Usage",
+            "value": "Weekly pool with more included usage than Plus; multiplier stated only on pages this build could not fetch"
+          }
         ],
-        "includes": ["Everything in Plus", "Auto, Cloud Agents, Automations, Bugbot and Origin", "Grok Bot", "X Premium features (checkmark, ad-free scrolling per announcement)"],
+        "includes": [
+          "Everything in Plus",
+          "Auto, Cloud Agents, Automations, Bugbot and Origin",
+          "Grok Bot",
+          "X Premium features (checkmark, ad-free scrolling per announcement)"
+        ],
         "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450"
       },
       {
@@ -93,10 +134,20 @@
         "billingUnit": "user",
         "bestFor": "Heavy single users who exhaust Premium's weekly pool before the reset",
         "limits": [
-          { "label": "Price confirmation", "value": "Staff describe it as the plan 'around $100/month' in the new lineup; annual price not stated by staff" },
-          { "label": "Usage", "value": "Larger weekly shared pool than Premium" }
+          {
+            "label": "Price confirmation",
+            "value": "Staff describe it as the plan 'around $100/month' in the new lineup; annual price not stated by staff"
+          },
+          {
+            "label": "Usage",
+            "value": "Larger weekly shared pool than Premium"
+          }
         ],
-        "includes": ["Everything in Premium", "More included weekly usage", "Priority access"],
+        "includes": [
+          "Everything in Premium",
+          "More included weekly usage",
+          "Priority access"
+        ],
         "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450"
       },
       {
@@ -107,10 +158,20 @@
         "billingUnit": "user",
         "bestFor": "All-day agent users; the only tier whose annual price staff have confirmed ($2,000/person/year, vs $200/month plus tax)",
         "limits": [
-          { "label": "Annual billing", "value": "Individual plans only; self-serve team plans are monthly-only" },
-          { "label": "Not the old Ultra", "value": "Staff: this is a new plan with a shared Grok pool, distinct from the discontinued Cursor Ultra plan and not sold on the same terms" }
+          {
+            "label": "Annual billing",
+            "value": "Individual plans only; self-serve team plans are monthly-only"
+          },
+          {
+            "label": "Not the old Ultra",
+            "value": "Staff: this is a new plan with a shared Grok pool, distinct from the discontinued Cursor Ultra plan and not sold on the same terms"
+          }
         ],
-        "includes": ["Everything in Super", "Largest weekly shared usage pool of Grok models", "Ad-free X timeline"],
+        "includes": [
+          "Everything in Super",
+          "Largest weekly shared usage pool of Grok models",
+          "Ad-free X timeline"
+        ],
         "url": "https://forum.cursor.com/t/annual-purchase/175040"
       },
       {
@@ -121,12 +182,29 @@
         "billingUnit": "seat (per user)",
         "bestFor": "Companies standardizing on Premium, Super or Ultra seats; price shown for the Premium seat, which staff confirm equals personal tiers",
         "limits": [
-          { "label": "Seat prices", "value": "Premium, Super and Ultra seats at the same per-seat monthly prices as individual plans ($30/$100/$200)" },
-          { "label": "Billing cycle", "value": "Monthly only for self-serve teams; annual team agreements go through sales" },
-          { "label": "Vs legacy Teams", "value": "Staff: lower per seat than the older Cursor Teams plan, with 3x more coding usage" },
-          { "label": "Solo teams", "value": "A one-person team seat costs the same and gets the same weekly usage as personal Premium; converting a team back to personal is not supported" }
+          {
+            "label": "Seat prices",
+            "value": "Premium, Super and Ultra seats at the same per-seat monthly prices as individual plans ($30/$100/$200)"
+          },
+          {
+            "label": "Billing cycle",
+            "value": "Monthly only for self-serve teams; annual team agreements go through sales"
+          },
+          {
+            "label": "Vs legacy Teams",
+            "value": "Staff: lower per seat than the older Cursor Teams plan, with 3x more coding usage"
+          },
+          {
+            "label": "Solo teams",
+            "value": "A one-person team seat costs the same and gets the same weekly usage as personal Premium; converting a team back to personal is not supported"
+          }
         ],
-        "includes": ["SSO", "Admin controls and consolidated billing", "Usage analytics", "SOC 2"],
+        "includes": [
+          "SSO",
+          "Admin controls and consolidated billing",
+          "Usage analytics",
+          "SOC 2"
+        ],
         "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450"
       },
       {
@@ -137,10 +215,20 @@
         "billingUnit": "seat (quoted per org)",
         "bestFor": "Organizations that must manage Grok and Cursor from one dashboard with a single usage pool",
         "limits": [
-          { "label": "Pricing", "value": "Not published; sales quote required (staff announcement and contact-sales links)" },
-          { "label": "Remote control", "value": "Off by default for Enterprise orgs; admins enable it in org security settings (Oct 6, 2026 changelog)" }
+          {
+            "label": "Pricing",
+            "value": "Not published; sales quote required (staff announcement and contact-sales links)"
+          },
+          {
+            "label": "Remote control",
+            "value": "Off by default for Enterprise orgs; admins enable it in org security settings (Oct 6, 2026 changelog)"
+          }
         ],
-        "includes": ["One dashboard across Grok and Cursor", "Single usage pool", "Invoice/PO and annual agreements via sales"],
+        "includes": [
+          "One dashboard across Grok and Cursor",
+          "Single usage pool",
+          "Invoice/PO and annual agreements via sales"
+        ],
         "url": "https://cursor.com/enterprise"
       },
       {
@@ -151,11 +239,23 @@
         "billingUnit": "user or seat",
         "bestFor": "Existing subscribers, who keep these plans and their included third-party usage until they switch",
         "limits": [
-          { "label": "Pro", "value": "$20/month per staff (Oct 20, 2026); staff point new Pro users at Premium ($30) as the closest equivalent" },
-          { "label": "Older Teams seats", "value": "Standard was $40/month or $32 annual; Premium seat was $120/month or $96 annual with 5x usage (official June 1, 2026 pricing post)" },
-          { "label": "Switching", "value": "One-way: subscribing to The X Subscription combines your Cursor and Grok accounts and cannot be undone" }
+          {
+            "label": "Pro",
+            "value": "$20/month per staff (Oct 20, 2026); staff point new Pro users at Premium ($30) as the closest equivalent"
+          },
+          {
+            "label": "Older Teams seats",
+            "value": "Standard was $40/month or $32 annual; Premium seat was $120/month or $96 annual with 5x usage (official June 1, 2026 pricing post)"
+          },
+          {
+            "label": "Switching",
+            "value": "One-way: subscribing to The X Subscription combines your Cursor and Grok accounts and cannot be undone"
+          }
         ],
-        "includes": ["Included third-party model usage until you switch", "Grandfathered monthly pools instead of weekly ones"],
+        "includes": [
+          "Included third-party model usage until you switch",
+          "Grandfathered monthly pools instead of weekly ones"
+        ],
         "url": "https://cursor.com/blog/teams-pricing-june-2026"
       },
       {
@@ -166,38 +266,124 @@
         "billingUnit": "user",
         "bestFor": "Developers in India paying via UPI for everyday agent work",
         "limits": [
-          { "label": "Price", "value": "Rs 649 per month, tax-inclusive, payable via UPI (staff announcement July 28, 2026)" },
-          { "label": "Current status", "value": "Launched pre-X Subscription; whether it still sells alongside Plus/Premium is unverified" }
+          {
+            "label": "Price",
+            "value": "Rs 649 per month, tax-inclusive, payable via UPI (staff announcement July 28, 2026)"
+          },
+          {
+            "label": "Current status",
+            "value": "Launched pre-X Subscription; whether it still sells alongside Plus/Premium is unverified"
+          }
         ],
-        "includes": ["Generous access to Grok 4.5 and Composer", "More agent requests than Free", "Always-on cloud agents", "iOS app, plugins, MCP servers, hooks, skills"],
+        "includes": [
+          "Generous access to Grok 4.5 and Composer",
+          "More agent requests than Free",
+          "Always-on cloud agents",
+          "iOS app, plugins, MCP servers, hooks, skills"
+        ],
         "url": "https://forum.cursor.com/t/introducing-cursor-start-a-new-plan-for-developers-in-india/166792"
       }
     ],
     "verdict": "The sticker price is now the least interesting number: Plus at $8 buys an editor with unlimited Tab but no Claude or GPT, while a heavy agent user can exhaust a Premium weekly pool in two working days and the real cost lands in prepaid third-party billing at API list prices. Model choice, not plan name, drives spend - staff themselves say included usage is a shared pool of Grok-model usage measured by cost, and Claude/GPT sit outside it on every tier. If you are on a legacy Cursor plan, treat switching as irreversible and compare it against simply paying a separate Claude Code or Copilot subscription for third-party usage. Budget per person: $8 entry, $30 for a realistic solo developer who wants cloud agents and Bugbot, $100-200 for all-day agent use, and per-seat $30-200 for teams billed monthly, plus whatever third-party tokens you actually run."
   },
-
   "specs": [
-    { "label": "Product name", "value": "Renamed to Grok Build on November 30, 2026 (desktop app + TUI); cursor.com and downloads continue to serve it", "group": "Naming" },
-    { "label": "Vendor status", "value": "Acquired by SpaceX; acquisition completed August 14, 2026 per official blog, following an April 2026 partnership with SpaceXAI on model training", "group": "Company" },
-    { "label": "Launched", "value": "2023 per Cursor's own Organization structured data (about page carries foundingDate 2022 for Anysphere)", "group": "Company" },
-    { "label": "Editor lineage", "value": "VS Code-derived editor; help center ships 'Migrate from VS Code' and 'Migrate from JetBrains' guides; the new Agents Window is no longer built on VS Code internals", "group": "Platform" },
-    { "label": "Surfaces", "value": "Desktop (Windows, macOS, Linux), web, iOS app, CLI, SDK, Grok Bot, Marketplace", "group": "Platform" },
-    { "label": "First-party models", "value": "Grok 4.5, 4.6 (Aug 12, 2026), 4.7 (Sep 21, 2026); Composer 2/2.5; Auto routing (Cursor Router, Jul 22, 2026)", "group": "Models" },
-    { "label": "Grok 4.7 context window", "value": "256k standard, 500k long context, per the official model page", "group": "Models" },
-    { "label": "Grok 4.7 API rates (staff-published table, per MTok)", "value": "$2.00 input / $0.50 cached / $6.00 output; Fast and 500k variants $4/$1/$12; 500k Fast $6/$1.50/$18", "group": "Pricing" },
-    { "label": "Individual plan prices", "value": "Free $0; Plus $8/mo (annual $80); Premium $30/mo; Super $100/mo; Ultra $200/mo (annual $2,000); team seats same as personal tiers, monthly only", "group": "Pricing" },
-    { "label": "Usage pool mechanics", "value": "One shared weekly pool of Grok-model usage across Grok apps, X and Cursor; third-party models billed separately at API list prices on Premium+; Tab unlimited and outside the pool", "group": "Limits" },
-    { "label": "Security and compliance", "value": "SOC 2, ISO 27001, ISO 42001, AIUC-1 (agent security certification earned Aug 13, 2026); Privacy Mode with zero data retention for voice chat", "group": "Enterprise" },
-    { "label": "Enterprise adoption claim", "value": "Vendor claim on cursor.com/enterprise: 'Trusted by 64% of Fortune 500 companies'", "group": "Enterprise" }
+    {
+      "label": "Product name",
+      "value": "Renamed to Grok Build on November 30, 2026 (desktop app + TUI); cursor.com and downloads continue to serve it",
+      "group": "Naming"
+    },
+    {
+      "label": "Vendor status",
+      "value": "Acquired by SpaceX; acquisition completed August 14, 2026 per official blog, following an April 2026 partnership with SpaceXAI on model training",
+      "group": "Company"
+    },
+    {
+      "label": "Launched",
+      "value": "2023 per Cursor's own Organization structured data (about page carries foundingDate 2022 for Anysphere)",
+      "group": "Company"
+    },
+    {
+      "label": "Editor lineage",
+      "value": "VS Code-derived editor; help center ships 'Migrate from VS Code' and 'Migrate from JetBrains' guides; the new Agents Window is no longer built on VS Code internals",
+      "group": "Platform"
+    },
+    {
+      "label": "Surfaces",
+      "value": "Desktop (Windows, macOS, Linux), web, iOS app, CLI, SDK, Grok Bot, Marketplace",
+      "group": "Platform"
+    },
+    {
+      "label": "First-party models",
+      "value": "Grok 4.5, 4.6 (Aug 12, 2026), 4.7 (Sep 21, 2026); Composer 2/2.5; Auto routing (Cursor Router, Jul 22, 2026)",
+      "group": "Models"
+    },
+    {
+      "label": "Grok 4.7 context window",
+      "value": "256k standard, 500k long context, per the official model page",
+      "group": "Models"
+    },
+    {
+      "label": "Grok 4.7 API rates (staff-published table, per MTok)",
+      "value": "$2.00 input / $0.50 cached / $6.00 output; Fast and 500k variants $4/$1/$12; 500k Fast $6/$1.50/$18",
+      "group": "Pricing"
+    },
+    {
+      "label": "Individual plan prices",
+      "value": "Free $0; Plus $8/mo (annual $80); Premium $30/mo; Super $100/mo; Ultra $200/mo (annual $2,000); team seats same as personal tiers, monthly only",
+      "group": "Pricing"
+    },
+    {
+      "label": "Usage pool mechanics",
+      "value": "One shared weekly pool of Grok-model usage across Grok apps, X and Cursor; third-party models billed separately at API list prices on Premium+; Tab unlimited and outside the pool",
+      "group": "Limits"
+    },
+    {
+      "label": "Security and compliance",
+      "value": "SOC 2, ISO 27001, ISO 42001, AIUC-1 (agent security certification earned Aug 13, 2026); Privacy Mode with zero data retention for voice chat",
+      "group": "Enterprise"
+    },
+    {
+      "label": "Enterprise adoption claim",
+      "value": "Vendor claim on cursor.com/enterprise: 'Trusted by 64% of Fortune 500 companies'",
+      "group": "Enterprise"
+    }
   ],
   "features": [
-    { "name": "Tab completion", "description": "Multi-line, project-aware completions on the edit you are about to make. Unlimited on every paid plan and excluded from the weekly usage pool, so it never competes with agent spend (staff-confirmed, Oct 2026).", "category": "Editor" },
-    { "name": "Agents: local, cloud and Projects", "description": "The Agent edits across files with model-specific harnesses; cloud agents run on their own computers, subscribe to PR/Slack/cron events and drive work to completion; Projects coordinates thousands of subagents over months of work with its own cloud machine (Aug-Sep 2026 releases).", "category": "Agents" },
-    { "name": "Code review, security and deploy bots", "description": "Bugbot reviews PRs; Security Review reports exploitable bugs per PR; Rollouts watches deploys against your telemetry and flags regressions. Rollouts and Security Review ship on Teams and Enterprise only (Sep 23, 2026).", "category": "Automation" },
-    { "name": "Origin: code hosting and app marketplace", "description": "Cursor hosts repos, PRs and checks with two-way GitHub sync, on all paid plans since Aug 17, 2026; the Origin marketplace lists 20+ apps for deploy, CI, review, security and monitoring (Cloudflare, Vercel, Buildkite, Sentry, Linear, Semgrep and others, Oct 13, 2026).", "category": "Platform" },
-    { "name": "Live Apps", "description": "Cloud agents scaffold a web app, provision Postgres, set up auth behind Cursor SSO and deploy to a public URL after security checks; admins see every app and secret and can block or unpublish (Nov 5, 2026, paid plans with cloud agents enabled).", "category": "Platform" },
-    { "name": "Grok 4.7 with 256k/500k context", "description": "First-party frontier model released Sep 21, 2026 for long-horizon coding and knowledge work; 256k standard window, 500k long context; 'at the same price and speed as Grok 4.6' per the official model page; included usage coverage on individual and team plans.", "category": "Models" },
-    { "name": "Agent SDK, CLI and voice", "description": "Agents-as-code with evals and one-command deploy (GA Oct 20, 2026); a CLI that embeds into other editors via Agent Client Protocol; realtime voice chat on Grok Voice with zero data retention under Privacy Mode (Nov 6, 2026), reachable from iOS via 'Hey Siri, call Cursor'.", "category": "Extensibility" }
+    {
+      "name": "Tab completion",
+      "description": "Multi-line, project-aware completions on the edit you are about to make. Unlimited on every paid plan and excluded from the weekly usage pool, so it never competes with agent spend (staff-confirmed, Oct 2026).",
+      "category": "Editor"
+    },
+    {
+      "name": "Agents: local, cloud and Projects",
+      "description": "The Agent edits across files with model-specific harnesses; cloud agents run on their own computers, subscribe to PR/Slack/cron events and drive work to completion; Projects coordinates thousands of subagents over months of work with its own cloud machine (Aug-Sep 2026 releases).",
+      "category": "Agents"
+    },
+    {
+      "name": "Code review, security and deploy bots",
+      "description": "Bugbot reviews PRs; Security Review reports exploitable bugs per PR; Rollouts watches deploys against your telemetry and flags regressions. Rollouts and Security Review ship on Teams and Enterprise only (Sep 23, 2026).",
+      "category": "Automation"
+    },
+    {
+      "name": "Origin: code hosting and app marketplace",
+      "description": "Cursor hosts repos, PRs and checks with two-way GitHub sync, on all paid plans since Aug 17, 2026; the Origin marketplace lists 20+ apps for deploy, CI, review, security and monitoring (Cloudflare, Vercel, Buildkite, Sentry, Linear, Semgrep and others, Oct 13, 2026).",
+      "category": "Platform"
+    },
+    {
+      "name": "Live Apps",
+      "description": "Cloud agents scaffold a web app, provision Postgres, set up auth behind Cursor SSO and deploy to a public URL after security checks; admins see every app and secret and can block or unpublish (Nov 5, 2026, paid plans with cloud agents enabled).",
+      "category": "Platform"
+    },
+    {
+      "name": "Grok 4.7 with 256k/500k context",
+      "description": "First-party frontier model released Sep 21, 2026 for long-horizon coding and knowledge work; 256k standard window, 500k long context; 'at the same price and speed as Grok 4.6' per the official model page; included usage coverage on individual and team plans.",
+      "category": "Models"
+    },
+    {
+      "name": "Agent SDK, CLI and voice",
+      "description": "Agents-as-code with evals and one-command deploy (GA Oct 20, 2026); a CLI that embeds into other editors via Agent Client Protocol; realtime voice chat on Grok Voice with zero data retention under Privacy Mode (Nov 6, 2026), reachable from iOS via 'Hey Siri, call Cursor'.",
+      "category": "Extensibility"
+    }
   ],
   "integrations": [
     {
@@ -361,20 +547,47 @@
         "Cost model changed under you: what legacy plans covered from the subscription is now list-price top-up billing, so budget from Anthropic's published rates rather than the plan sticker."
       ]
     },
-    { "name": "Neovim", "kind": "IDE", "status": "none", "note": "Still no Neovim integration as of December 2026, and that is not an oversight of the rebrand: Cursor (now Grok Build) is itself an editor, and its official embed paths are JetBrains (via the ACP Registry and 'agent acp') plus the CLI. Neovim plugin and API-access requests have sat on the official forum since 2024 without a first-party product, and the staff answer to 'Does Cursor CLI support ACP?' in 2025 predates the 'agent acp' mode that later shipped. What a Neovim user can actually do: run the agent CLI inside Neovim's terminal (any terminal works, per cursor.com/cli), or drive 'agent acp' through a community ACP client for Neovim - Zed connectivity was confirmed by users in the JetBrains launch thread, but no Cursor or Neovim-side first-party integration exists, so editor features like Tab stay out of reach." },
-    { "name": "Neovim", "kind": "IDE", "status": "none", "note": "No Neovim integration exists because Cursor is itself the editor, a VS Code fork rather than a plugin; Neovim users who want Cursor's agent run its CLI in any terminal, without the editor surfaces." }
+    {
+      "name": "Neovim",
+      "kind": "IDE",
+      "status": "none",
+      "note": "Still no Neovim integration as of December 2026, and that is not an oversight of the rebrand: Cursor (now Grok Build) is itself an editor, and its official embed paths are JetBrains (via the ACP Registry and 'agent acp') plus the CLI. Neovim plugin and API-access requests have sat on the official forum since 2024 without a first-party product, and the staff answer to 'Does Cursor CLI support ACP?' in 2025 predates the 'agent acp' mode that later shipped. What a Neovim user can actually do: run the agent CLI inside Neovim's terminal (any terminal works, per cursor.com/cli), or drive 'agent acp' through a community ACP client for Neovim - Zed connectivity was confirmed by users in the JetBrains launch thread, but no Cursor or Neovim-side first-party integration exists, so editor features like Tab stay out of reach."
+    }
   ],
   "faq": [
-    { "question": "Is Cursor still called Cursor, or did it rebrand to Grok Build?", "answer": "It rebranded. An official announcement dated November 30, 2026 retired the Cursor name: the editor is now the Grok Build desktop app, joined by a Grok Build TUI for the terminal, following SpaceX's completed acquisition announced August 14, 2026. cursor.com still hosts the product and shows a 'Cursor is now Grok Build' banner; staff say the IDE, agent sessions and third-party models work as before." },
-    { "question": "How much does Cursor (Grok Build) cost in December 2026?", "answer": "New customers buy The X Subscription: Free $0, Plus $8/month or $80/year, Premium $30/month, Super $100/month, Ultra $200/month or $2,000/year - all staff-confirmed prices. Teams seats match the personal tiers at $30/$100/$200 per user per month and are billed monthly only. Enterprise is quote-only. Legacy Cursor plans like Pro at $20/month are no longer sold to new subscribers." },
-    { "question": "Are Claude and GPT included in Cursor's subscription now?", "answer": "Not in the way they used to be. Plus and Free exclude third-party models entirely (Plus covers only Grok 4.5/4.6/4.7 and Composer 2.5 at fixed settings, and even excludes BYOK). From Premium up, Claude and GPT are available but billed separately at API list prices from prepaid credit, with spending caps. If you switch from a legacy plan, your included third-party usage ends at the switch, and the switch cannot be undone." },
-    { "question": "How do Cursor's usage limits actually work?", "answer": "Paid X Subscription plans carry one shared pool of Grok-model usage that refreshes weekly and is spent across the Grok apps, the Grok tab on X and Cursor - not monthly, and not counted in requests. Tab completion is unlimited on paid plans and does not draw from the pool. The old Cursor Free plan still resets monthly from your signup day; X Subscription Free accounts reset weekly." },
-    { "question": "Should I switch from my legacy Cursor plan to The X Subscription?", "answer": "Only if the shared Grok pool genuinely replaces tools you pay for separately. Staff are explicit that switching combines your Cursor and Grok accounts, is one-way, and ends your grandfathered included third-party usage. For a Claude-or-GPT-centric workflow, Premium's pay-at-list-price third-party billing can cost more than the $10 gap between legacy Pro and current Premium; for a Grok-first workflow, per-dollar usage is stated to be better than the plan it replaces." },
-    { "question": "Can I use Cursor's agent inside IntelliJ or PyCharm?", "answer": "Yes, since March 4, 2026, via the Agent Client Protocol: run 'agent acp' from the Cursor CLI and connect it in the JetBrains AI chat, authenticating with your Cursor account. It gives you Cursor's agent and multi-provider model access, not Tab completion or the editor; access is included for all users on paid plans." },
-    { "question": "What can the free tier actually do?", "answer": "The editor itself is fully usable, and Agent runs on included free usage - but on a locked model (Cursor Grok 4.6 Medium), with no own API keys, and staff describe the allowance as small enough that a single agent session can exhaust it for the cycle. Bugbot, Origin, cloud agents and third-party models are paid-plan territory, starting at Premium." },
-    { "question": "Who supports Cursor when billing breaks, and how responsive are they?", "answer": "Support runs through the official forum and email (support@x.ai after the X Subscription merge; hi@cursor.com before). Staff like Colin and Mohit answer billing threads within days and correct their own earlier statements publicly. Gaps exist: one institutional buyer reported several unanswered days of contact from the sales team in October 2026, and docs/dashboard links are mid-migration across cursor.com, grok.com and x.ai." }
+    {
+      "question": "Is Cursor still called Cursor, or did it rebrand to Grok Build?",
+      "answer": "It rebranded. An official announcement dated November 30, 2026 retired the Cursor name: the editor is now the Grok Build desktop app, joined by a Grok Build TUI for the terminal, following SpaceX's completed acquisition announced August 14, 2026. cursor.com still hosts the product and shows a 'Cursor is now Grok Build' banner; staff say the IDE, agent sessions and third-party models work as before."
+    },
+    {
+      "question": "How much does Cursor (Grok Build) cost in December 2026?",
+      "answer": "New customers buy The X Subscription: Free $0, Plus $8/month or $80/year, Premium $30/month, Super $100/month, Ultra $200/month or $2,000/year - all staff-confirmed prices. Teams seats match the personal tiers at $30/$100/$200 per user per month and are billed monthly only. Enterprise is quote-only. Legacy Cursor plans like Pro at $20/month are no longer sold to new subscribers."
+    },
+    {
+      "question": "Are Claude and GPT included in Cursor's subscription now?",
+      "answer": "Not in the way they used to be. Plus and Free exclude third-party models entirely (Plus covers only Grok 4.5/4.6/4.7 and Composer 2.5 at fixed settings, and even excludes BYOK). From Premium up, Claude and GPT are available but billed separately at API list prices from prepaid credit, with spending caps. If you switch from a legacy plan, your included third-party usage ends at the switch, and the switch cannot be undone."
+    },
+    {
+      "question": "How do Cursor's usage limits actually work?",
+      "answer": "Paid X Subscription plans carry one shared pool of Grok-model usage that refreshes weekly and is spent across the Grok apps, the Grok tab on X and Cursor - not monthly, and not counted in requests. Tab completion is unlimited on paid plans and does not draw from the pool. The old Cursor Free plan still resets monthly from your signup day; X Subscription Free accounts reset weekly."
+    },
+    {
+      "question": "Should I switch from my legacy Cursor plan to The X Subscription?",
+      "answer": "Only if the shared Grok pool genuinely replaces tools you pay for separately. Staff are explicit that switching combines your Cursor and Grok accounts, is one-way, and ends your grandfathered included third-party usage. For a Claude-or-GPT-centric workflow, Premium's pay-at-list-price third-party billing can cost more than the $10 gap between legacy Pro and current Premium; for a Grok-first workflow, per-dollar usage is stated to be better than the plan it replaces."
+    },
+    {
+      "question": "Can I use Cursor's agent inside IntelliJ or PyCharm?",
+      "answer": "Yes, since March 4, 2026, via the Agent Client Protocol: run 'agent acp' from the Cursor CLI and connect it in the JetBrains AI chat, authenticating with your Cursor account. It gives you Cursor's agent and multi-provider model access, not Tab completion or the editor; access is included for all users on paid plans."
+    },
+    {
+      "question": "What can the free tier actually do?",
+      "answer": "The editor itself is fully usable, and Agent runs on included free usage - but on a locked model (Cursor Grok 4.6 Medium), with no own API keys, and staff describe the allowance as small enough that a single agent session can exhaust it for the cycle. Bugbot, Origin, cloud agents and third-party models are paid-plan territory, starting at Premium."
+    },
+    {
+      "question": "Who supports Cursor when billing breaks, and how responsive are they?",
+      "answer": "Support runs through the official forum and email (support@x.ai after the X Subscription merge; hi@cursor.com before). Staff like Colin and Mohit answer billing threads within days and correct their own earlier statements publicly. Gaps exist: one institutional buyer reported several unanswered days of contact from the sales team in October 2026, and docs/dashboard links are mid-migration across cursor.com, grok.com and x.ai."
+    }
   ],
-
   "rating": {
     "overall": 3.5,
     "value": 3,
@@ -382,53 +595,226 @@
     "support": 3.5,
     "rationale": "3.5 overall: the product itself is a 4.5 - the broadest verified feature set in the category (editor, unlimited Tab, cloud agents, review/security/deploy bots, code hosting, apps, voice) with unusually responsive staff. What drags the composite down is the commercial layer: third-party models stopped being subscription-included in October 2026, which de-values the subscription precisely for the users who bought Cursor for model choice; a one-way account merge, monthly-only team billing and a name/docs/dashboard migration still in flight in December 2026 add buying risk that competitors do not carry. Ease stays high because the editor experience and VS Code migration are genuinely low-friction; support lands at 3.5 because forum staff are excellent and fast but sales responsiveness is anecdotal and the billing surfaces span three domains."
   },
-
-  "alternatives": ["claude-code", "github-copilot"],
-
+  "alternatives": [
+    "claude-code",
+    "github-copilot"
+  ],
   "sources": [
-    { "title": "Cursor is now a part of SpaceX - official blog (Aug 14, 2026)", "url": "https://cursor.com/blog/joining-spacex", "accessedAt": "2026-12-05" },
-    { "title": "Cursor is now Grok Build - official forum announcement (Nov 30, 2026)", "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623", "accessedAt": "2026-12-05" },
-    { "title": "Introducing The X Subscription - official forum announcement by staff (Oct 12, 2026)", "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450", "accessedAt": "2026-12-05" },
-    { "title": "Improvements to Teams Pricing - official blog (Jun 1, 2026)", "url": "https://cursor.com/blog/teams-pricing-june-2026", "accessedAt": "2026-12-05" },
-    { "title": "Annual purchase - staff reply on Ultra pricing and team billing (Oct 19, 2026)", "url": "https://forum.cursor.com/t/annual-purchase/175040", "accessedAt": "2026-12-05" },
-    { "title": "Cursor UI outdated - staff reply: Pro $20 is legacy, Premium $30 / Plus $8 are the new tiers (Oct 20, 2026)", "url": "https://forum.cursor.com/t/cursor-ui-outdated/175409", "accessedAt": "2026-12-05" },
-    { "title": "Do solo team Premium seats get the same usage and price - staff reply (Nov 19, 2026)", "url": "https://forum.cursor.com/t/do-solo-team-premium-seats-get-the-same-usage-and-price-as-personal-premium/178796", "accessedAt": "2026-12-05" },
-    { "title": "Cursor doesn't work with Anthropic AI models - staff reply on Plus/Premium model access (Oct 23, 2026)", "url": "https://forum.cursor.com/t/cursor-doesnt-work-with-anthropic-ai-models/175911", "accessedAt": "2026-12-05" },
-    { "title": "Tab Completion in New 8 USD Plus Plan - staff reply on pool exclusions (Oct 23, 2026)", "url": "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907", "accessedAt": "2026-12-05" },
-    { "title": "Free Tier Usage Limit - staff replies on weekly vs monthly reset (Nov 9-11, 2026)", "url": "https://forum.cursor.com/t/free-tier-usage-limit/177750", "accessedAt": "2026-12-05" },
-    { "title": "Grok 4.7 is now Live + share-your-thoughts thread with staff pricing table (Sep 21, 2026)", "url": "https://forum.cursor.com/t/share-your-thoughts-on-grok-4-7/172527", "accessedAt": "2026-12-05" },
-    { "title": "Grok 4.7 model page - context windows and availability (cursor.com)", "url": "https://cursor.com/grok", "accessedAt": "2026-12-05" },
-    { "title": "Cursor is now available in JetBrains IDEs - staff announcement (Mar 4, 2026)", "url": "https://forum.cursor.com/t/cursor-is-now-available-in-jetbrains-ides/153584", "accessedAt": "2026-12-05" },
-    { "title": "Cursor Start: a new plan for developers in India - staff announcement (Jul 28, 2026)", "url": "https://forum.cursor.com/t/introducing-cursor-start-a-new-plan-for-developers-in-india/166792", "accessedAt": "2026-12-05" },
-    { "title": "Cursor changelog pages (Nov 6 2026 voice chat, Nov 5 Live Apps, Oct 20 Agent SDK, Oct 13 Origin marketplace; pages 2-3: Projects, cloud agent subscriptions, Origin hosting)", "url": "https://cursor.com/changelog", "accessedAt": "2026-12-05" },
-    { "title": "Cursor Help Center index - plan, model, security and X Subscription article list", "url": "https://cursor.com/help", "accessedAt": "2026-12-05" },
-    { "title": "Cursor for Enterprise - 'Trusted by 64% of Fortune 500 companies' vendor claim", "url": "https://cursor.com/enterprise", "accessedAt": "2026-12-05" },
-    { "title": "Cursor About and Careers pages - Organization JSON-LD (foundingDate 2022 and 2023)", "url": "https://cursor.com/about", "accessedAt": "2026-12-05" },
-    { "title": "Cursor Careers page - Organization structured data (foundingDate 2023)", "url": "https://cursor.com/careers", "accessedAt": "2026-12-05" },
-    { "title": "Monthly VS Weekly Usage Restrictions - staff explanation of the weekly pool change (Nov 5, 2026)", "url": "https://forum.cursor.com/t/monthly-vs-weekly-usage-restrictions/162582", "accessedAt": "2026-12-05" },
-    { "title": "Agent shows usage limit but account not working - staff reply on Free plan locked model (Oct 28, 2026)", "url": "https://forum.cursor.com/t/agent-shows-youve-hit-your-usage-limit-but-my-account-is-not-working-correctly/176191", "accessedAt": "2026-12-05" },
-    { "title": "Cursor is now available in JetBrains IDEs - official blog with ACP Registry install path (Mar 4, 2026)", "url": "https://cursor.com/blog/jetbrains-acp", "accessedAt": "2026-12-06" },
-    { "title": "Cursor CLI product page - installer command 'curl -fsSL https://x.ai/cli/unified/install.sh | bash' and agent command (Dec 2026)", "url": "https://cursor.com/cli", "accessedAt": "2026-12-06" },
-    { "title": "Origin Code Hosting changelog (Aug 17, 2026) - GitHub connect flow, repo settings, Vercel/Depot/Buildkite app extensions", "url": "https://cursor.com/changelog/origin-code-hosting", "accessedAt": "2026-12-06" },
-    { "title": "Agent SDK changelog (Oct 20, 2026) - init/deploy commands, channels, GitHub event pull without webhook, github replay", "url": "https://cursor.com/changelog/agent-sdk", "accessedAt": "2026-12-06" },
-    { "title": "Cloud Agents and Cursor Harness Improvements changelog (Aug 19, 2026) - PR/Slack-thread/cron subscriptions, cloud agents only", "url": "https://cursor.com/changelog/08-19-26", "accessedAt": "2026-12-06" },
-    { "title": "Improvements to Cursor in Slack changelog (Jul 17, 2026) - plan-first replies, multi-repo environments, Switch repository", "url": "https://cursor.com/changelog/slack-improvements", "accessedAt": "2026-12-06" },
-    { "title": "Rollouts and Security Review changelog (Sep 23, 2026) - automations-tab enable, telemetry/Datadog connection, Teams and Enterprise only", "url": "https://cursor.com/changelog/rollouts-and-security-reviewer", "accessedAt": "2026-12-06" },
-    { "title": "Cursor Marketplace - plugin listings for GitHub, GitLab, Slack, Buildkite, Datadog, Vercel (/add-plugin commands, MCP endpoints, DD_* and GITHUB_* variables, Cursor 3.13.0 minimum)", "url": "https://cursor.com/marketplace", "accessedAt": "2026-12-06" },
-    { "title": "Build Live Apps in Cursor changelog (Nov 5, 2026) - deploy from Origin and GitHub, GitLab 'coming soon', paid plans with cloud agents", "url": "https://cursor.com/changelog/build-live-apps", "accessedAt": "2026-12-06" },
-    { "title": "Support for BYOK in Cloud Agents - forum feature request with Nov 5, 2026 user reports that own keys are ignored by cloud agents (open, no staff resolution found)", "url": "https://forum.cursor.com/t/support-for-byok-in-cloud-agents/161348", "accessedAt": "2026-12-06" },
-    { "title": "Anthropic BYOK breaks while 'Override OpenAI Base URL' is set - forum bug report Nov 5, 2026 (version 3.27.22)", "url": "https://forum.cursor.com/t/anthropic-byok-still-unusable-while-override-openai-base-url-is-set-one-global-toggle-breaks-claude-byok-windows-3-27-22/177380", "accessedAt": "2026-12-06" },
-    { "title": "Vercel plugin README (github.com/vercel/vercel-plugin) - Cursor install, /deploy /env /status /bootstrap commands, mcp.vercel.com OAuth and purchase exclusions", "url": "https://github.com/vercel/vercel-plugin", "accessedAt": "2026-12-06" },
-    { "title": "Slack MCP and Skills plugin README (github.com/slackapi/slack-mcp-plugin) - '/add-plugin slack' for Cursor, OAuth to workspace on first use", "url": "https://github.com/slackapi/slack-mcp-plugin", "accessedAt": "2026-12-06" },
-    { "title": "Buildkite Skills README (github.com/buildkite/skills) - Cursor Marketplace install route and the seven bundled skills", "url": "https://github.com/buildkite/skills", "accessedAt": "2026-12-06" },
-    { "title": "GitHub MCP server README (github/github-mcp-server) - remote endpoint https://api.githubcopilot.com/mcp/, PAT and OAuth auth, Cursor listed as supported host", "url": "https://github.com/github/github-mcp-server", "accessedAt": "2026-12-06" },
-    { "title": "GitLab MCP server documentation - built-in endpoint /api/v4/mcp, OAuth dynamic client registration, legacy PAT rejection (403 insufficient_scope), 18.3/18.6 availability", "url": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/", "accessedAt": "2026-12-06" },
-    { "title": "Buildkite - OAuth for remote MCP and the CLI: org selection, SSO precondition, 1-hour access / 30-day refresh token lifetimes", "url": "https://buildkite.com/docs/platform/security/oauth", "accessedAt": "2026-12-06" },
-    { "title": "Buildkite - API rate limits: org-wide 200 requests/minute, default 50 per user, MCP server requests counted", "url": "https://buildkite.com/docs/apis/rest-api/rate-limits", "accessedAt": "2026-12-06" },
-    { "title": "Vercel docs - MCP: mcp.vercel.com authorizes with OAuth 2.1, 'vercel mcp' sets up Cursor, --project scopes the session", "url": "https://vercel.com/docs/mcp", "accessedAt": "2026-12-06" },
-    { "title": "Slack docs - MCP server overview: admin approval of MCP client integrations, per-tool Web API rate-limit tiers", "url": "https://docs.slack.dev/ai/slack-mcp-server", "accessedAt": "2026-12-06" },
-    { "title": "Datadog docs - API and Application Keys settings location (referenced by the Cursor Datadog plugin's variable descriptions)", "url": "https://docs.datadoghq.com/account_management/api-app-keys/", "accessedAt": "2026-12-06" },
-    { "title": "Anthropic API getting started - creating an API key in the console (used for the BYOK key step)", "url": "https://docs.claude.com/en/api/getting-started", "accessedAt": "2026-12-06" }
+    {
+      "title": "Cursor is now a part of SpaceX - official blog (Aug 14, 2026)",
+      "url": "https://cursor.com/blog/joining-spacex",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor is now Grok Build - official forum announcement (Nov 30, 2026)",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Introducing The X Subscription - official forum announcement by staff (Oct 12, 2026)",
+      "url": "https://forum.cursor.com/t/introducing-the-x-subscription/174450",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Improvements to Teams Pricing - official blog (Jun 1, 2026)",
+      "url": "https://cursor.com/blog/teams-pricing-june-2026",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Annual purchase - staff reply on Ultra pricing and team billing (Oct 19, 2026)",
+      "url": "https://forum.cursor.com/t/annual-purchase/175040",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor UI outdated - staff reply: Pro $20 is legacy, Premium $30 / Plus $8 are the new tiers (Oct 20, 2026)",
+      "url": "https://forum.cursor.com/t/cursor-ui-outdated/175409",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Do solo team Premium seats get the same usage and price - staff reply (Nov 19, 2026)",
+      "url": "https://forum.cursor.com/t/do-solo-team-premium-seats-get-the-same-usage-and-price-as-personal-premium/178796",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor doesn't work with Anthropic AI models - staff reply on Plus/Premium model access (Oct 23, 2026)",
+      "url": "https://forum.cursor.com/t/cursor-doesnt-work-with-anthropic-ai-models/175911",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Tab Completion in New 8 USD Plus Plan - staff reply on pool exclusions (Oct 23, 2026)",
+      "url": "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Free Tier Usage Limit - staff replies on weekly vs monthly reset (Nov 9-11, 2026)",
+      "url": "https://forum.cursor.com/t/free-tier-usage-limit/177750",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Grok 4.7 is now Live + share-your-thoughts thread with staff pricing table (Sep 21, 2026)",
+      "url": "https://forum.cursor.com/t/share-your-thoughts-on-grok-4-7/172527",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Grok 4.7 model page - context windows and availability (cursor.com)",
+      "url": "https://cursor.com/grok",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor is now available in JetBrains IDEs - staff announcement (Mar 4, 2026)",
+      "url": "https://forum.cursor.com/t/cursor-is-now-available-in-jetbrains-ides/153584",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor Start: a new plan for developers in India - staff announcement (Jul 28, 2026)",
+      "url": "https://forum.cursor.com/t/introducing-cursor-start-a-new-plan-for-developers-in-india/166792",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor changelog pages (Nov 6 2026 voice chat, Nov 5 Live Apps, Oct 20 Agent SDK, Oct 13 Origin marketplace; pages 2-3: Projects, cloud agent subscriptions, Origin hosting)",
+      "url": "https://cursor.com/changelog",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor Help Center index - plan, model, security and X Subscription article list",
+      "url": "https://cursor.com/help",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor for Enterprise - 'Trusted by 64% of Fortune 500 companies' vendor claim",
+      "url": "https://cursor.com/enterprise",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor About and Careers pages - Organization JSON-LD (foundingDate 2022 and 2023)",
+      "url": "https://cursor.com/about",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor Careers page - Organization structured data (foundingDate 2023)",
+      "url": "https://cursor.com/careers",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Monthly VS Weekly Usage Restrictions - staff explanation of the weekly pool change (Nov 5, 2026)",
+      "url": "https://forum.cursor.com/t/monthly-vs-weekly-usage-restrictions/162582",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Agent shows usage limit but account not working - staff reply on Free plan locked model (Oct 28, 2026)",
+      "url": "https://forum.cursor.com/t/agent-shows-youve-hit-your-usage-limit-but-my-account-is-not-working-correctly/176191",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Cursor is now available in JetBrains IDEs - official blog with ACP Registry install path (Mar 4, 2026)",
+      "url": "https://cursor.com/blog/jetbrains-acp",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Cursor CLI product page - installer command 'curl -fsSL https://x.ai/cli/unified/install.sh | bash' and agent command (Dec 2026)",
+      "url": "https://cursor.com/cli",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Origin Code Hosting changelog (Aug 17, 2026) - GitHub connect flow, repo settings, Vercel/Depot/Buildkite app extensions",
+      "url": "https://cursor.com/changelog/origin-code-hosting",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Agent SDK changelog (Oct 20, 2026) - init/deploy commands, channels, GitHub event pull without webhook, github replay",
+      "url": "https://cursor.com/changelog/agent-sdk",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Cloud Agents and Cursor Harness Improvements changelog (Aug 19, 2026) - PR/Slack-thread/cron subscriptions, cloud agents only",
+      "url": "https://cursor.com/changelog/08-19-26",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Improvements to Cursor in Slack changelog (Jul 17, 2026) - plan-first replies, multi-repo environments, Switch repository",
+      "url": "https://cursor.com/changelog/slack-improvements",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Rollouts and Security Review changelog (Sep 23, 2026) - automations-tab enable, telemetry/Datadog connection, Teams and Enterprise only",
+      "url": "https://cursor.com/changelog/rollouts-and-security-reviewer",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Cursor Marketplace - plugin listings for GitHub, GitLab, Slack, Buildkite, Datadog, Vercel (/add-plugin commands, MCP endpoints, DD_* and GITHUB_* variables, Cursor 3.13.0 minimum)",
+      "url": "https://cursor.com/marketplace",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Build Live Apps in Cursor changelog (Nov 5, 2026) - deploy from Origin and GitHub, GitLab 'coming soon', paid plans with cloud agents",
+      "url": "https://cursor.com/changelog/build-live-apps",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Support for BYOK in Cloud Agents - forum feature request with Nov 5, 2026 user reports that own keys are ignored by cloud agents (open, no staff resolution found)",
+      "url": "https://forum.cursor.com/t/support-for-byok-in-cloud-agents/161348",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Anthropic BYOK breaks while 'Override OpenAI Base URL' is set - forum bug report Nov 5, 2026 (version 3.27.22)",
+      "url": "https://forum.cursor.com/t/anthropic-byok-still-unusable-while-override-openai-base-url-is-set-one-global-toggle-breaks-claude-byok-windows-3-27-22/177380",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Vercel plugin README (github.com/vercel/vercel-plugin) - Cursor install, /deploy /env /status /bootstrap commands, mcp.vercel.com OAuth and purchase exclusions",
+      "url": "https://github.com/vercel/vercel-plugin",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Slack MCP and Skills plugin README (github.com/slackapi/slack-mcp-plugin) - '/add-plugin slack' for Cursor, OAuth to workspace on first use",
+      "url": "https://github.com/slackapi/slack-mcp-plugin",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Buildkite Skills README (github.com/buildkite/skills) - Cursor Marketplace install route and the seven bundled skills",
+      "url": "https://github.com/buildkite/skills",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "GitHub MCP server README (github/github-mcp-server) - remote endpoint https://api.githubcopilot.com/mcp/, PAT and OAuth auth, Cursor listed as supported host",
+      "url": "https://github.com/github/github-mcp-server",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "GitLab MCP server documentation - built-in endpoint /api/v4/mcp, OAuth dynamic client registration, legacy PAT rejection (403 insufficient_scope), 18.3/18.6 availability",
+      "url": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Buildkite - OAuth for remote MCP and the CLI: org selection, SSO precondition, 1-hour access / 30-day refresh token lifetimes",
+      "url": "https://buildkite.com/docs/platform/security/oauth",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Buildkite - API rate limits: org-wide 200 requests/minute, default 50 per user, MCP server requests counted",
+      "url": "https://buildkite.com/docs/apis/rest-api/rate-limits",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Vercel docs - MCP: mcp.vercel.com authorizes with OAuth 2.1, 'vercel mcp' sets up Cursor, --project scopes the session",
+      "url": "https://vercel.com/docs/mcp",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Slack docs - MCP server overview: admin approval of MCP client integrations, per-tool Web API rate-limit tiers",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Datadog docs - API and Application Keys settings location (referenced by the Cursor Datadog plugin's variable descriptions)",
+      "url": "https://docs.datadoghq.com/account_management/api-app-keys/",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Anthropic API getting started - creating an API key in the console (used for the BYOK key step)",
+      "url": "https://docs.claude.com/en/api/getting-started",
+      "accessedAt": "2026-12-06"
+    }
   ],
   "provenance": {
     "draftedBy": "claude-opus-5-5",
@@ -439,7 +825,6 @@
     "reviewStatus": "draft",
     "reviewNote": "REBRAND QUESTION - VERIFIED TRUE: Cursor was renamed 'Grok Build' on November 30, 2026. Evidence from fetched primary sources: (1) official announcement 'Cursor is now Grok Build' on forum.cursor.com/t/179623 (staff post by Colin, Nov 30, 2026: desktop app renamed, Grok Build TUI companion, IDE/sessions/third-party models unchanged, @Build replaces @Cursor from Dec 7, Agents Window open beta); (2) site-wide banner 'Cursor is now Grok Build' on every fetched cursor.com page, linking grok.com/product/build; (3) 'Cursor is now a part of SpaceX' blog (cursor.com/blog/joining-spacex, Aug 14, 2026) - acquisition completed, process started April 2026 with a SpaceXAI model-training partnership. NOT VERIFIED FROM FETCHED SOURCES - reviewer checklist: (a) cursor.com/pricing, cursor.com/docs/models-and-pricing, x.ai/pricing, grok.com (all pages) and web.archive.org snapshots all timed out from this build; plan figures therefore come from official forum STAFF posts (Colin/Mohit), which I treated as primary but are not the live pricing page - re-check against the page before approving. (b) Tier multipliers 'Premium 4x Plus / Super 15x / Ultra 50x' and the staff-adjacent claim that included usage is metered by model cost rather than tokens appear only in NON-staff forum posts quoting the pricing page - deliberately excluded from this record. (c) Annual prices verified by staff only for Plus ($80) and Ultra ($2,000); Premium annual (reported $300) and Super annual (reported $1,000) are set null. (d) Super's $100 is staff phrasing 'plans around $100/month (Super)' - confirm the exact figure. (e) Legacy Pro+ $60 and legacy Cursor Ultra $200 appear only in user posts; the June 1, 2026 Teams blog's $40/$32/$120/$96 predates The X Subscription teams tiers and may now be fully dead - verify status. (f) The $60 billion acquisition price is in secondary press coverage (streetinsider, Business Insider) only - the official blog states no price; excluded from the record. (g) Acquirer naming is inconsistent in primary text: blog says 'SpaceX' and 'SpaceXAI', forum announcement says 'SpaceXSI' - the vendor string may need a human pick. (h) launchedAt=2023 uses the Organization JSON-LD on cursor.com/careers and /brand ('foundingDate':'2023'), while cursor.com/about says 2022; neither states the product's March-2023 launch month. (i) Cursor Start (INR 649) was verified only as its July 28, 2026 launch - its availability under The X Subscription is unconfirmed; remove the row if dead. (j) '64% of Fortune 500' and all rating scores are vendor claim / editorial judgement. (k) Docs moved to docs.grok.com per a staff reply snippet in search results ('where is my dashboard' thread) - not fetched; the record avoids citing docs URLs except forum/changelog links. (l) Bugbot per-review pricing, 'Cursor Token Rate' ($0.25/MTok in secondary sources), model context windows for Grok 4.6/4.5, and Composer pricing: unverifiable, left out. (m) Grok 4.7 Terminal-Bench figure differs between two fetched sources (forum post says 38.0%, cursor.com/grok table says 37.6%) - benchmarks excluded from the record entirely.\n\nIntegration setup pass (2026-12-06): added setup/limitations for all 8 'native' integrations plus zh translations; Neovim verified still status 'none' (no first-party plugin on cursor.com/marketplace; 2024+ forum requests unanswered) and got an expanded note only, no setup. DOMAINS REACHED: cursor.com (home, /cli, /marketplace incl. per-plugin listings for GitHub/GitLab/Slack/Buildkite/Datadog/Vercel, /changelog pages agent-sdk/origin-code-hosting/rollouts-and-security-reviewer/build-live-apps/08-19-26/slack-improvements/origin-app-marketplace, /blog/jetbrains-acp, /blog/teams-pricing-june-2026, /help index), forum.cursor.com including /raw/<topic> (note: its 404 pages now title 'Grok - Community Forum'), and third-party docs docs.gitlab.com, buildkite.com/docs, docs.slack.dev, vercel.com/docs, docs.datadoghq.com, docs.github.com, docs.claude.com, plus plugin source files fetched via api.github.com. DOMAINS NOT REACHED: cursor.com/docs and cursor.com/pricing return 308 to docs.grok.com/build and grok.com/pricing, and docs.grok.com, grok.com, x.ai and docs.x.ai all refused connections from this environment - so no step cites a docs.grok.com page; the ACP MCP-approval wording and 'useHttp1ForAgent' come from staff quoting/linking those docs in forum thread 153584, and the Cursor Settings → Models path from staff replies in 175911/174450. raw.githubusercontent.com is blocked; .mcp.json contents came from api.github.com. GAPS FLAGGED: (a) Anthropic BYOK being ignored by cloud agents and the OpenAI-base-URL-override breakage are USER bug/feature reports (161348, 177380, Nov 2026), not staff confirmations - wording says 'reported'; (b) the Grok 4.6 'Locked model' and plan figures still rest on staff forum posts, not the live pricing page; (c) x.ai/cli/unified/install.sh is named on cursor.com/cli but x.ai itself timed out on a HEAD request here, so the installer URL is quoted as published, not verified live; (d) marketplace plugin 'View Source' repos (e.g. GitLab's under nickveenhof/cursor-gitlab-plugin) were taken as-is from the plugin JSON embedded in cursor.com/marketplace; (e) forum.cursor.com now renders as the Grok community forum - forum URLs and titles may move with the rebrand. No other field was modified; reviewStatus stays 'draft'."
   },
-
   "locales": {
     "zh": {
       "tagline": "源自 VS Code 的 AI 编辑器 Cursor，于 2026 年 11 月更名为 Grok Build：本地与云端 agent、不限次数的 Tab、评审机器人，以及每周刷新的 Grok 用量池。",

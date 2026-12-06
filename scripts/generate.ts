@@ -86,7 +86,9 @@ function findGaps(): Gap[] {
   //    steps and caveats are missing.
   for (const product of products) {
     const paged = new Set(integrationPages(product).map((i) => i.slug));
-    const thin = product.integrations.filter((i) => !paged.has(slugify(i.name)));
+    const thin = product.integrations.filter(
+      (i) => i.status !== "none" && !paged.has(slugify(i.name)),
+    );
     if (thin.length === 0) continue;
     gaps.push({
       kind: "integration-setup",
@@ -259,7 +261,9 @@ ${selfCheck(`data/questions/${target}.json`)}`;
         return null;
       }
       const paged = new Set(integrationPages(product).map((i) => i.slug));
-      const thin = product.integrations.filter((i) => !paged.has(slugify(i.name)));
+      const thin = product.integrations.filter(
+      (i) => i.status !== "none" && !paged.has(slugify(i.name)),
+    );
       return `Enrich the integration entries in an EXISTING record. Today is ${today}.
 
 FILE TO EDIT (do not create a new one): data/products/${product.slug}.json

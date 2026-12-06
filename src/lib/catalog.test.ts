@@ -167,6 +167,45 @@ describe("catalogIssues", () => {
     });
   });
 
+  // Two integrations whose names slugify alike would both claim the same URL.
+  // Whichever sorts first silently wins and the other never renders, so nothing
+  // looks broken — the page just quietly covers the wrong thing.
+  it("rejects two integrations that map to the same page slug", () => {
+    const issues = catalogIssues({
+      products: [
+        {
+          slug: "alpha",
+          integrations: [{ name: "Neovim" }, { name: "neovim" }, { name: "VS Code" }],
+        },
+      ],
+      comparisons: [],
+      useCases: [],
+      questions: [],
+      categories: [],
+    });
+    expect(issues).toContainEqual({
+      level: "error",
+      message:
+        'product "alpha" has two integrations mapping to the slug "neovim": Neovim, neovim',
+    });
+    // The unrelated integration must not be implicated.
+    expect(issues.some((i) => i.message.includes("vs-code"))).toBe(false);
+  });
+
+  it("is quiet about integrations whose slugs genuinely differ", () => {
+    expect(
+      catalogIssues({
+        products: [
+          { slug: "alpha", integrations: [{ name: "Neovim / Vim" }, { name: "Neovim" }] },
+        ],
+        comparisons: [],
+        useCases: [],
+        questions: [],
+        categories: [],
+      }).filter((i) => i.level === "error"),
+    ).toEqual([]);
+  });
+
   it("warns about a product nobody compares, since the compare page is the money query", () => {
     const issues = catalogIssues({
       products: [product("alpha"), product("beta"), product("lonely")],
