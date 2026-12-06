@@ -158,6 +158,35 @@ function publishable<T extends { review: Review }>(records: T[]): T[] {
   return records.filter((record) => isVisible(record.review));
 }
 
+export interface ResolvedCta {
+  headline: string;
+  body: string;
+  buttonLabel: string;
+  /** Already locale-prefixed. Callers must not add the prefix again. */
+  href: string;
+}
+
+/**
+ * The call to action for a locale, with the prefix already applied.
+ *
+ * One resolver, because there is more than one place that renders a CTA: the
+ * header button on every page and the conversion block on content pages. When
+ * those resolved the config independently, the header kept shipping the English
+ * button label onto Chinese pages — and the locale-consistency gate could not
+ * catch it, because site chrome is deliberately excluded from the measured body
+ * text. Deriving both from here removes the possibility of them diverging.
+ */
+export function ctaFor(locale: Locale): ResolvedCta {
+  const config = siteConfig();
+  const override = locale === "zh" ? config.locales.zh?.cta : undefined;
+  return {
+    headline: override?.headline ?? config.cta.headline,
+    body: override?.body ?? config.cta.body,
+    buttonLabel: override?.buttonLabel ?? config.cta.buttonLabel,
+    href: `${localePrefix(locale)}${config.cta.href}`,
+  };
+}
+
 /**
  * Site configuration.
  *

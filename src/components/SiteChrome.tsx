@@ -1,5 +1,5 @@
 import { localePrefix, messagesFor, type Locale } from "@/lib/i18n";
-import { siteConfig } from "@/lib/store";
+import { ctaFor, siteConfig } from "@/lib/store";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
@@ -25,10 +25,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </a>
           <LanguageSwitcher locale={locale} />
           <a
-            href={`${prefix}${config.cta.href}`}
+            href={ctaFor(locale).href}
             className="rounded-md bg-accent px-3 py-1.5 font-medium text-paper-raised hover:opacity-90"
           >
-            {config.cta.buttonLabel}
+            {ctaFor(locale).buttonLabel}
           </a>
         </nav>
       </div>
