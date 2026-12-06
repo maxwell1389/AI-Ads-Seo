@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { composedRoutes } from "@/lib/compose";
 import { HREFLANG } from "@/lib/i18n";
-import { absoluteUrl, isPlaceholderDomain } from "@/lib/seo/text";
+import { absoluteUrl, isIndexableHost } from "@/lib/seo/text";
 import { alternatesFor, siteConfig } from "@/lib/store";
 import type { Archetype } from "@/lib/store";
 
@@ -27,10 +27,9 @@ const CHANGE_FREQUENCY: Record<Archetype, "always" | "hourly" | "daily" | "weekl
 export default function sitemap(): MetadataRoute.Sitemap {
   const config = siteConfig();
 
-  // Shipping a sitemap that points at a reserved placeholder domain is worse
-  // than shipping none: it submits a real URL set to Search Console under a
-  // host nobody controls.
-  if (isPlaceholderDomain(config.domain)) return [];
+  // Shipping a sitemap for a host nobody should index is worse than shipping
+  // none: it submits a real URL set under a throwaway origin.
+  if (!isIndexableHost(config.domain)) return [];
 
   const now = new Date();
 
