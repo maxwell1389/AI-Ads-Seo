@@ -200,14 +200,168 @@
     { "name": "Agent SDK, CLI and voice", "description": "Agents-as-code with evals and one-command deploy (GA Oct 20, 2026); a CLI that embeds into other editors via Agent Client Protocol; realtime voice chat on Grok Voice with zero data retention under Privacy Mode (Nov 6, 2026), reachable from iOS via 'Hey Siri, call Cursor'.", "category": "Extensibility" }
   ],
   "integrations": [
-    { "name": "JetBrains IDEs", "kind": "IDE", "status": "native", "note": "Official since March 4, 2026: run 'agent acp' with the Cursor CLI inside JetBrains AI chat; covers OpenAI, Anthropic, Google and Cursor models; free on all paid plans - the agent embeds, the editor does not.", "docsUrl": "https://forum.cursor.com/t/cursor-is-now-available-in-jetbrains-ides/153584" },
-    { "name": "GitHub", "kind": "code hosting / CI events", "status": "native", "note": "Agent SDK bots wake on GitHub PRs, comments and CI events without a public webhook; Origin syncs GitHub repos with bidirectional PR comments; since Dec 7, 2026 you tag @Build instead of @Cursor.", "docsUrl": "https://cursor.com/changelog/agent-sdk" },
-    { "name": "GitLab", "kind": "code hosting / CI events", "status": "native", "note": "PR and CI events from GitLab trigger Agent SDK bots (Oct 20, 2026 changelog); GitLab-backed Live App deployments were still 'coming soon' as of the Nov 5, 2026 release.", "docsUrl": "https://cursor.com/changelog/agent-sdk" },
-    { "name": "Slack", "kind": "chat", "status": "native", "note": "Slack mentions and DMs wake Agent SDK bots with session continuity per thread (Oct 20, 2026), team spend alerts deliver through Slack (June 2026 pricing post), and @Build replaces @Cursor tagging from Dec 7, 2026.", "docsUrl": "https://cursor.com/changelog/agent-sdk" },
-    { "name": "Buildkite", "kind": "CI", "status": "native", "note": "First-party CI app for Origin repos: Buildkite runs existing GitHub Actions workflows and its native pipelines on Cursor-hosted code (Aug 17, 2026 changelog; marketplace listing Oct 13, 2026).", "docsUrl": "https://cursor.com/changelog/origin-app-marketplace" },
-    { "name": "Datadog", "kind": "telemetry / monitoring", "status": "native", "note": "Rollouts connects telemetry providers including Datadog to verify deploys against logs, metrics and traces per environment and reports verdicts on the PR (Sep 23, 2026 changelog).", "docsUrl": "https://cursor.com/changelog" },
-    { "name": "Vercel", "kind": "deployment platform", "status": "native", "note": "Origin app extension gives every PR a preview deployment and ships to production on merge (Aug 17, 2026); Vercel also appears in the deploy category of the Origin marketplace (Oct 13, 2026).", "docsUrl": "https://cursor.com/changelog/origin-app-marketplace" },
-    { "name": "Anthropic (Claude models)", "kind": "model provider", "status": "native", "note": "Claude Opus 5, Sonnet 5 and Fable 5/5.1 were announced into Cursor during 2026 by staff; under The X Subscription third-party models require Premium or above, bill at API list prices from prepaid credit, and an Anthropic API key works on Premium+.", "docsUrl": "https://forum.cursor.com/t/cursor-doesnt-work-with-anthropic-ai-models/175911" },
+    {
+      "name": "JetBrains IDEs",
+      "kind": "IDE",
+      "status": "native",
+      "note": "Official since March 4, 2026 via the Agent Client Protocol: the Cursor blog says to install the Cursor ACP from the ACP Registry inside the JetBrains IDE, and the staff launch post gives the manual route - run 'agent acp' with the Cursor CLI and connect it in the JetBrains AI chat, authenticating with your existing Cursor account. Covers OpenAI, Anthropic, Google and Cursor models; free on all paid plans - the agent embeds, the editor does not. The cursor.com/docs/cli/acp link now 308-redirects to docs.grok.com; staff quoted its MCP guidance in the forum thread instead.",
+      "docsUrl": "https://forum.cursor.com/t/cursor-is-now-available-in-jetbrains-ides/153584",
+      "setup": [
+        "Install the Cursor CLI first, because ACP runs through it: cursor.com/cli gives the installer 'curl -fsSL https://x.ai/cli/unified/install.sh | bash', which provides the 'agent' command (the script is hosted on x.ai, not cursor.com, after the rebrand).",
+        "Open your JetBrains IDE (IntelliJ IDEA, PyCharm, WebStorm or other supported IDE), go to AI Chat, and install the Cursor agent from the ACP Registry - that one-click listing is what Cursor's own blog recommends.",
+        "If you wire it up by hand instead, run 'agent acp' from the Cursor CLI and connect it in the JetBrains AI chat, exactly as the staff launch post describes.",
+        "Send the agent's first message: staff confirm you are asked to log in at that moment, authenticating with your existing Cursor account - there is no separate key to paste.",
+        "Check your plan tier before relying on it: ACP access is included free on paid plans, and because it borrows Cursor's model access, third-party models through the JetBrains agent follow the same X Subscription rules - Premium or above for Claude/GPT, billed at API list prices from prepaid credit.",
+        "To expose MCP tools, define them in a project-level or user-level .cursor/mcp.json, launch 'agent' from your project directory and approve the servers there - staff quoted the docs naming that approval step as the thing users miss."
+      ],
+      "limitations": [
+        "JetBrains gets the agent only: no Tab completion, no editor surfaces, and launch-thread users confirmed autocomplete and IDE-side AI Assistant conveniences do not carry over.",
+        "Each model exposes exactly one reasoning level over ACP (staff: 'medium' for gpt-5.3-codex), so you cannot dial effort the way you can inside Cursor.",
+        "MCP servers configured in the desktop editor are not automatically shared with the ACP session; the plugin docs wording staff quoted requires a .cursor/mcp.json plus manual approval per launch, and staff called that a current limitation.",
+        "Proxy and protocol issues have no JetBrains-side switch: the ACP path runs on the CLI, so HTTP/2 trouble is handled with the CLI's useHttp1ForAgent configuration option, whose reference page sits on the unreachable docs.grok.com."
+      ]
+    },
+    {
+      "name": "GitHub",
+      "kind": "code hosting / CI events",
+      "status": "native",
+      "note": "Three distinct paths: Origin mirrors GitHub repos with bidirectional PR comments when you connect GitHub to Cursor; Agent SDK bots wake on GitHub PRs, comments and CI events pulled through your Cursor account with no public webhook; and a Cursor-authored marketplace plugin adds GitHub's official remote MCP server with a personal access token. Since Dec 7, 2026 you tag @Build instead of @Cursor.",
+      "docsUrl": "https://cursor.com/changelog/agent-sdk",
+      "setup": [
+        "Connect GitHub from Cursor so it can see your repos: the Aug 17, 2026 Origin release flow is 'connect GitHub to Cursor, pick your org, and you'll see the repos you can sync' - select one and Cursor pulls it in, and you choose what gets synced.",
+        "Check what the mirror is doing from each repo's settings page, where the changelog says you verify sync status, manage who has access and see which apps are connected; synced repos keep GitHub as the source of truth while Origin mirrors pushes.",
+        "Work PRs from either side: comment on a synced repo's PR in Cursor and it posts to GitHub, react or reply on GitHub and it shows up in Cursor within seconds, and you can review and merge a GitHub-assigned review from Cursor.",
+        "For repo tools inside agent chats, run '/add-plugin github' to install the Cursor-authored marketplace plugin, then paste a fine-grained or classic personal access token from github.com/settings/tokens with only the repo scopes the agent should have; the plugin's config points at GitHub's official remote MCP server https://api.githubcopilot.com/mcp/.",
+        "To build event-driven bots, scaffold with 'npx @cursor/agent-sdk init ./my-bot', declare GitHub in the bot's channels/, and deploy with 'agent-sdk deploy' - GitHub events pull through your Cursor account, so no public webhook URL is required, and 'agent-sdk github replay <pr-url>' replays a real pull request as signed payloads for testing without waiting for a push.",
+        "Starting December 7, 2026, tag @Build in PR comments and issues instead of @Cursor; CLI and API automations that call 'agent' keep working as written."
+      ],
+      "limitations": [
+        "For GitHub-synced repos Cursor is never the origin remote - pushes go to GitHub and Origin mirrors; only repos you host on Origin treat Cursor as the source of truth, and Origin itself shipped as early beta.",
+        "PR, comment and CI event triggers on cloud agents require the paid tiers that include Cloud Agents - the Plus plan excludes them entirely, so event-driven workflows start at Premium.",
+        "The marketplace GitHub plugin declares a minimum client version of Cursor 3.13.0, and it acts with whatever scopes the PAT you paste carries - a classic token with broad repo access gives the agent the same breadth.",
+        "The @Cursor mention syntax stops reaching bots after the Dec 7, 2026 switchover, so existing PR playbooks, Slack bridges and docs that tell people to tag @Cursor need updating."
+      ]
+    },
+    {
+      "name": "GitLab",
+      "kind": "code hosting / CI events",
+      "status": "native",
+      "note": "PR and CI events from GitLab trigger Agent SDK bots (Oct 20, 2026 changelog). The GitLab-authored marketplace plugin adds GitLab's own built-in MCP endpoint (gitlab.com/api/v4/mcp) plus CI-authoring skills and merge-request commands. GitLab-backed Live App deployments were still 'coming soon' as of the Nov 5, 2026 release.",
+      "docsUrl": "https://cursor.com/changelog/agent-sdk",
+      "setup": [
+        "Run '/add-plugin gitlab' in an agent chat to install the GitLab-authored, Cursor-verified marketplace plugin; its listing says it ships the GitLab MCP server, the gitlab-ci-author skill for writing and debugging pipeline YAML, and commands such as /pipeline-status and /create-merge-request.",
+        "Point the connection at GitLab itself: the plugin bundles an .mcp.json whose server URL is https://gitlab.com/api/v4/mcp, GitLab's built-in remote endpoint, so there is no local MCP process to install or run.",
+        "Authorize the connection in GitLab's browser OAuth flow when the editor prompts you - GitLab's MCP server documentation covers OAuth with dynamic client registration, which is how an AI tool registers itself and obtains an mcp-scoped access token.",
+        "On a self-managed instance, check your GitLab version first: GitLab's docs mark the MCP server experimental in 18.3 and beta from 18.6, when the mcp_server feature flag was removed, so older instances simply lack the endpoint.",
+        "To drive GitLab from a deployed bot rather than chat, list GitLab in the Agent SDK bot's channels/ - the Oct 20, 2026 release names GitHub, GitLab and Bitbucket as pull request, comment and CI event sources."
+      ],
+      "limitations": [
+        "GitLab repos do not feed Origin code hosting: the Aug 17, 2026 release only connects GitHub repos, so GitLab remains an MCP and event integration without repo mirroring or sync settings.",
+        "GitLab's MCP server rejects legacy personal access tokens even when they carry the needed scope, answering 403 insufficient_scope - GitLab's docs steer you to the OAuth flow or a fine-grained token.",
+        "Live Apps still cannot deploy from GitLab: as of the Nov 5, 2026 release, deployment was supported from Cursor Origin and GitHub repos with GitLab listed as 'coming soon'."
+      ]
+    },
+    {
+      "name": "Slack",
+      "kind": "chat",
+      "status": "native",
+      "note": "Slack works on three planes: Cursor in Slack itself (mention the agent in a channel or DM and a cloud agent answers, with a plan up front since July 17, 2026), Slack as an Agent SDK bot channel with per-thread session continuity (Oct 20, 2026), and a Slack-authored marketplace plugin ('/add-plugin slack') that connects the Slack remote MCP server via browser OAuth for reading and writing workspace data. Team spend alerts deliver through Slack, and @Build replaces @Cursor tagging from Dec 7, 2026.",
+      "docsUrl": "https://cursor.com/changelog/agent-sdk",
+      "setup": [
+        "In the editor, run '/add-plugin slack' - Slack's own install notes say this one command installs the skills, commands and the Slack MCP server together, and you are prompted to authenticate into your Slack workspace via OAuth on first use.",
+        "For agent-authored work in the workspace, mention the Cursor agent in a channel or DM; since Aug 19, 2026 it can subscribe to that Slack thread and wake on replies ('ask @cursor check back in an hour and keep going until that feedback is in'), and from Dec 7, 2026 you tag @Build instead.",
+        "Give the Slack agent a repo context before kicking off work: since the July 17, 2026 update it starts in a named multi-repo environment, and when it needs a repo outside that environment it posts a Switch repository button in-thread for you to redirect it.",
+        "To route spend warnings into Slack, configure them as an admin in the Cursor dashboard - the June 1, 2026 Teams pricing post describes rebuilding alerting so dollar-threshold alerts reach the right people through Slack or email.",
+        "For your own bots, add a channels/ entry in the Agent SDK project and deploy with 'agent-sdk deploy'; mentions and DMs are supported channels, follow-ups in the same thread resume the same session, and the marketplace ships ready-made templates like 'Fix bugs reported in Slack' (trigger: New Message in Channel) that you open in Cursor."
+      ],
+      "limitations": [
+        "Slack-triggered agents are cloud agents, so the Plus tier cannot use them at all - Cloud Agents start at Premium, and threads stay dead until the plan includes them.",
+        "Slack's MCP server is rate-limited exactly like the Web API, with tiers from 20+ to 100+ calls per minute per tool, so multi-channel digest or search workflows throttle rather than fail loud.",
+        "Workspace admins approve and manage MCP client integrations centrally per Slack's docs, so in managed workspaces the plugin's OAuth connection can sit blocked until an admin signs off."
+      ]
+    },
+    {
+      "name": "Buildkite",
+      "kind": "CI",
+      "status": "native",
+      "note": "Two separate connections: as an Origin app it is the first-party CI choice for Cursor-hosted repos, running existing GitHub Actions workflows and Buildkite's native pipelines (Aug 17, 2026 changelog; marketplace listing Oct 13, 2026); as a Buildkite-authored marketplace plugin it exposes Buildkite's remote MCP server plus 7 skills for pipeline authoring, migration, CLI and API work from inside agent chats, usable for any Buildkite org.",
+      "docsUrl": "https://cursor.com/changelog/origin-app-marketplace",
+      "setup": [
+        "For CI on Cursor-hosted code, open the repo's Apps tab in the Origin codebase view and connect Buildkite; the Aug 17, 2026 release says Buildkite runs your existing GitHub Actions workflows and also its own native pipelines.",
+        "For access from agent chats on any project, follow Buildkite's own install note: search 'Buildkite Skills' in the Cursor Marketplace, or run '/add-plugin buildkite'.",
+        "When the plugin connects, its mcp.json points at the remote server https://mcp.buildkite.com/mcp; Buildkite's docs then drive an OAuth flow where you log in, select your organization, and approve the requested permissions in the browser.",
+        "If your organization enforces SSO, complete the SSO sign-in before approving - Buildkite's remote MCP docs make that a precondition, and access is capped at your own user permissions and granted API scopes.",
+        "Once installed, the 7 bundled skills (pipelines, migration, preflight, agent-runtime, cache, CLI, API) activate from natural requests like 'add retry to this step' or 'convert this GitHub Actions workflow to a Buildkite pipeline'; copying skill folders into .cursor/skills is the documented manual fallback if you skip the plugin."
+      ],
+      "limitations": [
+        "The CI-for-Origin-repos path exists only for repos hosted on Cursor's early-beta Origin codebase; GitHub-connected repos keep running CI wherever they ran before.",
+        "Buildkite's remote MCP authorizations are short-lived on purpose - access tokens last up to 1 hour and refresh tokens up to 30 days - so long agent sessions can silently lose Buildkite access and need a fresh authorize click.",
+        "MCP calls count against Buildkite's API rate limits: an org-wide 200 requests per minute plus a default 50 per user, so an agent swarm polling build status hits 429s.",
+        "The Oct 13, 2026 Origin marketplace named just Buildkite, CircleCI, CloudBees, Depot, EngFlow, Namespace and RWX under CI - anything else in your stack is not a connectable Origin app yet."
+      ]
+    },
+    {
+      "name": "Datadog",
+      "kind": "telemetry / monitoring",
+      "status": "native",
+      "note": "Rollouts connects telemetry providers including Datadog to verify deploys against logs, metrics and traces per environment and reports verdicts on the PR (Sep 23, 2026 changelog) - that path is Teams and Enterprise only. For individual plans the route is the Datadog-authored marketplace plugin, whose remote MCP server connects per Datadog site with an API key and application key.",
+      "docsUrl": "https://cursor.com/changelog",
+      "setup": [
+        "For deploy verification, turn the Rollouts bot on from the automations tab of the Cursor dashboard - the Sep 23, 2026 release says to enable it there and connect source control, your deploy system, and your telemetry provider, naming Datadog for signals.",
+        "Let Rollouts write its monitoring plan as a PR comment when the pull request opens: it lists the risks it identified, the intended effect, the signals it will check and any instrumentation gaps, and if you edit that comment the bot follows your version.",
+        "For log, metric, trace and dashboard access inside agent chats, run '/add-plugin datadog' in Cursor; the plugin's own ddsetup skill exists specifically to initialize its Datadog MCP server on first use.",
+        "Supply the three pieces the plugin's .dd_cursor_mcp.json expects: DD_API_KEY and DD_APPLICATION_KEY created in your Datadog organization's API and Application Keys settings, and DD_MCP_DOMAIN set to your org's site - the listing offers mcp.datadoghq.com, mcp.us3.datadoghq.com, mcp.us5.datadoghq.com, mcp.datadoghq.eu, mcp.ap1.datadoghq.com, mcp.ap2.datadoghq.com and mcp.uk1.datadoghq.com.",
+        "Scope what the agent may touch with toolsets: DD_MCP_TOOLSETS defaults to core,visualizations when left blank, and the bundled ddtoolsets skill is the documented way to view, enable or disable toolsets afterwards."
+      ],
+      "limitations": [
+        "Rollouts is a Teams and Enterprise bot - an individual Premium, Super or Ultra plan gets deploy monitoring with nothing to enable, and must rely on the plugin for Datadog access.",
+        "Rollouts will not merge or roll back on its own today; it notifies the author, names the suspect change, and at most opens a revert PR or hands the finding to a cloud agent.",
+        "The plugin connection is site-bound, not account-wide: a wrong DD_MCP_DOMAIN leaves the server unresponsive, and switching organizations is a ddconfig skill task rather than a re-login.",
+        "The Sep 23, 2026 launch flagged feature flag integration as 'coming soon', so a change guarded behind a flag cannot be verified end to end yet."
+      ]
+    },
+    {
+      "name": "Vercel",
+      "kind": "deployment platform",
+      "status": "native",
+      "note": "The Origin app extension gives every PR of a Cursor-hosted repo a preview deployment and ships to production on merge (Aug 17, 2026); Vercel also sits in the deploy category of the Origin marketplace (Oct 13, 2026). Separately, the Vercel-authored marketplace plugin adds /deploy, /env and /status commands and an OAuth-connected remote MCP server at mcp.vercel.com for managing projects from agent chats.",
+      "docsUrl": "https://cursor.com/changelog/origin-app-marketplace",
+      "setup": [
+        "For PR previews on Cursor-hosted repos, connect Vercel from the repo's Apps tab in Origin: the Aug 17, 2026 release says every PR then gets a preview deployment where you can test and comment, and merging ships to production.",
+        "For the agent-side plugin, install with '/add-plugin vercel' or Vercel's documented 'npx plugins add vercel/vercel-plugin' - note the README's prerequisites, Node.js 18+ and Bun, before it will install.",
+        "Use the bundled slash commands for the common flows: /deploy ships the current project (pass 'prod' to go to production, preview is the default), /env lists, pulls, adds and diffs environment variables, and /status shows recent deployments and the linked project.",
+        "The plugin's .mcp.json connects to https://mcp.vercel.com, and Vercel's README says to authenticate and grant access to the intended teams before account tools work; alternatively run 'vercel mcp', which Vercel's docs say sets up Cursor directly, with --project to scope the session to your linked project.",
+        "Lean on the plugin's deployment-expert subagent for pipeline questions - it covers preview URLs, production promotions, rollbacks, environment variables and domain configuration - instead of a generic chat about Vercel."
+      ],
+      "limitations": [
+        "Money and purchases are out of reach: the plugin's own MCP note states digital subscriptions, credits and add-on purchases are unavailable through the server, and domain registration needs a quote and explicit approval.",
+        "Tool availability is per-connection: Vercel's README says your team grants and Vercel permissions decide what the server exposes, so two users on the same plugin see different capabilities.",
+        "Protected deployments are a known failure mode - the plugin ships a dedicated skill for agents hitting Vercel Authentication, SSO or Deployment Protection login pages and 401 or 403 responses.",
+        "Live Apps do not deploy through Vercel: the Nov 5, 2026 feature provisions its own hosting behind a domain you pick, so Vercel coverage applies to the Origin app and the plugin, not Live Apps output."
+      ]
+    },
+    {
+      "name": "Anthropic (Claude models)",
+      "kind": "model provider",
+      "status": "native",
+      "note": "Claude Opus 5, Sonnet 5 and Fable 5/5.1 were announced into Cursor during 2026 by staff; under The X Subscription third-party models require Premium or above, bill at API list prices from prepaid credit (top-ups), and an Anthropic API key works on Premium+ behind the Anthropic API Key toggle in Cursor Settings → Models. Reported as applying to local IDE chats only; a Claude subscription does not carry over.",
+      "docsUrl": "https://forum.cursor.com/t/cursor-doesnt-work-with-anthropic-ai-models/175911",
+      "setup": [
+        "Confirm your tier first: staff are explicit that Plus ($8/month) and Free exclude third-party models and exclude your own API keys too - with a valid Anthropic key saved on Plus, Cursor still lists no Claude models, so the fix is upgrading to Premium or above, not re-pasting the key.",
+        "Create an API key in Anthropic's console (console.anthropic.com) following the official API quickstart, and keep it separate from any Claude chat-product subscription, since those accounts are not interchangeable with an API key.",
+        "Open Cursor Settings → Models - the path staff name in billing threads - enable the Anthropic API Key toggle, paste your key and save; staff also point users to this same screen to turn the key off when it is not used.",
+        "Pick a Claude model from the Agent's model picker for your chat; when a model is missing from the picker, staff's instruction is to check the model toggles in Cursor Settings → Models before anything else.",
+        "If you skip your own key, the same picker offers Claude on Premium+ billed at API list prices from your Additional usage credits - staff: billing starts with the first request, and with an empty balance and auto top-up off, the app shows a prompt to buy credits instead of running.",
+        "Put guardrails in place, since this spend sits outside the weekly Grok pool: staff say you can set spending caps, and you can turn individual models off in Cursor Settings → Models so agents cannot select ones you do not want billed."
+      ],
+      "limitations": [
+        "Two independent November 2026 reports on the open Cloud Agents BYOK request say your own Anthropic key is honored in local IDE chats but ignored by cloud agents and the Agents Window, which keep billing Cursor credits - feature request 161348 is unresolved.",
+        "The 'Override OpenAI Base URL' setting is instance-wide with name-prefix key routing, so per a detailed November 5, 2026 bug report you cannot run an OpenAI-compatible gateway and your own Anthropic key in the same Cursor install - the gateway setting makes Claude BYOK fail with ERROR_BAD_USER_API_KEY.",
+        "A Claude Pro or Max chat subscription buys you nothing inside Cursor - staff confirm only API-key paths apply, and third-party usage never draws on the plan's included pool.",
+        "Cost model changed under you: what legacy plans covered from the subscription is now list-price top-up billing, so budget from Anthropic's published rates rather than the plan sticker."
+      ]
+    },
+    { "name": "Neovim", "kind": "IDE", "status": "none", "note": "Still no Neovim integration as of December 2026, and that is not an oversight of the rebrand: Cursor (now Grok Build) is itself an editor, and its official embed paths are JetBrains (via the ACP Registry and 'agent acp') plus the CLI. Neovim plugin and API-access requests have sat on the official forum since 2024 without a first-party product, and the staff answer to 'Does Cursor CLI support ACP?' in 2025 predates the 'agent acp' mode that later shipped. What a Neovim user can actually do: run the agent CLI inside Neovim's terminal (any terminal works, per cursor.com/cli), or drive 'agent acp' through a community ACP client for Neovim - Zed connectivity was confirmed by users in the JetBrains launch thread, but no Cursor or Neovim-side first-party integration exists, so editor features like Tab stay out of reach." },
     { "name": "Neovim", "kind": "IDE", "status": "none", "note": "No Neovim integration exists because Cursor is itself the editor, a VS Code fork rather than a plugin; Neovim users who want Cursor's agent run its CLI in any terminal, without the editor surfaces." }
   ],
   "faq": [
@@ -252,7 +406,29 @@
     { "title": "Cursor About and Careers pages - Organization JSON-LD (foundingDate 2022 and 2023)", "url": "https://cursor.com/about", "accessedAt": "2026-12-05" },
     { "title": "Cursor Careers page - Organization structured data (foundingDate 2023)", "url": "https://cursor.com/careers", "accessedAt": "2026-12-05" },
     { "title": "Monthly VS Weekly Usage Restrictions - staff explanation of the weekly pool change (Nov 5, 2026)", "url": "https://forum.cursor.com/t/monthly-vs-weekly-usage-restrictions/162582", "accessedAt": "2026-12-05" },
-    { "title": "Agent shows usage limit but account not working - staff reply on Free plan locked model (Oct 28, 2026)", "url": "https://forum.cursor.com/t/agent-shows-youve-hit-your-usage-limit-but-my-account-is-not-working-correctly/176191", "accessedAt": "2026-12-05" }
+    { "title": "Agent shows usage limit but account not working - staff reply on Free plan locked model (Oct 28, 2026)", "url": "https://forum.cursor.com/t/agent-shows-youve-hit-your-usage-limit-but-my-account-is-not-working-correctly/176191", "accessedAt": "2026-12-05" },
+    { "title": "Cursor is now available in JetBrains IDEs - official blog with ACP Registry install path (Mar 4, 2026)", "url": "https://cursor.com/blog/jetbrains-acp", "accessedAt": "2026-12-06" },
+    { "title": "Cursor CLI product page - installer command 'curl -fsSL https://x.ai/cli/unified/install.sh | bash' and agent command (Dec 2026)", "url": "https://cursor.com/cli", "accessedAt": "2026-12-06" },
+    { "title": "Origin Code Hosting changelog (Aug 17, 2026) - GitHub connect flow, repo settings, Vercel/Depot/Buildkite app extensions", "url": "https://cursor.com/changelog/origin-code-hosting", "accessedAt": "2026-12-06" },
+    { "title": "Agent SDK changelog (Oct 20, 2026) - init/deploy commands, channels, GitHub event pull without webhook, github replay", "url": "https://cursor.com/changelog/agent-sdk", "accessedAt": "2026-12-06" },
+    { "title": "Cloud Agents and Cursor Harness Improvements changelog (Aug 19, 2026) - PR/Slack-thread/cron subscriptions, cloud agents only", "url": "https://cursor.com/changelog/08-19-26", "accessedAt": "2026-12-06" },
+    { "title": "Improvements to Cursor in Slack changelog (Jul 17, 2026) - plan-first replies, multi-repo environments, Switch repository", "url": "https://cursor.com/changelog/slack-improvements", "accessedAt": "2026-12-06" },
+    { "title": "Rollouts and Security Review changelog (Sep 23, 2026) - automations-tab enable, telemetry/Datadog connection, Teams and Enterprise only", "url": "https://cursor.com/changelog/rollouts-and-security-reviewer", "accessedAt": "2026-12-06" },
+    { "title": "Cursor Marketplace - plugin listings for GitHub, GitLab, Slack, Buildkite, Datadog, Vercel (/add-plugin commands, MCP endpoints, DD_* and GITHUB_* variables, Cursor 3.13.0 minimum)", "url": "https://cursor.com/marketplace", "accessedAt": "2026-12-06" },
+    { "title": "Build Live Apps in Cursor changelog (Nov 5, 2026) - deploy from Origin and GitHub, GitLab 'coming soon', paid plans with cloud agents", "url": "https://cursor.com/changelog/build-live-apps", "accessedAt": "2026-12-06" },
+    { "title": "Support for BYOK in Cloud Agents - forum feature request with Nov 5, 2026 user reports that own keys are ignored by cloud agents (open, no staff resolution found)", "url": "https://forum.cursor.com/t/support-for-byok-in-cloud-agents/161348", "accessedAt": "2026-12-06" },
+    { "title": "Anthropic BYOK breaks while 'Override OpenAI Base URL' is set - forum bug report Nov 5, 2026 (version 3.27.22)", "url": "https://forum.cursor.com/t/anthropic-byok-still-unusable-while-override-openai-base-url-is-set-one-global-toggle-breaks-claude-byok-windows-3-27-22/177380", "accessedAt": "2026-12-06" },
+    { "title": "Vercel plugin README (github.com/vercel/vercel-plugin) - Cursor install, /deploy /env /status /bootstrap commands, mcp.vercel.com OAuth and purchase exclusions", "url": "https://github.com/vercel/vercel-plugin", "accessedAt": "2026-12-06" },
+    { "title": "Slack MCP and Skills plugin README (github.com/slackapi/slack-mcp-plugin) - '/add-plugin slack' for Cursor, OAuth to workspace on first use", "url": "https://github.com/slackapi/slack-mcp-plugin", "accessedAt": "2026-12-06" },
+    { "title": "Buildkite Skills README (github.com/buildkite/skills) - Cursor Marketplace install route and the seven bundled skills", "url": "https://github.com/buildkite/skills", "accessedAt": "2026-12-06" },
+    { "title": "GitHub MCP server README (github/github-mcp-server) - remote endpoint https://api.githubcopilot.com/mcp/, PAT and OAuth auth, Cursor listed as supported host", "url": "https://github.com/github/github-mcp-server", "accessedAt": "2026-12-06" },
+    { "title": "GitLab MCP server documentation - built-in endpoint /api/v4/mcp, OAuth dynamic client registration, legacy PAT rejection (403 insufficient_scope), 18.3/18.6 availability", "url": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/", "accessedAt": "2026-12-06" },
+    { "title": "Buildkite - OAuth for remote MCP and the CLI: org selection, SSO precondition, 1-hour access / 30-day refresh token lifetimes", "url": "https://buildkite.com/docs/platform/security/oauth", "accessedAt": "2026-12-06" },
+    { "title": "Buildkite - API rate limits: org-wide 200 requests/minute, default 50 per user, MCP server requests counted", "url": "https://buildkite.com/docs/apis/rest-api/rate-limits", "accessedAt": "2026-12-06" },
+    { "title": "Vercel docs - MCP: mcp.vercel.com authorizes with OAuth 2.1, 'vercel mcp' sets up Cursor, --project scopes the session", "url": "https://vercel.com/docs/mcp", "accessedAt": "2026-12-06" },
+    { "title": "Slack docs - MCP server overview: admin approval of MCP client integrations, per-tool Web API rate-limit tiers", "url": "https://docs.slack.dev/ai/slack-mcp-server", "accessedAt": "2026-12-06" },
+    { "title": "Datadog docs - API and Application Keys settings location (referenced by the Cursor Datadog plugin's variable descriptions)", "url": "https://docs.datadoghq.com/account_management/api-app-keys/", "accessedAt": "2026-12-06" },
+    { "title": "Anthropic API getting started - creating an API key in the console (used for the BYOK key step)", "url": "https://docs.claude.com/en/api/getting-started", "accessedAt": "2026-12-06" }
   ],
   "provenance": {
     "draftedBy": "claude-opus-5-5",
@@ -261,7 +437,7 @@
   },
   "review": {
     "reviewStatus": "draft",
-    "reviewNote": "REBRAND QUESTION - VERIFIED TRUE: Cursor was renamed 'Grok Build' on November 30, 2026. Evidence from fetched primary sources: (1) official announcement 'Cursor is now Grok Build' on forum.cursor.com/t/179623 (staff post by Colin, Nov 30, 2026: desktop app renamed, Grok Build TUI companion, IDE/sessions/third-party models unchanged, @Build replaces @Cursor from Dec 7, Agents Window open beta); (2) site-wide banner 'Cursor is now Grok Build' on every fetched cursor.com page, linking grok.com/product/build; (3) 'Cursor is now a part of SpaceX' blog (cursor.com/blog/joining-spacex, Aug 14, 2026) - acquisition completed, process started April 2026 with a SpaceXAI model-training partnership. NOT VERIFIED FROM FETCHED SOURCES - reviewer checklist: (a) cursor.com/pricing, cursor.com/docs/models-and-pricing, x.ai/pricing, grok.com (all pages) and web.archive.org snapshots all timed out from this build; plan figures therefore come from official forum STAFF posts (Colin/Mohit), which I treated as primary but are not the live pricing page - re-check against the page before approving. (b) Tier multipliers 'Premium 4x Plus / Super 15x / Ultra 50x' and the staff-adjacent claim that included usage is metered by model cost rather than tokens appear only in NON-staff forum posts quoting the pricing page - deliberately excluded from this record. (c) Annual prices verified by staff only for Plus ($80) and Ultra ($2,000); Premium annual (reported $300) and Super annual (reported $1,000) are set null. (d) Super's $100 is staff phrasing 'plans around $100/month (Super)' - confirm the exact figure. (e) Legacy Pro+ $60 and legacy Cursor Ultra $200 appear only in user posts; the June 1, 2026 Teams blog's $40/$32/$120/$96 predates The X Subscription teams tiers and may now be fully dead - verify status. (f) The $60 billion acquisition price is in secondary press coverage (streetinsider, Business Insider) only - the official blog states no price; excluded from the record. (g) Acquirer naming is inconsistent in primary text: blog says 'SpaceX' and 'SpaceXAI', forum announcement says 'SpaceXSI' - the vendor string may need a human pick. (h) launchedAt=2023 uses the Organization JSON-LD on cursor.com/careers and /brand ('foundingDate':'2023'), while cursor.com/about says 2022; neither states the product's March-2023 launch month. (i) Cursor Start (INR 649) was verified only as its July 28, 2026 launch - its availability under The X Subscription is unconfirmed; remove the row if dead. (j) '64% of Fortune 500' and all rating scores are vendor claim / editorial judgement. (k) Docs moved to docs.grok.com per a staff reply snippet in search results ('where is my dashboard' thread) - not fetched; the record avoids citing docs URLs except forum/changelog links. (l) Bugbot per-review pricing, 'Cursor Token Rate' ($0.25/MTok in secondary sources), model context windows for Grok 4.6/4.5, and Composer pricing: unverifiable, left out. (m) Grok 4.7 Terminal-Bench figure differs between two fetched sources (forum post says 38.0%, cursor.com/grok table says 37.6%) - benchmarks excluded from the record entirely."
+    "reviewNote": "REBRAND QUESTION - VERIFIED TRUE: Cursor was renamed 'Grok Build' on November 30, 2026. Evidence from fetched primary sources: (1) official announcement 'Cursor is now Grok Build' on forum.cursor.com/t/179623 (staff post by Colin, Nov 30, 2026: desktop app renamed, Grok Build TUI companion, IDE/sessions/third-party models unchanged, @Build replaces @Cursor from Dec 7, Agents Window open beta); (2) site-wide banner 'Cursor is now Grok Build' on every fetched cursor.com page, linking grok.com/product/build; (3) 'Cursor is now a part of SpaceX' blog (cursor.com/blog/joining-spacex, Aug 14, 2026) - acquisition completed, process started April 2026 with a SpaceXAI model-training partnership. NOT VERIFIED FROM FETCHED SOURCES - reviewer checklist: (a) cursor.com/pricing, cursor.com/docs/models-and-pricing, x.ai/pricing, grok.com (all pages) and web.archive.org snapshots all timed out from this build; plan figures therefore come from official forum STAFF posts (Colin/Mohit), which I treated as primary but are not the live pricing page - re-check against the page before approving. (b) Tier multipliers 'Premium 4x Plus / Super 15x / Ultra 50x' and the staff-adjacent claim that included usage is metered by model cost rather than tokens appear only in NON-staff forum posts quoting the pricing page - deliberately excluded from this record. (c) Annual prices verified by staff only for Plus ($80) and Ultra ($2,000); Premium annual (reported $300) and Super annual (reported $1,000) are set null. (d) Super's $100 is staff phrasing 'plans around $100/month (Super)' - confirm the exact figure. (e) Legacy Pro+ $60 and legacy Cursor Ultra $200 appear only in user posts; the June 1, 2026 Teams blog's $40/$32/$120/$96 predates The X Subscription teams tiers and may now be fully dead - verify status. (f) The $60 billion acquisition price is in secondary press coverage (streetinsider, Business Insider) only - the official blog states no price; excluded from the record. (g) Acquirer naming is inconsistent in primary text: blog says 'SpaceX' and 'SpaceXAI', forum announcement says 'SpaceXSI' - the vendor string may need a human pick. (h) launchedAt=2023 uses the Organization JSON-LD on cursor.com/careers and /brand ('foundingDate':'2023'), while cursor.com/about says 2022; neither states the product's March-2023 launch month. (i) Cursor Start (INR 649) was verified only as its July 28, 2026 launch - its availability under The X Subscription is unconfirmed; remove the row if dead. (j) '64% of Fortune 500' and all rating scores are vendor claim / editorial judgement. (k) Docs moved to docs.grok.com per a staff reply snippet in search results ('where is my dashboard' thread) - not fetched; the record avoids citing docs URLs except forum/changelog links. (l) Bugbot per-review pricing, 'Cursor Token Rate' ($0.25/MTok in secondary sources), model context windows for Grok 4.6/4.5, and Composer pricing: unverifiable, left out. (m) Grok 4.7 Terminal-Bench figure differs between two fetched sources (forum post says 38.0%, cursor.com/grok table says 37.6%) - benchmarks excluded from the record entirely.\n\nIntegration setup pass (2026-12-06): added setup/limitations for all 8 'native' integrations plus zh translations; Neovim verified still status 'none' (no first-party plugin on cursor.com/marketplace; 2024+ forum requests unanswered) and got an expanded note only, no setup. DOMAINS REACHED: cursor.com (home, /cli, /marketplace incl. per-plugin listings for GitHub/GitLab/Slack/Buildkite/Datadog/Vercel, /changelog pages agent-sdk/origin-code-hosting/rollouts-and-security-reviewer/build-live-apps/08-19-26/slack-improvements/origin-app-marketplace, /blog/jetbrains-acp, /blog/teams-pricing-june-2026, /help index), forum.cursor.com including /raw/<topic> (note: its 404 pages now title 'Grok - Community Forum'), and third-party docs docs.gitlab.com, buildkite.com/docs, docs.slack.dev, vercel.com/docs, docs.datadoghq.com, docs.github.com, docs.claude.com, plus plugin source files fetched via api.github.com. DOMAINS NOT REACHED: cursor.com/docs and cursor.com/pricing return 308 to docs.grok.com/build and grok.com/pricing, and docs.grok.com, grok.com, x.ai and docs.x.ai all refused connections from this environment - so no step cites a docs.grok.com page; the ACP MCP-approval wording and 'useHttp1ForAgent' come from staff quoting/linking those docs in forum thread 153584, and the Cursor Settings → Models path from staff replies in 175911/174450. raw.githubusercontent.com is blocked; .mcp.json contents came from api.github.com. GAPS FLAGGED: (a) Anthropic BYOK being ignored by cloud agents and the OpenAI-base-URL-override breakage are USER bug/feature reports (161348, 177380, Nov 2026), not staff confirmations - wording says 'reported'; (b) the Grok 4.6 'Locked model' and plan figures still rest on staff forum posts, not the live pricing page; (c) x.ai/cli/unified/install.sh is named on cursor.com/cli but x.ai itself timed out on a HEAD request here, so the installer URL is quoted as published, not verified live; (d) marketplace plugin 'View Source' repos (e.g. GitLab's under nickveenhof/cursor-gitlab-plugin) were taken as-is from the plugin JSON embedded in cursor.com/marketplace; (e) forum.cursor.com now renders as the Grok community forum - forum URLs and titles may move with the rebrand. No other field was modified; reviewStatus stays 'draft'."
   },
 
   "locales": {
@@ -459,31 +635,136 @@
       },
       "integrations": {
         "JetBrains IDEs": {
-          "note": "自 2026 年 3 月 4 日起官方支持：在 JetBrains 的 AI 聊天中用 Cursor CLI 运行 'agent acp'；覆盖 OpenAI、Anthropic、Google 和 Cursor 模型；所有付费套餐免费可用——嵌入的是 agent，而非编辑器。"
+          "note": "自 2026 年 3 月 4 日起官方支持，通道是 Agent Client Protocol：Cursor 官方博客建议在 JetBrains IDE 内从 ACP Registry 直接安装 Cursor ACP，员工发布帖则给出手动路径——用 Cursor CLI 运行 'agent acp'，并在 JetBrains 的 AI 聊天中接入，用现有 Cursor 账户认证。覆盖 OpenAI、Anthropic、Google 和 Cursor 模型；所有付费套餐免费——嵌入的是 agent，而非编辑器。cursor.com/docs/cli/acp 现在会以 308 重定向到 docs.grok.com，其 MCP 要点由员工在论坛帖中转述。",
+          "setup": [
+            "先安装 Cursor CLI，因为 ACP 跑在它之上：cursor.com/cli 给出的安装命令是 curl -fsSL https://x.ai/cli/unified/install.sh | bash，装好后可用 agent 命令；更名后该脚本托管在 x.ai，而不是 cursor.com。",
+            "打开 JetBrains IDE（IntelliJ IDEA、PyCharm、WebStorm 或其他受支持产品），进入 AI 聊天，从 ACP Registry 安装 Cursor agent——这是 Cursor 官方博客推荐的一键路径。",
+            "如果选择手动接入，就在终端用 Cursor CLI 运行 agent acp，并按员工发布帖所述，在 JetBrains 的 AI 聊天中把它连上。",
+            "向 agent 发出第一条消息：员工确认此刻才会弹出登录提示，用你现有的 Cursor 账户认证，不需要粘贴任何密钥。",
+            "用前核对套餐：ACP 在所有付费套餐上免费包含；由于它借用 Cursor 的模型访问，第三方模型在 JetBrains 里仍遵循 The X Subscription 规则——Claude/GPT 需要 Premium 及以上，按 API 牌价从预付额度扣费。",
+            "要暴露 MCP 工具，把服务器写进项目级或用户级的 .cursor/mcp.json，从项目目录启动 agent 并在那里批准各服务器——员工引用的文档明确说这一步最容易被漏掉。"
+          ],
+          "limitations": [
+            "JetBrains 拿到的只是 agent：没有 Tab 补全、没有编辑器界面，发布帖里用户证实自动补全和 IDE 侧 AI Assistant 的便利功能不会跟过来。",
+            "每个模型在 ACP 下只有一个推理档位（员工口径：gpt-5.3-codex 为 medium），无法像在 Cursor 编辑器内那样调节思考强度。",
+            "桌面编辑器里配置的 MCP 服务器不会自动共享给 ACP 会话；员工转述的文档要求 .cursor/mcp.json 加每次启动时手动批准，员工自己把这称为当前限制。",
+            "代理与协议问题没有 JetBrains 侧开关：ACP 走 CLI，HTTP/2 故障要用 CLI 的 useHttp1ForAgent 配置项处理，而该配置的参考页位于本次无法访问的 docs.grok.com。"
+          ]
         },
         "GitHub": {
-          "note": "Agent SDK 机器人可被 GitHub PR、评论和 CI 事件唤醒，无需公开 webhook；Origin 与 GitHub 仓库双向同步 PR 评论；自 2026 年 12 月 7 日起，标记 @Build 取代 @Cursor。"
+          "note": "三条互不相同的路径：把 GitHub 连接到 Cursor 后，Origin 会镜像 GitHub 仓库并双向同步 PR 评论；Agent SDK 机器人通过你的 Cursor 账户拉取 GitHub 的 PR、评论与 CI 事件来唤醒，无需公开 webhook；Cursor 自作的市场插件则以个人访问令牌接入 GitHub 官方远程 MCP 服务器。自 2026 年 12 月 7 日起，标记 @Build 取代 @Cursor。",
+          "setup": [
+            "先在 Cursor 中连接 GitHub：2026 年 8 月 17 日 Origin 发布的流程是『把 GitHub 连到 Cursor，选好组织，就能看到可同步的仓库』——选中后 Cursor 会拉取，同步哪些内容由你挑选。",
+            "在仓库设置页核对镜像状态：更新日志说那里能查看同步状态、管理访问权限、查看已连接的应用；同步仓库仍以 GitHub 为准，Origin 只是镜像推送。",
+            "PR 可以两边任意操作：在 Cursor 里评论同步仓库的 PR 会同步发到 GitHub，在 GitHub 上的回应或回复会在数秒内出现在 Cursor，GitHub 指派给你的评审也能在 Cursor 里完成合并。",
+            "要在 agent 对话中获得仓库工具，运行 /add-plugin github 安装 Cursor 自作的市场插件，然后粘贴来自 github.com/settings/tokens 的 fine-grained 或 classic PAT，只授予 agent 需要的 repo 权限；插件配置指向 GitHub 官方远程 MCP 服务器 https://api.githubcopilot.com/mcp/。",
+            "要构建事件驱动的机器人：用 npx @cursor/agent-sdk init ./my-bot 创建项目，在 bot 的 channels/ 中声明 GitHub，再用 agent-sdk deploy 部署——GitHub 事件经你的 Cursor 账户拉取，无需公开 webhook 地址；agent-sdk github replay <pr-url> 能把真实 PR 回放成签名载荷用于测试，不必等待推送。",
+            "自 2026 年 12 月 7 日起，在 PR 评论和 issue 里标记 @Build 而不是 @Cursor；调用 agent 的命令行与 API 自动化照常工作。"
+          ],
+          "limitations": [
+            "对同步的 GitHub 仓库，Cursor 永远不是源头：推送先到 GitHub，Origin 做镜像；只有托管在 Origin 的仓库以 Cursor 为准，而 Origin 本身仍是 early beta。",
+            "PR、评论与 CI 事件触发的云端 agent 工作属于 Cloud Agents，Plus 档完全不含，事件驱动工作流从 Premium 起才有。",
+            "市场插件声明的最低客户端版本是 Cursor 3.13.0；它以你粘贴的 PAT 权限行事——classic 令牌若权限过宽，agent 就能做同样的事，scope 要克制。",
+            "12 月 7 日切换后，旧的 @Cursor 标记不再触达机器人，写死旧语法的 PR 手册、Slack 桥接和内部文档都需要更新。"
+          ]
         },
         "GitLab": {
-          "note": "GitLab 的 PR 与 CI 事件可触发 Agent SDK 机器人（2026 年 10 月 20 日更新日志）；截至 2026 年 11 月 5 日发布，基于 GitLab 的 Live Apps 部署仍标注'即将推出'。"
+          "note": "GitLab 的 PR 与 CI 事件可触发 Agent SDK 机器人（2026 年 10 月 20 日更新日志）。GitLab 官方出品的市场插件提供其内置 MCP 端点（gitlab.com/api/v4/mcp），并附带 CI 编写 skill 与合并请求命令。截至 2026 年 11 月 5 日发布，基于 GitLab 的 Live Apps 部署仍标注『即将推出』。",
+          "setup": [
+            "在 agent 对话中运行 /add-plugin gitlab，安装由 GitLab 出品、经 Cursor 认证的插件；列表页说明它随附 GitLab MCP 服务器、编写与调试 pipeline YAML 的 gitlab-ci-author skill，以及 /pipeline-status、/create-merge-request 等命令。",
+            "连接对象就是 GitLab 本身：插件自带 .mcp.json，服务器地址是 https://gitlab.com/api/v4/mcp，为 GitLab 内置的远程端点，无需在本地安装或运行 MCP 进程。",
+            "编辑器发起连接时，在浏览器完成 GitLab 的 OAuth 授权——GitLab 的 MCP 服务器文档说明其支持动态客户端注册，AI 工具借此注册自身并取得 mcp 作用域的访问令牌。",
+            "自建实例先查版本：GitLab 文档记载 MCP 服务器在 18.3 为实验特性、18.6 起转 beta（mcp_server 开关移除），更早的实例根本没有这个端点。",
+            "若要让部署的机器人而非对话去操作 GitLab，把它列进 Agent SDK bot 的 channels/——10 月 20 日的发布把 GitHub、GitLab、Bitbucket 并列为 PR、评论与 CI 事件源。"
+          ],
+          "limitations": [
+            "GitLab 仓库不进 Origin 代码托管：8 月 17 日的发布只支持连接 GitHub 仓库，GitLab 侧只有 MCP 与事件集成，没有仓库镜像和同步设置。",
+            "GitLab 的 MCP 服务器拒收 legacy 个人访问令牌——即便 scope 已按要求设置——GitLab 文档写明会返回 403 insufficient_scope；请走 OAuth 或改用 fine-grained 令牌。",
+            "Live Apps 仍不能从 GitLab 部署：截至 2026 年 11 月 5 日发布，其支持从 Cursor Origin 与 GitHub 仓库部署，GitLab 标注为『即将推出』。"
+          ]
         },
         "Slack": {
-          "note": "Slack 提及与私信可唤醒 Agent SDK 机器人，并按线程保持会话连续（2026 年 10 月 20 日）；团队消费告警经 Slack 送达（2026 年 6 月定价帖）；自 2026 年 12 月 7 日起 @Build 取代 @Cursor。"
+          "note": "Slack 在三个层面可用：Cursor in Slack 本身（在频道或私信里 @ 一下 agent，云端 agent 就会接手，自 2026 年 7 月 17 日起先给计划再动手）、作为 Agent SDK 机器人的频道并按线程保持会话连续（2026 年 10 月 20 日），以及 Slack 官方出品的市场插件（/add-plugin slack）经浏览器 OAuth 连接 Slack 远程 MCP 服务器来读写工作区数据。团队消费告警经 Slack 送达；自 2026 年 12 月 7 日起 @Build 取代 @Cursor。",
+          "setup": [
+            "编辑器侧运行 /add-plugin slack——Slack 自己的安装说明称这一命令会同时装好 skills、命令与 Slack MCP 服务器，首次使用时会提示你通过 OAuth 认证进入你的 Slack 工作区。",
+            "要让 agent 在工作区里干活，在频道或私信中 @ 它；自 2026 年 8 月 19 日起它可以订阅该 Slack 线程、随回复唤醒（『让 @cursor 一小时后回来看，直到那条反馈到位再继续』），12 月 7 日起改标 @Build。",
+            "开工前先给 Slack agent 仓库上下文：7 月 17 日更新后它从命名的多仓库环境启动，任务中需要环境外仓库时，会在线程里发出 Switch repository 按钮让你指路。",
+            "管理员在 Cursor 后台把消费告警接入 Slack——6 月 1 日的 Teams 定价帖说明告警已重建，可按美元阈值把提醒经 Slack 或邮件送达对的人。",
+            "自建机器人则在 Agent SDK 项目里添加 channels/ 条目并用 agent-sdk deploy 部署；提及与私信是一等频道，同一线程的追问会续用同一会话；市场里的现成模板（如『Fix bugs reported in Slack』，触发器为 New Message in Channel）可直接在 Cursor 中打开。"
+          ],
+          "limitations": [
+            "Slack 触发的 agent 是云端 agent，Plus 档完全用不了——Cloud Agents 从 Premium 起，低档订阅下线程不会有任何响应。",
+            "Slack MCP 服务器的限流与 Web API 完全一致，按工具分档从每分钟 20+ 到 100+ 次调用，多渠道摘要或搜索型工作流会被限速而非明显报错。",
+            "按 Slack 文档，工作区管理员集中审批与管理 MCP 客户端集成，受管工作区可能在你完成 OAuth 之前就阻断插件连接。"
+          ]
         },
         "Buildkite": {
-          "note": "面向 Origin 仓库的第一方 CI 应用：Buildkite 可在 Cursor 托管的代码上运行既有 GitHub Actions workflow 及其原生 pipeline（2026 年 8 月 17 日更新日志；市场列表见 2026 年 10 月 13 日）。"
+          "note": "两条互不相干的连接：作为 Origin 应用，它是 Cursor 托管仓库的第一方 CI 选择，能跑既有 GitHub Actions workflow 和 Buildkite 原生 pipeline（2026 年 8 月 17 日更新日志；市场列表见 10 月 13 日）；作为 Buildkite 官方出品的市场插件，它向 agent 对话暴露 Buildkite 远程 MCP 服务器和 7 个覆盖 pipeline 编写、迁移、CLI 与 API 的 skill，适用于任何 Buildkite 组织。",
+          "setup": [
+            "要给 Cursor 托管的代码跑 CI，在 Origin 代码库视图打开仓库的 Apps 标签连接 Buildkite；8 月 17 日的发布说 Buildkite 既能跑你既有的 GitHub Actions workflow，也能跑其原生 pipeline。",
+            "要在任何项目的 agent 对话里获得 CI 能力，按 Buildkite 官方说明：在 Cursor Marketplace 搜索 Buildkite Skills，或运行 /add-plugin buildkite。",
+            "插件连接时，其 mcp.json 指向远程服务器 https://mcp.buildkite.com/mcp；Buildkite 文档描述的 OAuth 流程是登录、选择组织，再在浏览器里批准申请的权限。",
+            "组织启用 SSO 的话，先完成 SSO 再批准——Buildkite 远程 MCP 文档将其列为前置条件，且访问被限定在你个人权限与已授予的 API scope 之内。",
+            "装好后 7 个内置 skill（pipelines、migration、preflight、agent-runtime、cache、CLI、API）会随自然语言请求激活，比如『给这一步加 retry』或『把这个 GitHub Actions workflow 转成 Buildkite pipeline』；不装插件时，把 skill 目录复制进 .cursor/skills 是文档给出的替代路径。"
+          ],
+          "limitations": [
+            "Origin 仓库的 CI 路径只覆盖托管在 Cursor early beta 代码库里的项目；连接 GitHub 的仓库仍在其原有 CI 上运行。",
+            "Buildkite 远程 MCP 的授权刻意短命——访问令牌最长 1 小时、刷新令牌最长 30 天——长时间运行的 agent 会话可能失去连接，需要重新点击授权。",
+            "MCP 调用计入 API 限流：组织级每分钟 200 次加默认个人每分钟 50 次，成群 agent 轮询构建状态会撞上 429。",
+            "10 月 13 日的 Origin 市场 CI 分类只列出 Buildkite、CircleCI、CloudBees、Depot、EngFlow、Namespace、RWX——其他 CI 组件目前不是可连接的 Origin 应用。"
+          ]
         },
         "Datadog": {
-          "note": "Rollouts 对接包括 Datadog 在内的遥测供应商，按环境对照日志、指标与 trace 验证部署，并在 PR 上报告结论（2026 年 9 月 23 日更新日志）。"
+          "note": "Rollouts 对接包括 Datadog 在内的遥测供应商，按环境对照日志、指标与 trace 验证部署，并在 PR 上报告结论（2026 年 9 月 23 日更新日志）——但该路径仅限 Teams 与 Enterprise。个人套餐的接入方式是 Datadog 官方出品的市场插件，其远程 MCP 服务器按站点（site）用 API key 加 application key 连接。",
+          "setup": [
+            "要做部署验证，在 Cursor 后台的 automations 标签开启 Rollouts 机器人——9 月 23 日的发布要求在此连接源代码管理、部署系统与遥测供应商，并在信号来源中点名 Datadog。",
+            "PR 开启时让 Rollouts 以 PR 评论写出监控计划：它列出识别的风险、预期效果、将检查的信号以及埋点缺口；直接编辑该评论，机器人会按你的版本执行。",
+            "要在 agent 对话里读日志、指标、trace 和 dashboard，运行 /add-plugin datadog；插件自带的 ddsetup skill 就是为首次初始化其 Datadog MCP 服务器而存在的。",
+            "按插件 .dd_cursor_mcp.json 的要求备好三项：在 Datadog 组织的 API and Application Keys 设置里创建的 DD_API_KEY 与 DD_APPLICATION_KEY，以及按组织站点选择的 DD_MCP_DOMAIN——列表提供 mcp.datadoghq.com、mcp.us3.datadoghq.com、mcp.us5.datadoghq.com、mcp.datadoghq.eu、mcp.ap1.datadoghq.com、mcp.ap2.datadoghq.com、mcp.uk1.datadoghq.com。",
+            "工具面由 toolset 控制：留空时 DD_MCP_TOOLSETS 默认为 core,visualizations，随附的 ddtoolsets skill 是文档给出的查看、启用、禁用工具集的方式。"
+          ],
+          "limitations": [
+            "Rollouts 是 Teams 与 Enterprise 的机器人——个人 Premium、Super、Ultra 没有可开启的部署监控，访问 Datadog 只能靠插件。",
+            "Rollouts 不会自行合并或回滚；它通知作者、点名可疑变更，最多开一个 revert PR，或把发现交给云端 agent。",
+            "插件连接绑定站点而非账号：DD_MCP_DOMAIN 选错会让服务器无响应，切换组织要用 ddconfig skill，而不是重新登录。",
+            "9 月 23 日的发布把 feature flag 集成标为『即将推出』，因此由 flag 控制的变更目前无法端到端验证。"
+          ]
         },
         "Vercel": {
-          "note": "Origin 应用扩展为每个 PR 提供预览部署，并在合并后发布到生产（2026 年 8 月 17 日）；Vercel 也出现在 Origin 市场的部署分类中（2026 年 10 月 13 日）。"
+          "note": "Origin 应用扩展为 Cursor 托管仓库的每个 PR 提供预览部署，合并即发布到生产（2026 年 8 月 17 日）；Vercel 也在 Origin 市场的部署分类里（10 月 13 日）。此外，Vercel 官方出品的市场插件提供 /deploy、/env、/status 命令，以及经 OAuth 连接、位于 mcp.vercel.com 的远程 MCP 服务器，供 agent 对话管理项目。",
+          "setup": [
+            "Cursor 托管仓库要 PR 预览，就在 Origin 的仓库 Apps 标签连接 Vercel：8 月 17 日的发布说每个 PR 都会得到一个可测试、可评论的预览部署，合并后发布到生产。",
+            "agent 侧插件用 /add-plugin vercel 安装，或按 Vercel README 用 npx plugins add vercel/vercel-plugin——注意其先决条件：Node.js 18+ 与 Bun，缺了装不上。",
+            "常规动作用自带斜杠命令：/deploy 部署当前项目（参数传 prod 才进生产，默认 preview）、/env 列表/拉取/增删/对比环境变量、/status 查看最近部署与已关联项目。",
+            "插件的 .mcp.json 连接 https://mcp.vercel.com，Vercel 的说明要求先完成认证并授予目标团队访问权，账户类工具才可用；也可以运行 vercel mcp，按 Vercel 文档它会直接配好 Cursor，用 --project 可把会话限定到已关联项目。",
+            "pipeline 类问题交给插件自带的 deployment-expert 子 agent——它覆盖预览 URL、生产晋级、回滚、环境变量与域名配置——不必用泛化对话去问 Vercel。"
+          ],
+          "limitations": [
+            "付费与购买操作不在能力内：插件自带的 MCP 说明写明数字订阅、额度与加购不可经由该服务器完成，域名注册需要报价并显式批准。",
+            "可用工具因连接而异：README 说以你的团队授权和 Vercel 权限为准，同一插件在两个用户手里暴露的能力可能不同。",
+            "受保护的部署是已知的坎——插件专门内置了一个 skill，处理 agent 撞上 Vercel Authentication、SSO 或 Deployment Protection 登录页、返回 401 或 403 的情况。",
+            "Live Apps 不经过 Vercel 部署：2026 年 11 月 5 日的该功能自带托管、由你选域名；Vercel 路径只覆盖 Origin 应用与插件，不含 Live Apps 的产出。"
+          ]
         },
         "Anthropic (Claude models)": {
-          "note": "2026 年间员工宣布 Claude Opus 5、Sonnet 5 和 Fable 5/5.1 进入 Cursor；在 The X Subscription 下，第三方模型需要 Premium 及以上，按 API 牌价从预付额度扣费，Premium+ 可使用自己的 Anthropic API key。"
+          "note": "员工在 2026 年间先后宣布 Claude Opus 5、Sonnet 5 与 Fable 5/5.1 进入 Cursor；在 The X Subscription 下，第三方模型需要 Premium 及以上，按 API 牌价从预付额度（充值）扣费，Premium+ 可在 Cursor Settings → Models 的 Anthropic API Key 开关下使用自己的 key。据用户报告，自带 key 仅对本地 IDE 聊天生效；Claude 订阅本身不能带入 Cursor。",
+          "setup": [
+            "先核对档位：员工明确 Plus（$8/月）和 Free 完全排除第三方模型，也排除自带 API key——Plus 上即使保存了有效的 Anthropic key，Cursor 依然不列出任何 Claude 模型，解法是升到 Premium 及以上，而不是反复粘贴 key。",
+            "按官方 API 快速入门在 Anthropic 控制台（console.anthropic.com）创建 API key；注意它与 Claude 聊天类产品的订阅账户不是一回事，不能互相替代。",
+            "打开 Cursor Settings → Models——员工在计费帖里点名的就是这个入口——启用 Anthropic API Key 开关、粘贴 key 并保存；留在 Plus 的用户也被员工指向同一入口把 key 关掉。",
+            "在 Agent 的模型选择器里挑 Claude 开聊；如果列表里没有某个模型，员工的指引是先回到 Cursor Settings → Models 检查模型开关，而不是别处。",
+            "不用自带 key 也可以：Premium+ 上同一个选择器里的 Claude 按 API 牌价从 Additional usage credits 扣费——员工口径是从第一次请求就计费，余额为空且未开自动充值时，应用会先弹出购买额度的提示而非直接运行。",
+            "给开销装上护栏，因为这笔支出在每周 Grok 池之外：员工说可设消费上限，并可在 Cursor Settings → Models 里关掉单个模型，让 agent 无法选中你不愿付费的那些。"
+          ],
+          "limitations": [
+            "两例 2026 年 11 月的独立报告（见未关闭的 Cloud Agents BYOK 功能请求）称：自己的 Anthropic key 在本地 IDE 聊天有效，但云端 agent 与 Agents Window 会忽略它、继续按 Cursor 额度计费——该请求尚无结论。",
+            "『Override OpenAI Base URL』是实例级开关且按名称前缀路由密钥：按 2026 年 11 月 5 日的详细 bug 报告，同一 Cursor 安装里无法同时跑 OpenAI 兼容网关和自己的 Anthropic key——网关开启会让 Claude BYOK 报 ERROR_BAD_USER_API_KEY。",
+            "Claude Pro 或 Max 聊天订阅在 Cursor 内没有任何抵用价值——员工确认只有 API key 路径适用，第三方用量也从不占用套餐内含池。",
+            "成本结构已经改变：过去由订阅覆盖的第三方用量，如今按牌价从充值额度结算，预算要按 Anthropic 公布的费率计算，而不是盯着套餐标价。"
+          ]
         },
         "Neovim": {
-          "note": "不存在 Neovim 集成，因为 Cursor 本身就是编辑器——它是 VS Code fork 而非插件；想在 Neovim 中用上 Cursor 的 agent 的人可在任意终端运行其 CLI，但没有编辑器界面。"
+          "note": "截至 2026 年 12 月仍没有 Neovim 集成，而且这不是更名期的疏漏：Cursor（现 Grok Build）本身就是编辑器，官方嵌入路径是 JetBrains（经 ACP Registry 与 'agent acp'）加上 CLI。Neovim 插件与 API 访问的请求自 2024 年起就挂在官方论坛，没有第一方产品；2025 年员工回答『Cursor CLI 是否支持 ACP』时，'agent acp' 模式尚未发布。Neovim 用户实际能做的：在 Neovim 的终端里跑 agent CLI（任何终端均可，见 cursor.com/cli），或用社区的 Neovim ACP 客户端去接 agent acp——JetBrains 发布帖里有用户证实 Zed 可行，但 Cursor 与 Neovim 两侧都没有第一方集成，Tab 等编辑器能力仍然够不到。"
         }
       },
       "faq": [
