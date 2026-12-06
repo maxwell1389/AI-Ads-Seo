@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { formatOf, parseLead, webhookBody, type Lead } from "@/lib/leads";
+import { formatOf, parseLead, webhookBody, webhookSucceeded, type Lead } from "@/lib/leads";
 import { persistLead, resolveStore, storeProblems } from "@/lib/lead-store";
 
 export const runtime = "nodejs";
@@ -98,7 +98,8 @@ export async function POST(request: Request) {
   // --- notify --------------------------------------------------------------
   let notified = false;
   if (webhook) {
-    const payload = webhookBody(formatOf(process.env.LEAD_WEBHOOK_FORMAT), lead);
+    const format = formatOf(process.env.LEAD_WEBHOOK_FORMAT);
+    const payload = webhookBody(format, lead);
     try {
       const forwarded = await fetch(webhook, {
         method: "POST",
@@ -106,13 +107,18 @@ export async function POST(request: Request) {
         body: payload,
         signal: AbortSignal.timeout(8_000),
       });
-      if (!forwarded.ok) {
+      // The body, not the status, decides this. Feishu, DingTalk and Slack all
+      // answer HTTP 200 when they reject a message, so `forwarded.ok` alone
+      // would report every lead as delivered while the robot discarded them.
+      const responseText = await forwarded.text().catch(() => "");
+      const verdict = webhookSucceeded(format, forwarded.status, responseText);
+      if (verdict.ok) {
+        notified = true;
+      } else {
         console.error(
-          `[lead] webhook responded ${forwarded.ok ? "" : forwarded.status}; lead retained in log:`,
+          `[lead] webhook rejected the lead (${verdict.detail}); lead retained in log:`,
           JSON.stringify(lead),
         );
-      } else {
-        notified = true;
       }
     } catch (error) {
       console.error(

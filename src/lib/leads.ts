@@ -123,3 +123,88 @@ export function webhookBody(format: WebhookFormat, lead: Lead): string {
       return JSON.stringify(lead);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Delivery verdict
+// ---------------------------------------------------------------------------
+
+export interface WebhookResult {
+  ok: boolean;
+  /** Why it succeeded or failed, for the log line and the operator. */
+  detail: string;
+}
+
+function clip(text: string, limit = 200): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  return flat.length <= limit ? flat : `${flat.slice(0, limit)}…`;
+}
+
+function field(parsed: unknown, key: string): unknown {
+  if (typeof parsed !== "object" || parsed === null) return undefined;
+  return (parsed as Record<string, unknown>)[key];
+}
+
+/**
+ * Decide whether a webhook response actually means delivered.
+ *
+ * The HTTP status is not enough, and relying on it produces the worst kind of
+ * bug in this system: Feishu, DingTalk and Slack all answer **HTTP 200 when they
+ * reject a message** — a failed signature check, a missing required keyword, a
+ * revoked token. The real verdict is in the body. Treating 200 as success would
+ * report every lead as delivered while the robot silently discarded all of them,
+ * and the operator would find out months later as an absence of leads.
+ *
+ * The `json` format is the operator's own endpoint, which has no agreed
+ * envelope, so there the status code is all there is to go on.
+ */
+export function webhookSucceeded(
+  format: WebhookFormat,
+  status: number,
+  body: string,
+): WebhookResult {
+  if (status < 200 || status >= 300) {
+    return { ok: false, detail: `HTTP ${status}${body.trim() ? `: ${clip(body)}` : ""}` };
+  }
+  if (format === "json") return { ok: true, detail: `HTTP ${status}` };
+
+  const text = body.trim();
+  if (text === "") {
+    return { ok: false, detail: `HTTP ${status} with an empty body — delivery unconfirmed` };
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    // Legacy Slack incoming webhooks reply with the bare string "ok".
+    if (format === "slack" && text.toLowerCase() === "ok") {
+      return { ok: true, detail: "ok (plain text)" };
+    }
+    return { ok: false, detail: `HTTP ${status} but unparseable body: ${clip(text)}` };
+  }
+
+  switch (format) {
+    case "slack": {
+      if (field(parsed, "ok") === true) return { ok: true, detail: "ok" };
+      return { ok: false, detail: `Slack rejected: ${clip(String(field(parsed, "error") ?? text))}` };
+    }
+    case "feishu": {
+      const code = field(parsed, "code");
+      if (code === 0) return { ok: true, detail: "feishu code 0" };
+      return {
+        ok: false,
+        detail: `Feishu rejected: code ${String(code)} ${clip(String(field(parsed, "msg") ?? ""))}`.trim(),
+      };
+    }
+    case "dingtalk": {
+      const errcode = field(parsed, "errcode");
+      if (errcode === 0) return { ok: true, detail: "dingtalk errcode 0" };
+      return {
+        ok: false,
+        detail: `DingTalk rejected: errcode ${String(errcode)} ${clip(String(field(parsed, "errmsg") ?? ""))}`.trim(),
+      };
+    }
+    default:
+      return { ok: true, detail: `HTTP ${status}` };
+  }
+}

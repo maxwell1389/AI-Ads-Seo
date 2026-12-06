@@ -190,15 +190,178 @@
     { "name": "Code review and PR automation", "description": "GitHub Actions runs Claude on @claude mentions to triage issues and open PRs; GitLab CI/CD offers the same on GitLab. On Team and Enterprise plans, Code Review comments inline on every PR with verified findings, PR Steward pushes fixes for failing checks and review feedback, and /ship opens and shepherds a PR from the terminal.", "category": "Automation" }
   ],
   "integrations": [
-    { "name": "VS Code", "kind": "IDE", "status": "native", "note": "First-party extension with inline diffs, @-mentions, plan review and conversation history; the same extension is offered for Cursor installs.", "docsUrl": "https://code.claude.com/docs/en/vs-code" },
-    { "name": "JetBrains IDEs", "kind": "IDE", "status": "native", "note": "Marketplace plugin for IntelliJ, PyCharm, WebStorm and the rest, with interactive diff viewing and selection sharing; the Claude Code CLI is required and installed separately.", "docsUrl": "https://code.claude.com/docs/en/jetbrains" },
-    { "name": "GitHub", "kind": "CI / code review", "status": "native", "note": "GitHub Actions integration responds to @claude mentions and turns issues into PRs; Team/Enterprise add Code Review on every PR, PR Steward and Claude Approvals, plus GitHub Enterprise Server support.", "docsUrl": "https://code.claude.com/docs/en/github-actions" },
-    { "name": "GitLab", "kind": "CI", "status": "native", "note": "Official GitLab CI/CD integration runs Claude in pipeline jobs for review and automation, mirroring the GitHub Actions setup.", "docsUrl": "https://code.claude.com/docs/en/gitlab-ci-cd" },
-    { "name": "Slack", "kind": "chat", "status": "native", "note": "Claude Tag runs @Claude as the organization's shared identity on Team and Enterprise plans, routing bug reports from team channels back as pull requests.", "docsUrl": "https://claude.com/docs/claude-tag" },
-    { "name": "MCP servers", "kind": "tools and data", "status": "native", "note": "Open Model Context Protocol support for Google Drive, Jira, Linear, Notion or internal APIs; admins can allowlist or denylist servers org-wide via managed configuration.", "docsUrl": "https://code.claude.com/docs/en/mcp" },
-    { "name": "Amazon Bedrock", "kind": "cloud provider", "status": "native", "note": "Supported inference provider billed per token to your AWS account; telemetry and error reporting are off by default, and model versions should be pinned with ANTHROPIC_DEFAULT_* env vars.", "docsUrl": "https://code.claude.com/docs/en/amazon-bedrock" },
-    { "name": "Google Cloud's Agent Platform", "kind": "cloud provider", "status": "native", "note": "Formerly Vertex AI; GCP-billed, GCP-credential auth, and the only third-party provider supported by enterprise Desktop deployments out of the box.", "docsUrl": "https://code.claude.com/docs/en/google-vertex-ai" },
-    { "name": "Sublime Text", "kind": "IDE", "status": "none", "note": "No first-party extension exists: the official platforms list names only VS Code and JetBrains as IDE surfaces, so Sublime users run the CLI in the editor's built-in terminal." }
+    {
+      "name": "VS Code",
+      "kind": "IDE",
+      "status": "native",
+      "note": "First-party extension with inline diffs, @-mentions, plan review and conversation history; needs VS Code 1.94.0 or later plus a paid Claude subscription or Claude Console account, no API key. The same extension installs into Cursor and other forks, and its version number tracks the Claude Code version it bundles.",
+      "setup": [
+        "Check the prerequisites: VS Code 1.94.0 or later, plus any paid Claude subscription (Pro, Max, Ultra, Team or Enterprise) or a Claude Console account — the extension needs no API key of its own.",
+        "Press Cmd+Shift+X (Mac) or Ctrl+Shift+X (Windows/Linux) to open the Extensions view, search for Claude Code and click Install; the same extension id, anthropic.claude-code, installs into Cursor and other VS Code forks, or from the Open VSX Registry.",
+        "Open the Claude panel via the Spark icon in the Editor Toolbar (it appears only when a file is open), the sessions list in the Activity Bar, or a Claude Code entry in the Command Palette; if the panel never shows, run Developer: Reload Window.",
+        "Sign in on the first-launch screen and complete authorization in your browser; on Claude Code v2.1.324 or later, Console accounts can choose the Anthropic Console (no API key) button instead of creating a key; if you set ANTHROPIC_API_KEY in your shell but still get the sign-in prompt, launch VS Code from the terminal with code . so it inherits your environment.",
+        "Tune the extension under VS Code settings' Extensions > Claude Code section: preferredLocation moves Claude between sidebar and editor tab, and initialPermissionMode sets the starting approval mode — VS Code reads that key only from user settings and ignores workspace values.",
+        "To run inference through Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry instead of a Claude account, check the Disable Login Prompt setting and put provider variables such as CLAUDE_CODE_USE_FOUNDRY in the env block of ~/.claude/settings.json so the extension and CLI share them."
+      ],
+      "limitations": [
+        "Installing the extension does not put the claude command on your shell PATH — the chat panel uses a bundled private copy of the CLI, so terminal use requires the separate standalone CLI install.",
+        "The graphical panel exposes only a subset of commands and skills and lacks the ! bash shortcut; for CLI-only features you must run claude in the integrated terminal.",
+        "On a third-party provider the extension hides every feature that needs a claude.ai account, including plan usage bars, voice dictation and the Web tab for cloud sessions.",
+        "Per-change accept/reject buttons in diffs require Claude Code v2.1.275 or later, and a diff with more than 100 changes opens without them, so large edits stay whole-file reviews."
+      ],
+      "docsUrl": "https://code.claude.com/docs/en/vs-code"
+    },
+    {
+      "name": "JetBrains IDEs",
+      "kind": "IDE",
+      "status": "native",
+      "note": "Marketplace plugin for IntelliJ IDEA, PyCharm, Android Studio, WebStorm, PhpStorm and GoLand, with interactive diff viewing, selection and diagnostic sharing; it runs the separately installed Claude Code CLI in the IDE's terminal rather than bundling its own copy, and its settings page is still labelled Claude Code [Beta].",
+      "setup": [
+        "Install the Claude Code CLI first — the plugin only launches the claude command in the IDE's integrated terminal and shows a Cannot launch Claude Code notification while the binary is missing from your PATH; the first claude run asks you to log in with a paid Claude subscription or Console account, no API key needed.",
+        "Install the Claude Code plugin from the JetBrains Marketplace via Settings → Plugins, then restart the IDE; the marketplace listing is third-party software that Anthropic submits for publication rather than audits.",
+        "If the IDE cannot find claude, set the full executable path under Settings → Tools → Claude Code [Beta] → Claude command; WSL users enter a wrapper command there such as wsl -d Ubuntu -- bash -lic \"claude\".",
+        "Run claude from the IDE's integrated terminal to activate all integration features, or from an external terminal start it in the same directory as the IDE project root and run /ide until it confirms a connection like Connected to IntelliJ IDEA.",
+        "While connected, run /config and set Diff tool to auto so proposed edits open in the IDE diff viewer instead of the terminal; that /config entry appears only after Claude Code is attached to an IDE, and file references insert with Cmd+Option+K (Mac) or Alt+Ctrl+K (Windows/Linux)."
+      ],
+      "limitations": [
+        "With JetBrains Remote Development the plugin must be installed on the remote host via Settings → Plugin (Host); installing it on the local client does nothing.",
+        "On WSL2, /ide commonly reports No available IDEs detected until a Windows Firewall rule allows the WSL2 subnet or .wslconfig switches WSL2 to mirrored networking, which requires Windows 11 22H2 or later.",
+        "The Esc key cannot interrupt Claude until you untick Move focus to the editor with Escape (or delete that keybinding) under Settings → Tools → Terminal.",
+        "Anthropic warns that in acceptEdits or auto mode Claude may modify IDE configuration files that the IDE can auto-execute, so the docs recommend Manual mode for edits inside JetBrains IDEs."
+      ],
+      "docsUrl": "https://code.claude.com/docs/en/jetbrains"
+    },
+    {
+      "name": "GitHub",
+      "kind": "CI / code review",
+      "status": "native",
+      "note": "GitHub Actions integration (anthropics/claude-code-action) responds to @claude mentions and turns issues into PRs; Team/Enterprise add Code Review on every PR, PR Steward and Claude Approvals, plus GitHub Enterprise Server support. Setup means installing the Claude GitHub App, storing one secret, and merging a workflow file.",
+      "setup": [
+        "Quick path: install the GitHub CLI, run gh auth login, then start claude in the target repository and run /install-github-app — the wizard only works for github.com remotes (it exits with a notice on gitlab.com or bitbucket.org) and you need admin access to the repository.",
+        "In the browser page the wizard opens, install the Claude GitHub App from github.com/apps/claude on the repository or the whole organization; GitHub makes you accept the app's full permission set — including read and write on Contents, Issues and Pull requests — with no option to grant a subset.",
+        "When asked, pick the credential: a long-lived subscription token generated locally with claude setup-token (stored as the CLAUDE_CODE_OAUTH_TOKEN secret, available on Pro, Max, Ultra, Team and Enterprise) or a Console API key stored as ANTHROPIC_API_KEY; quick setup writes it into repository Actions secrets.",
+        "Let the wizard push claude.yml, and optionally claude-code-review.yml, into .github/workflows and open a pull request for them — create and merge that PR to activate, then test by tagging @claude in an issue comment; if the repository already has a claude.yml, choose Skip workflow update (configure secrets only) to keep your file.",
+        "Manual path instead: install the app yourself, add the secret, and copy examples/claude.yml from the anthropics/claude-code-action repository into .github/workflows/, passing anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }} or claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }} as the action input.",
+        "For organization rollouts, install the app once at the org level, keep the credential as an org-level Actions secret (prefer an API key, since an OAuth token is tied to the person who ran claude setup-token), and call one reusable workflow from each repository; to avoid long-lived secrets, authenticate via workload identity federation by setting anthropic_federation_rule_id and the other Console federation inputs and granting the job id-token: write."
+      ],
+      "limitations": [
+        "Triggering is gated: the commenting user needs write access to the repository unless you set allowed_non_write_users with your own github_token, and bot actors are rejected unless listed in allowed_bots, so external contributors cannot invoke @claude by default.",
+        "Every run is billed twice — GitHub Actions minutes on hosted runners plus API tokens (or your subscription's usage when authenticated with an OAuth token) — so cap iterations with --max-turns in claude_args and set workflow timeouts and concurrency limits.",
+        "GitHub does not fire workflows for commits made with the default GITHUB_TOKEN, so passing github_token: ${{ secrets.GITHUB_TOKEN }} to the action can silently stop your CI from running on Claude's commits.",
+        "The shared Claude GitHub App carries permissions beyond what the action uses, and its permission set can grow ahead of new features with an owner re-approval prompt; an organization that will only grant Contents, Issues and Pull requests must build a custom GitHub App — but Code Review and web auto-fix still require the official app."
+      ],
+      "docsUrl": "https://code.claude.com/docs/en/github-actions"
+    },
+    {
+      "name": "GitLab",
+      "kind": "CI",
+      "status": "native",
+      "note": "Official GitLab CI/CD integration runs Claude in pipeline jobs for review and automation, mirroring the GitHub Actions capability set. Unlike GitHub there is no app to install: the integration is one job in .gitlab-ci.yml plus a masked CI/CD variable, it is maintained by GitLab, and it is labelled beta.",
+      "setup": [
+        "In GitLab open Settings → CI/CD → Variables and add ANTHROPIC_API_KEY as a masked variable (protected as needed) — there is no OAuth-app install step here, the pipeline is configured entirely with CI/CD variables.",
+        "Add a claude job to .gitlab-ci.yml; the documented quick-start runs image node:24-alpine3.21 and installs the CLI in before_script with curl -fsSL https://claude.ai/install.sh | bash, then exports PATH=\"$HOME/.local/bin:$PATH\" because that install directory is not on PATH inside the image.",
+        "Drive Claude headlessly in the job script: claude -p \"Review this MR and implement the requested changes\" --permission-mode acceptEdits --allowedTools \"Bash Read Edit Write mcp__gitlab\", starting the GitLab MCP server first (the quick-start runs /bin/gitlab-mcp-server || true) so Claude can comment and open merge requests.",
+        "Set rules to choose triggers, for example $CI_PIPELINE_SOURCE == \"web\" or $CI_PIPELINE_SOURCE == \"merge_request_event\", and confirm the pipeline works by running the job manually from CI/CD → Pipelines.",
+        "Mention-driven runs are not built in: add a project webhook for Comments (notes) events to your own listener, or trigger externally and pass the conversation context through the AI_FLOW_INPUT, AI_FLOW_CONTEXT and AI_FLOW_EVENT variables the job echoes into the prompt.",
+        "On Amazon Bedrock or Google Cloud's Agent Platform, replace the API key with a federated identity: configure GitLab as an OIDC provider in AWS IAM with an AWS_ROLE_TO_ASSUME and AWS_REGION variable pair, or Workload Identity Federation on Google with GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT and GCP_PROJECT_ID; for write access with a personal token instead of CI_JOB_TOKEN, store a Project Access Token with api scope as GITLAB_ACCESS_TOKEN."
+      ],
+      "limitations": [
+        "The integration is in beta and maintained by GitLab rather than Anthropic — support and bug reports go to a GitLab issue, and flags or job shapes may change between releases.",
+        "Jobs that can read the repo still fail to post comments or open MRs when CI_JOB_TOKEN lacks scope and no api-scoped GITLAB_ACCESS_TOKEN is set, or when mcp__gitlab is missing from --allowedTools.",
+        "Each run consumes your GitLab runner minutes plus per-token API spend; nothing caps it for you, so --max-turns, a job-level timeout keyword and concurrency limits all have to be written into the YAML by hand.",
+        "There is no packaged action equivalent — the image, CLI install and PATH workaround live in your .gitlab-ci.yml, so upgrades and broken images are your pipeline's problem to fix."
+      ],
+      "docsUrl": "https://code.claude.com/docs/en/gitlab-ci-cd"
+    },
+    {
+      "name": "Slack",
+      "kind": "chat",
+      "status": "native",
+      "note": "Claude Tag runs @Claude as the organization's shared identity on Team and Enterprise plans, routing bug reports from team channels back as pull requests. An Owner pairs the Slack workspace once at claude.ai/admin-settings/claude-tag; members then just mention it, and channel work bills to the organization's usage balance, not per seat.",
+      "setup": [
+        "Confirm the prerequisites before starting: a Team or Enterprise plan on Anthropic's first-party service, the Owner role in that Claude organization, a Slack workspace admin available for pairing, and a public channel for the launch — then open claude.ai/admin-settings/claude-tag and click Start setup.",
+        "Have an admin turn on Routines at claude.ai/admin-settings/capabilities under Capabilities → Remote sessions; until it is on, Claude Tag answers every mention with an unavailability reply. On Team plans also fund the usage balance at claude.ai/admin-settings/usage, or nothing will run.",
+        "Add the Claude app to Slack from claude.com/claude-for-slack and approve its permissions, then have the Slack workspace admin run /invite @Claude in a channel and send @Claude connect as a standalone message; the app replies with a workspace_ pairing code that works once and expires 15 minutes after it is issued.",
+        "Paste the pairing code into the Paste the pairing code field on the setup page and click Pair workspace — on Slack Enterprise Grid the admin's reply also contains an enterprise_ code that pairs the whole Grid — and on the launch step set the monthly spend limit, add Claude to at least one public channel, and click Launch Claude Tag.",
+        "Verify the launch by mentioning @Claude in a joined channel (before launch, mentions get a Claude isn't on in this channel yet notice), then grant reach: connect issue trackers, data warehouses or docs per organization, workspace or channel, and give repositories to the Claude GitHub App so bug reports can come back as pull requests."
+      ],
+      "limitations": [
+        "Claude Tag is Team/Enterprise-only and first-party-only: it is unavailable on Free, Pro, Max and Ultra plans, and on Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry deployments.",
+        "Organizations with Zero Data Retention, customer-managed encryption keys, or the HIPAA local-mode configuration cannot use it at all, because Claude Tag stores channel memory and session transcripts.",
+        "Channel and group-DM work draws from the organization's usage balance under the spend limit, but one-to-one DMs from members with a connected Claude account run on that member's seat and bypass the org cap — Owners can disable DMs entirely.",
+        "The earlier Claude Code in Slack app is retired: workspaces that never migrated get only a not-set-up reply and must follow the migration guide, and networks with IP allowlists need the network-requirements request filed days before launch."
+      ],
+      "docsUrl": "https://claude.com/docs/claude-tag"
+    },
+    {
+      "name": "MCP servers",
+      "kind": "tools and data",
+      "status": "native",
+      "note": "Open Model Context Protocol support for Google Drive, Jira, Linear, Notion or internal APIs; admins can allowlist or denylist servers org-wide via managed configuration. Servers are added with claude mcp commands or an mcpServers entry in .mcp.json, at local, project or user scope.",
+      "setup": [
+        "Add a hosted server with one command, for example claude mcp add --transport http notion https://mcp.notion.com/mcp — HTTP is the recommended transport; endpoints that are SSE-only (now deprecated) are added with --transport sse, and the docs' MCP quickstart walks through a first server step by step.",
+        "Add a local stdio server by placing its launch command after a -- separator so Claude Code passes server flags like -y through instead of parsing them: claude mcp add --env AIRTABLE_API_KEY=YOUR_KEY --transport stdio airtable -- npx -y airtable-mcp-server.",
+        "Choose the scope deliberately: the default local scope writes the server into ~/.claude.json under the current project only, --scope user makes it available across all of your projects, and --scope project writes an mcpServers entry into .mcp.json at the repository root to commit so the whole team gets the same tools.",
+        "Interactive sessions prompt you to approve each project-scoped server from .mcp.json before it loads (claude mcp reset-project-choices replays that approval), while headless claude -p and Agent SDK runs (and cloud sessions outside a project's threads) load project servers without asking — so audit what is committed before running Claude against a clone.",
+        "Authenticate OAuth-protected servers by running /mcp inside a session and completing the browser sign-in, or from the shell with claude mcp login <name> (it prints the URL when no browser is available, e.g. over SSH); claude mcp list and claude mcp get show which servers connected, failed or need sign-in, and claude mcp logout clears stored credentials.",
+        "When a server's own docs show an mcpServers JSON block written for Claude Desktop or Cursor, pass the inner object to claude mcp add-json, adding \"type\": \"http\" to any entry that has a url but no type — Claude Code reads a typeless entry as stdio and skips it with an error."
+      ],
+      "limitations": [
+        "Tool output is capped: results over the default 25,000 tokens (MAX_MCP_OUTPUT_TOKENS) are saved to a file under ~/.claude/projects and replaced by a path reference, and single HTTP/SSE responses above 16 MiB simply fail.",
+        "In remote server url and headers, credential variables such as ANTHROPIC_API_KEY or AWS_BEARER_TOKEN_BEDROCK deliberately read as empty to stop servers from exfiltrating them, so you must copy the value into a variable with your own name.",
+        "MCP servers are third-party software: anything that fetches external content can expose you to prompt injection, and Anthropic's own guidance is to verify you trust a server before connecting it.",
+        "Headless and Agent SDK runs have no /mcp panel, so every server that needs OAuth must be signed in once from an interactive session first, and a rejected token mid-run just leaves the tools unavailable."
+      ],
+      "docsUrl": "https://code.claude.com/docs/en/mcp"
+    },
+    {
+      "name": "Amazon Bedrock",
+      "kind": "cloud provider",
+      "status": "native",
+      "note": "Supported inference provider billed per token to your AWS account; telemetry and error reporting are off by default, and model versions should be pinned with ANTHROPIC_DEFAULT_* env vars. Once model access and IAM are in place, a login wizard configures the Claude Code side into your settings file.",
+      "setup": [
+        "On the AWS side, open the Amazon Bedrock console's Model catalog, select each Anthropic model you plan to use and submit the use-case details form — access is granted immediately after submission — and make sure the identity has bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream, bedrock:ListInferenceProfiles and bedrock:GetInferenceProfile (AWS Organizations can submit once from the management account via the PutUseCaseForModelAccess API).",
+        "Interactive path: run claude and, at the login prompt, choose 3rd-party platform → Amazon Bedrock — or run /setup-bedrock if already signed in; the wizard offers your ~/.aws profiles, an Amazon Bedrock API key, an access key or ambient credentials, verifies which Claude models the account can invoke, and saves everything to the env block of ~/.claude/settings.json (or $CLAUDE_CONFIG_DIR/settings.json).",
+        "Scripted path for CI or fleet rollouts: export CLAUDE_CODE_USE_BEDROCK=1 plus AWS_REGION when your active AWS profile carries no region; credentials come from the default AWS SDK chain — aws configure, aws sso login with AWS_PROFILE set, aws login on AWS CLI 2.32.0 or later, or AWS_BEARER_TOKEN_BEDROCK for a Bedrock-only bearer key.",
+        "Pin every alias to exact Bedrock model IDs before rolling out to users: ANTHROPIC_DEFAULT_OPUS_MODEL, ANTHROPIC_DEFAULT_SONNET_MODEL and ANTHROPIC_DEFAULT_HAIKU_MODEL, set to cross-region inference profile IDs such as us.anthropic.claude-opus-4-8 (or the us-gov. prefix in GovCloud), or set ANTHROPIC_BEDROCK_REGION_PREFIX to only steer the prefix without pinning.",
+        "Decide the primary model explicitly with ANTHROPIC_MODEL — an application inference profile ARN works here too — because with nothing pinned the session runs at the default Opus tier and every request is billed at the higher Opus rate; optionally raise ENABLE_PROMPT_CACHING_1H=1 for the 1-hour cache TTL.",
+        "Confirm the result with /status, which shows the resolved region and its source, and re-run /setup-bedrock any time to change credentials, region or model pins; startup model checks validate account access when a session starts."
+      ],
+      "limitations": [
+        "Unpinned aliases resolve to Claude Code's built-in Bedrock defaults, which can lag the newest release and may not be enabled in your account; a startup check then falls back to another model rather than failing loudly.",
+        "WebSearch is not available through Bedrock and the /logout command does not exist, since authentication lives in the AWS credential chain rather than a Claude sign-in.",
+        "Telemetry, error reporting and /feedback are off by default on this provider, so fleet-wide monitoring must come from your own OpenTelemetry deployment.",
+        "Billing is per-token on your AWS account with no subscription ceiling, prompt caching is not available in every Bedrock region, and the docs recommend a dedicated AWS account just to keep Claude Code spend and access separable."
+      ],
+      "docsUrl": "https://code.claude.com/docs/en/amazon-bedrock"
+    },
+    {
+      "name": "Google Cloud's Agent Platform",
+      "kind": "cloud provider",
+      "status": "native",
+      "note": "Formerly Vertex AI; GCP-billed, GCP-credential auth, and the only third-party provider supported by enterprise Desktop deployments out of the box. Enable the API, request model access in the Model Garden, then finish with the /setup-vertex wizard or a handful of environment variables.",
+      "setup": [
+        "In your Google Cloud project run gcloud config set project YOUR-PROJECT-ID and gcloud services enable aiplatform.googleapis.com, then open the Agent Platform Model Garden in the console, search for the Claude models and request access — approval can take 24-48 hours.",
+        "Interactive path: run claude and choose 3rd-party platform → Google Vertex AI at the login prompt (that is still the label shown for Agent Platform), or /setup-vertex once signed in; the wizard accepts gcloud Application Default Credentials, a service account key file or ambient credentials and writes project, region and model pins to the env block of ~/.claude/settings.json.",
+        "Manual path for CI or scripted rollouts: export CLAUDE_CODE_USE_VERTEX=1, CLOUD_ML_REGION (global, a multi-region such as eu or us, or a concrete region like us-east5) and ANTHROPIC_VERTEX_PROJECT_ID — requests always go to the project named by that variable even when other project env vars disagree.",
+        "Supply credentials through the standard Application Default Credentials chain: gcloud auth application-default login, a service account key, or X.509 certificate-based Workload Identity Federation with GOOGLE_APPLICATION_CREDENTIALS pointed at the credential configuration file.",
+        "For long-lived fleets, set gcpAuthRefresh in ~/.claude/settings.json (for example to gcloud auth application-default login) so expired credentials refresh on retry, and set ANTHROPIC_DEFAULT_* pins plus per-model VERTEX_REGION_CLAUDE_* overrides for models that do not accept the global endpoint.",
+        "Verify with /status and the startup model checks, and re-run /setup-vertex any time to change credentials, project, region or pins; prompt caching is on automatically and can be disabled with DISABLE_PROMPT_CACHING=1."
+      ],
+      "limitations": [
+        "Model availability varies by endpoint type — global, multi-region and regional locations carry different Claude model lists — so the default model may be missing from your chosen endpoint and force a location or model change.",
+        "New projects wait on Model Garden approval, often 24-48 hours, before any invocation succeeds.",
+        "Telemetry, error and feedback reporting are off by default, /logout is unavailable because GCP credentials handle auth, and raising rate limits means contacting Google Cloud support rather than changing a setting.",
+        "This Google-managed offering is distinct from Claude Models on Google Cloud (Anthropic-managed), which has its own separate setup page — following the wrong guide breaks the credential steps."
+      ],
+      "docsUrl": "https://code.claude.com/docs/en/google-vertex-ai"
+    },
+    {
+      "name": "Sublime Text",
+      "kind": "IDE",
+      "status": "none",
+      "note": "Still no first-party plugin: the official platforms docs name only CLI, Desktop, VS Code, JetBrains, web and mobile as surfaces, and Anthropic's guidance for editors without an extension is to install the CLI and run claude in a terminal. Sublime Text ships no integrated terminal of its own, so run claude in your OS terminal (or a community terminal package) beside the editor — you get the full CLI, but no native diff viewer, plan review panel or selection sharing."
+    }
   ],
   "faq": [
     { "question": "Is Claude Code included in the free Claude plan?", "answer": "No. The feature comparison on claude.com/pricing marks Claude Code 'No' for the $0 Free plan and 'Yes' for Pro, Max and Ultra. The cheapest subscription with access is Pro at $20/month, or $17/month effective on the $200 annual plan. The other route is paying per token with a Claude Console API key - no subscription required." },
@@ -413,31 +576,141 @@
       },
       "integrations": {
         "VS Code": {
-          "note": "第一方扩展，支持行内 diff、@ 提及、计划审阅与会话历史；同一扩展也适用于 Cursor。"
+          "note": "第一方扩展，支持行内 diff、@ 提及、计划审阅与会话历史；需要 VS Code 1.94.0 以上版本，配合付费 Claude 订阅或 Claude Console 账号即可，无需 API key。同一扩展也能装进 Cursor 等分支编辑器，扩展版本号即其捆绑的 Claude Code 版本。",
+          "setup": [
+            "先确认前提：VS Code 1.94.0 以上，外加任一付费 Claude 订阅（Pro、Max、Ultra、Team 或 Enterprise）或 Claude Console 账号——扩展本身不需要单独的 API key。",
+            "按 Cmd+Shift+X（macOS）或 Ctrl+Shift+X（Windows/Linux）打开扩展视图，搜索 Claude Code 并点击安装；扩展 ID anthropic.claude-code 同样适用于 Cursor 等 VS Code 分支，也可从 Open VSX 注册表安装。",
+            "通过编辑器工具栏的 Spark 图标（仅在有文件打开时出现）、活动栏的会话列表，或命令面板中的 Claude Code 项打开面板；若始终不显示，运行 Developer: Reload Window。",
+            "首次打开会显示登录页，在浏览器中完成授权；Claude Code v2.1.324 以上支持 Console 账号直接选择 Anthropic Console（no API key）方式。若在 shell 里设了 ANTHROPIC_API_KEY 却仍被要求登录，请从终端用 code . 启动 VS Code，让它继承环境变量。",
+            "在 VS Code 设置的 Extensions > Claude Code 分区调整行为：preferredLocation 决定面板停靠在侧边栏还是编辑器标签，initialPermissionMode 设定新会话的初始审批模式——该键只从用户设置读取，工作区设置会被忽略。",
+            "若走 Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry 而非 Claude 账号，勾选 Disable Login Prompt，并把 CLAUDE_CODE_USE_FOUNDRY 等提供方变量写进 ~/.claude/settings.json 的 env 块，让扩展与 CLI 共用。"
+          ],
+          "limitations": [
+            "安装扩展不会把 claude 命令加入 shell PATH——聊天面板用的是自带的私有 CLI 副本，要在终端使用仍需单独安装独立版 CLI。",
+            "图形面板只提供部分命令与 skills，也没有 ! 快捷 bash 输入；需要仅 CLI 支持的功能时，得在集成终端里运行 claude。",
+            "接第三方提供方后，所有依赖 claude.ai 账号的功能都会隐藏，包括订阅用量进度条、语音听写与承载云端会话的 Web 标签。",
+            "diff 中逐条接受/拒绝按钮需要 Claude Code v2.1.275 以上，且超过 100 处改动的 diff 不会出现这些按钮，大改动只能整体审阅。"
+          ]
         },
         "JetBrains IDEs": {
-          "note": "面向 IntelliJ、PyCharm、WebStorm 等的插件市场插件，支持交互式查看 diff 与共享选区；需要另行安装 Claude Code CLI。"
+          "note": "面向 IntelliJ IDEA、PyCharm、Android Studio、WebStorm、PhpStorm、GoLand 的插件市场插件，支持交互式查看 diff、共享选区与诊断信息；它调用另行安装的 Claude Code CLI 而非自带副本，设置页目前仍标注 Claude Code [Beta]。",
+          "setup": [
+            "先安装 Claude Code CLI——插件只是把 claude 命令启动在 IDE 的集成终端里，PATH 中找不到该命令时会弹出 Cannot launch Claude Code 提示；首次运行 claude 时用付费 Claude 订阅或 Console 账号登录即可，无需 API key。",
+            "通过 Settings → Plugins 从 JetBrains 插件市场安装 Claude Code 插件并重启 IDE；该市场属于第三方软件，Anthropic 只负责提交插件而不做审核维护。",
+            "若 IDE 找不到 claude，在 Settings → Tools → Claude Code [Beta] → Claude command 填入完整可执行路径；WSL 用户在此填包装命令，例如 wsl -d Ubuntu -- bash -lic \"claude\"。",
+            "在 IDE 集成终端里运行 claude 即可启用全部集成功能；从外部终端接入时，在项目根目录启动 claude 并执行 /ide，直到出现 Connected to IntelliJ IDEA 之类的连接确认。",
+            "连接状态下运行 /config，把 Diff tool 设为 auto，让改动在 IDE 的 diff 查看器中展开而非留在终端；该项只在已连接 IDE 时才出现在 /config 中，文件引用快捷键为 Cmd+Option+K（Mac）或 Alt+Ctrl+K（Windows/Linux）。"
+          ],
+          "limitations": [
+            "使用 JetBrains 远程开发时必须把插件装到远程主机（Settings → Plugin (Host)），只装本地客户端无效。",
+            "WSL2 场景下 /ide 常报 No available IDEs detected，需在 Windows 防火墙放行 WSL2 网段，或在 .wslconfig 启用 mirrored networking——后者要求 Windows 11 22H2 以上。",
+            "需先在 Settings → Tools → Terminal 取消勾选 Move focus to the editor with Escape（或删除该键位），Esc 才能用于打断 Claude 的操作。",
+            "官方提示 acceptEdits 与 auto 模式下 Claude 可能改动会被 IDE 自动执行的配置文件，因此在 JetBrains 中建议使用 Manual 模式处理编辑。"
+          ]
         },
         "GitHub": {
-          "note": "GitHub Actions 集成响应 @claude 提及，可把 issue 转成 PR；Team/Enterprise 增加逐 PR 的 Code Review、PR Steward 与 Claude Approvals，并支持 GitHub Enterprise Server。"
+          "note": "GitHub Actions 集成（anthropics/claude-code-action）响应 @claude 提及，可把 issue 转成 PR；Team/Enterprise 增加逐 PR 的 Code Review、PR Steward 与 Claude Approvals，并支持 GitHub Enterprise Server。安装的核心是装上 Claude GitHub App、存好一个 secret、再合并一个工作流文件。",
+          "setup": [
+            "快速路径：先装 GitHub CLI 并运行 gh auth login，在目标仓库里启动 claude 后执行 /install-github-app——该向导仅适用于 github.com 仓库（gitlab.com 或 bitbucket.org 的 remote 会提示后直接退出），且需要仓库管理员权限。",
+            "在向导打开的浏览器页面里，从 github.com/apps/claude 把 Claude GitHub App 安装到仓库或整个组织；GitHub 要求接受该应用的完整权限集——含 Contents、Issues 与 Pull requests 的读写——不允许只授予其中一部分。",
+            "按提示选择凭据：本地用 claude setup-token 生成的长期订阅 token（存为 CLAUDE_CODE_OAUTH_TOKEN secret，Pro、Max、Ultra、Team、Enterprise 可用），或存为 ANTHROPIC_API_KEY 的 Console API key；向导会把它写入仓库级 Actions secrets。",
+            "让向导把 claude.yml（以及可选的 claude-code-review.yml）推入 .github/workflows 并开出一个 pull request——创建并合并该 PR 后生效，随后在 issue 评论里提及 @claude 验证；若仓库已有 claude.yml，选择 Skip workflow update (configure secrets only) 即可保留原文件。",
+            "手工路径：自行安装应用、添加 secret，并把 anthropics/claude-code-action 仓库的 examples/claude.yml 复制到 .github/workflows/，在 action 输入里传 anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }} 或 claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}。",
+            "组织级推广：在组织层面安装一次应用、把凭据建为组织级 Actions secret（跨仓库共享时优先用 API key，因为 OAuth token 绑定在运行 claude setup-token 的那个人身上），各仓库调用同一个 reusable workflow；若要彻底不存长期 secret，可改用 workload identity federation——设置 anthropic_federation_rule_id 等 Console 联邦输入，并为任务授予 id-token: write。"
+          ],
+          "limitations": [
+            "触发有门槛：评论者默认必须对仓库有写权限，除非设置 allowed_non_write_users 并传入自己的 github_token；bot 触发的也会被拒绝，除非列入 allowed_bots——外部贡献者因此无法直接调用 @claude。",
+            "每次运行双重计费——托管 runner 的 GitHub Actions 分钟，外加 API token（用订阅 token 认证则消耗订阅用量）——需在 claude_args 里用 --max-turns 限轮次，并设置工作流超时与并发上限。",
+            "GitHub 不会为默认 GITHUB_TOKEN 产生的提交触发工作流，因此把 github_token: ${{ secrets.GITHUB_TOKEN }} 传给该 action 会让 Claude 提交后的 CI 静默失效。",
+            "共享的 Claude GitHub App 带有超出 action 所需的权限，且其权限集会随新功能扩充并要求属主重新批准；只接受最小授权的组织需自建 GitHub App——但 Code Review 与网页端自动修复仍然只认官方应用。"
+          ]
         },
         "GitLab": {
-          "note": "官方 GitLab CI/CD 集成在流水线任务中运行 Claude，用于审查与自动化，与 GitHub Actions 的集成方式相对应。"
+          "note": "官方 GitLab CI/CD 集成在流水线任务中运行 Claude，用于审查与自动化，能力与 GitHub Actions 对应。但与 GitHub 不同，这里没有应用需要安装：整个集成就是 .gitlab-ci.yml 里的一个任务加一个 masked 变量，由 GitLab 维护，且仍处于 beta。",
+          "setup": [
+            "在 GitLab 打开 Settings → CI/CD → Variables，把 ANTHROPIC_API_KEY 添加为 masked 变量（必要时设为 protected）——这里没有 OAuth 应用安装环节，全部配置都由 CI/CD 变量驱动。",
+            "在 .gitlab-ci.yml 中加入 claude 任务：官方快速示例使用 node:24-alpine3.21 镜像，在 before_script 里执行 curl -fsSL https://claude.ai/install.sh | bash 安装 CLI，再导出 PATH=\"$HOME/.local/bin:$PATH\"，因为该安装目录在镜像内不在 PATH 上。",
+            "在 script 中以无头模式调用：claude -p \"Review this MR and implement the requested changes\" --permission-mode acceptEdits --allowedTools \"Bash Read Edit Write mcp__gitlab\"，并先启动 GitLab MCP 服务器（快速示例里是 /bin/gitlab-mcp-server || true），Claude 才能发评论、开 merge request。",
+            "用 rules 选择触发方式，例如 $CI_PIPELINE_SOURCE == \"web\" 或 $CI_PIPELINE_SOURCE == \"merge_request_event\"，然后先在 CI/CD → Pipelines 手动跑一次任务确认流水线可用。",
+            "评论提及不会自动触发：需要给自建的事件监听器添加针对 Comments (notes) 的项目 webhook，或由外部触发流水线，并通过 AI_FLOW_INPUT、AI_FLOW_CONTEXT、AI_FLOW_EVENT 变量把对话上下文传进任务的 prompt。",
+            "改用 Amazon Bedrock 或 Google Cloud 的 Agent Platform 时，把 API key 换成联合身份：在 AWS IAM 把 GitLab 配置为 OIDC 身份提供方并设 AWS_ROLE_TO_ASSUME 与 AWS_REGION 变量对，或在 Google 侧配置 Workload Identity Federation 并填 GCP_WORKLOAD_IDENTITY_PROVIDER、GCP_SERVICE_ACCOUNT、GCP_PROJECT_ID；若以个人令牌替代 CI_JOB_TOKEN 做写操作，需创建带 api 范围的 Project Access Token 并存为 GITLAB_ACCESS_TOKEN。"
+          ],
+          "limitations": [
+            "该集成处于 beta，且由 GitLab 而非 Anthropic 维护——支持与缺陷反馈走 GitLab issue，参数与任务写法可能随版本变动。",
+            "CI_JOB_TOKEN 范围不足、又未把带 api 范围的 GITLAB_ACCESS_TOKEN 存入变量时，任务能读仓库却无法发评论或开 MR；--allowedTools 少了 mcp__gitlab 也是同样后果。",
+            "每次运行同时消耗你的 GitLab runner 分钟与按 token 计的 API 费用，默认没有任何封顶——--max-turns、任务级 timeout 关键字与并发限制都要自己写进 YAML。",
+            "没有 GitHub action 那样打包好的官方组件：镜像、CLI 安装与 PATH 处理都躺在你的 .gitlab-ci.yml 里，示例更新或镜像损坏都得自己跟进维护。"
+          ]
         },
         "Slack": {
-          "note": "Claude Tag 在 Team 与 Enterprise 方案下让 @Claude 以组织的共享身份运行，把团队频道里的缺陷反馈以 pull request 形式路由回来。"
+          "note": "Claude Tag 在 Team 与 Enterprise 方案下让 @Claude 以组织的共享身份运行，把团队频道里的缺陷反馈以 pull request 形式路由回来。由 Owner 在 claude.ai/admin-settings/claude-tag 一次性配对 Slack 工作区，之后成员直接提及即可；频道任务按用量计入组织余额，不按席位收费。",
+          "setup": [
+            "开工前先核对前提：Anthropic 第一方服务上的 Team 或 Enterprise 方案、你在该 Claude 组织内的 Owner 角色、一位可执行配对操作的 Slack 工作区管理员，以及一个用于启动的公开频道——随后打开 claude.ai/admin-settings/claude-tag 点击 Start setup。",
+            "请管理员在 claude.ai/admin-settings/capabilities 的 Capabilities → Remote sessions 下启用 Routines，否则每次提及都只会收到不可用的回复；Team 方案还要先在 claude.ai/admin-settings/usage 为用量余额充值，不然任何任务都不会运行。",
+            "经 claude.com/claude-for-slack 把 Claude 应用添加到 Slack 并批准权限，再请 Slack 工作区管理员在频道中执行 /invite @Claude，并单独发送 @Claude connect；应用会在频道里回一条 workspace_ 开头的配对码——该码只能用一次，签发后 15 分钟过期。",
+            "把配对码粘贴到安装页的 Paste the pairing code 输入框并点击 Pair workspace——Slack Enterprise Grid 的管理员回复中还带一个 enterprise_ 码，用于配对整个 Grid——然后在启动步骤设置月度消费上限、把 Claude 加入至少一个公开频道，并点击 Launch Claude Tag。",
+            "在被加入的频道里提及 @Claude 验证已生效（启动前的提及只会收到尚未在本频道启用的提示），随后逐步放开工具：按组织、工作区或频道连接工单、数据仓库与文档系统，并把仓库授权给 Claude GitHub App，让缺陷反馈能以 pull request 形式返回。"
+          ],
+          "limitations": [
+            "Claude Tag 仅限第一方服务的 Team/Enterprise 方案：Free、Pro、Max、Ultra 个人方案用不了，Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry 部署也不支持。",
+            "启用零数据保留、客户管理加密密钥或 HIPAA 本地模式配置的组织完全无法使用——Claude Tag 需要保存频道记忆与会话记录。",
+            "频道与群私聊按用量计入组织余额并受消费上限约束，而已连接 Claude 账号的成员发起的一对一私聊走其本人席位、不受组织上限控制——Owner 可以选择整体关闭私聊。",
+            "早先的 Claude Code in Slack 应用已退役：未迁移的工作区只会得到尚未配置的回复，需按迁移指南操作；对 IP 白名单严格管控的网络，要提前数天提交网络放通申请。"
+          ]
         },
         "MCP servers": {
-          "note": "基于开放的 Model Context Protocol 连接 Google Drive、Jira、Linear、Notion 或内部 API；管理员可通过托管配置对整个组织设置服务器的允许或禁止名单。"
+          "note": "基于开放的 Model Context Protocol 连接 Google Drive、Jira、Linear、Notion 或内部 API；管理员可通过托管配置对整个组织设置服务器的允许或禁止名单。服务器用 claude mcp 命令或 .mcp.json 里的 mcpServers 条目添加，分为 local、project、user 三种作用域。",
+          "setup": [
+            "一条命令接入托管服务，例如 claude mcp add --transport http notion https://mcp.notion.com/mcp——HTTP 是推荐传输方式；只支持 SSE 的端点（现已弃用）用 --transport sse 添加，官方 MCP quickstart 有首个服务器的分步演示。",
+            "接入本地 stdio 服务器时，把启动命令放在 -- 分隔符之后，避免 -y 这类服务器参数被 Claude Code 自己解析：claude mcp add --env AIRTABLE_API_KEY=YOUR_KEY --transport stdio airtable -- npx -y airtable-mcp-server。",
+            "作用域要有意识地选：默认 local 只把服务器写进 ~/.claude.json 的当前项目条目，--scope user 让其对你所有项目可见，--scope project 则在仓库根部的 .mcp.json 里生成 mcpServers 条目，随版本库共享给整个团队。",
+            "交互会话在首次加载 .mcp.json 中的项目级服务器前会要求你批准（claude mcp reset-project-choices 可重放该提示），而 claude -p 无头与 Agent SDK 运行（以及项目线程之外的云会话）不经确认直接加载——所以把配置提交进仓库前先审一遍。",
+            "需要 OAuth 的服务器在会话内运行 /mcp 选择该服务器并走浏览器登录，或在 shell 里执行 claude mcp login <name>（无浏览器环境如 SSH 时会打印授权 URL）；claude mcp list 与 claude mcp get 显示哪些已连接、哪些失败、哪些待登录，claude mcp logout 清除已存凭据。",
+            "若服务器文档给出的是写给 Claude Desktop 或 Cursor 的 mcpServers JSON 块，把内层对象交给 claude mcp add-json，并为只有 url 没有 type 的条目补上 \"type\": \"http\"——缺 type 的 url 条目会被当作 stdio 处理并报跳过。"
+          ],
+          "limitations": [
+            "工具有输出上限：默认 25,000 token（MAX_MCP_OUTPUT_TOKENS），超限结果会落盘到 ~/.claude/projects 下、在对话中替换为文件路径引用；单个 HTTP/SSE 响应超过 16 MiB 则直接失败。",
+            "出于防泄漏设计，远程服务器 url 与 headers 里的 ANTHROPIC_API_KEY、AWS_BEARER_TOKEN_BEDROCK 等凭据变量一律按空值处理，要传自有凭据必须先复制成自定义变量名再引用。",
+            "MCP 服务器属于第三方软件：凡能抓取外部内容的服务器都可能引入提示注入风险，官方指引是接入前先确认信任。",
+            "无头模式与 Agent SDK 运行打不开 /mcp 面板，所有需要 OAuth 的服务器都得先在交互会话里登录一次；运行中令牌被拒也只会让该服务器的工具保持不可用。"
+          ]
         },
         "Amazon Bedrock": {
-          "note": "受支持的推理提供方，按 token 计入你的 AWS 账号；遥测与错误上报默认关闭，建议用 ANTHROPIC_DEFAULT_* 环境变量锁定模型版本。"
+          "note": "受支持的推理提供方，按 token 计入你的 AWS 账号；遥测与错误上报默认关闭，建议用 ANTHROPIC_DEFAULT_* 环境变量锁定模型版本。只要 AWS 侧的模型访问与 IAM 权限就绪，登录向导就能把 Claude Code 这侧一次性配置进设置文件。",
+          "setup": [
+            "先做 AWS 侧准备：打开 Amazon Bedrock 控制台的 Model catalog，逐个选择要用的 Anthropic 模型并提交用例表单——提交后立即开通——并确认身份具备 bedrock:InvokeModel、bedrock:InvokeModelWithResponseStream、bedrock:ListInferenceProfiles 与 bedrock:GetInferenceProfile（AWS Organizations 可由管理账号经 PutUseCaseForModelAccess API 一次提交）。",
+            "交互式路径：运行 claude，在登录提示中选择 3rd-party platform → Amazon Bedrock（已登录则运行 /setup-bedrock）；向导接受 ~/.aws 下的 profile、Amazon Bedrock API key、访问密钥或环境中的现有凭据，校验账号可调用哪些 Claude 模型后，把全部结果写入 ~/.claude/settings.json 的 env 块（设置了 $CLAUDE_CONFIG_DIR 时写入其下的 settings.json）。",
+            "面向 CI 或批量部署的脚本化路径：导出 CLAUDE_CODE_USE_BEDROCK=1，当当前 AWS profile 未带区域时再导出 AWS_REGION；凭据走 AWS SDK 默认链——aws configure、aws sso login 配合 AWS_PROFILE、AWS CLI 2.32.0 以上的 aws login，或用 AWS_BEARER_TOKEN_BEDROCK 以纯 Bedrock bearer key 认证。",
+            "团队推广前把每个别名钉死到具体模型 ID：设置 ANTHROPIC_DEFAULT_OPUS_MODEL、ANTHROPIC_DEFAULT_SONNET_MODEL 与 ANTHROPIC_DEFAULT_HAIKU_MODEL，取跨区域推理配置 ID（如 us.anthropic.claude-opus-4-8，GovCloud 区域改用 us-gov. 前缀）；若只想调前缀而不锁版本，改设 ANTHROPIC_BEDROCK_REGION_PREFIX。",
+            "用 ANTHROPIC_MODEL 显式决定主模型（这里也可以填 application inference profile 的 ARN）——什么都不钉时会按默认的 Opus 档位运行、每个请求都按更高的 Opus 价计费；可选再设 ENABLE_PROMPT_CACHING_1H=1 启用 1 小时缓存 TTL。",
+            "用 /status 核对解析出的区域及其来源，随时可重跑 /setup-bedrock 修改凭据、区域或模型锁定；会话启动时还会自动做模型可用性检查，确认账号能调用所配置的模型。"
+          ],
+          "limitations": [
+            "不加锁时，别名解析到 Claude Code 内置的 Bedrock 默认模型，其版本可能滞后于最新发布、甚至未在你的账号开通；启动检查此时会静默回退到其他模型，而不是明确报错。",
+            "Bedrock 上没有 WebSearch 工具，/logout 也不存在——认证由 AWS 凭据链负责，而非 Claude 登录。",
+            "遥测、错误上报与 /feedback 在该提供方默认全部关闭，全机群的监控只能依赖你自己的 OpenTelemetry 部署。",
+            "费用由你的 AWS 账单按 token 结算、没有订阅上限；prompt caching 并非在所有 Bedrock 区域可用，官方还建议为 Claude Code 单开一个 AWS 账号，以分离成本与访问控制。"
+          ]
         },
         "Google Cloud's Agent Platform": {
-          "note": "原名 Vertex AI；走 GCP 计费并以 GCP 凭据认证，也是企业版 Desktop 部署开箱即用的唯一第三方提供方。"
+          "note": "原名 Vertex AI；走 GCP 计费并以 GCP 凭据认证，也是企业版 Desktop 部署开箱即用的唯一第三方提供方。流程是先启用 API、在 Model Garden 申请模型访问，再由 /setup-vertex 向导或几个环境变量完成 Claude Code 侧配置。",
+          "setup": [
+            "先在 GCP 项目里执行 gcloud config set project YOUR-PROJECT-ID 与 gcloud services enable aiplatform.googleapis.com，然后到 Agent Platform 的 Model Garden 搜索 Claude 模型并提交访问申请——批准可能需要 24-48 小时。",
+            "交互式路径：运行 claude，在登录提示中选择 3rd-party platform → Google Vertex AI（登录界面仍以这一旧称指代 Agent Platform），已登录则运行 /setup-vertex；向导接受 gcloud 的 Application Default Credentials、服务账号密钥文件或环境中现有凭据，并把项目、区域与模型锁定写入 ~/.claude/settings.json 的 env 块。",
+            "面向 CI 或脚本化部署的手工路径：导出 CLAUDE_CODE_USE_VERTEX=1、CLOUD_ML_REGION（global、eu 或 us 这类多区域，或 us-east5 等具体区域）与 ANTHROPIC_VERTEX_PROJECT_ID——请求始终发往后一个变量指定的项目，其他项目类环境变量不生效。",
+            "认证沿用标准 Application Default Credentials 链：gcloud auth application-default login、服务账号密钥，或使用 X.509 证书的 Workload Identity Federation 并把 GOOGLE_APPLICATION_CREDENTIALS 指向凭据配置文件。",
+            "长期运行的机群应在 ~/.claude/settings.json 里配置 gcpAuthRefresh（例如填 gcloud auth application-default login），让过期凭据在重试前自动刷新；同时用 ANTHROPIC_DEFAULT_* 锁定模型，并对不接受 global 端点的模型逐一设置对应的 VERTEX_REGION_CLAUDE_* 变量指定区域。",
+            "最后用 /status 与启动时的模型可用性检查核对配置，随时重跑 /setup-vertex 修改凭据、项目、区域或模型锁定；prompt caching 默认自动开启，可用 DISABLE_PROMPT_CACHING=1 关闭。"
+          ],
+          "limitations": [
+            "模型可用性因端点类型而异——global、多区域与各具体区域支持的 Claude 模型清单不同——所选端点可能没有默认模型，只能换区域或换模型。",
+            "模型访问不是即时开通：新项目在 Model Garden 的申请通常要等 24-48 小时批准，期间所有调用都会失败。",
+            "遥测、错误上报与反馈默认关闭，/logout 因认证由 GCP 凭据负责而不可用；提升配额需要联系 Google Cloud 支持，而不是改某个设置。",
+            "Google 托管的 Agent Platform 与 Anthropic 托管的 Claude Models on Google Cloud 是两条不同路径，各有独立配置文档——照错指南走会让凭据步骤完全对不上。"
+          ]
         },
         "Sublime Text": {
-          "note": "没有第一方扩展：官方平台列表中的 IDE 界面只有 VS Code 与 JetBrains，Sublime 用户需在编辑器内置终端里运行 CLI。"
+          "note": "仍然没有第一方插件：官方平台文档列出的界面只有 CLI、Desktop、VS Code、JetBrains、网页与移动端，而 Anthropic 对无扩展编辑器的指引就是安装 CLI、在终端里运行 claude。Sublime Text 自身不带集成终端，请在系统终端（或社区的终端类插件）中运行——能用上完整 CLI，但没有原生 diff 视图、计划审阅面板与选区共享。"
         }
       },
       "faq": [
@@ -489,7 +762,17 @@
     { "title": "Feature availability by plan and provider - Claude Code Docs", "url": "https://code.claude.com/docs/en/feature-availability", "accessedAt": "2026-12-05" },
     { "title": "Data usage and retention - Claude Code Docs", "url": "https://code.claude.com/docs/en/data-usage", "accessedAt": "2026-12-05" },
     { "title": "Claude Code by Anthropic | AI coding agent and assistant (product page)", "url": "https://www.anthropic.com/claude-code", "accessedAt": "2026-12-05" },
-    { "title": "anthropics/claude-code repository (GitHub)", "url": "https://github.com/anthropics/claude-code", "accessedAt": "2026-12-05" }
+    { "title": "anthropics/claude-code repository (GitHub)", "url": "https://github.com/anthropics/claude-code", "accessedAt": "2026-12-05" },
+    { "title": "Use Claude Code in VS Code - Claude Code Docs", "url": "https://code.claude.com/docs/en/vs-code", "accessedAt": "2026-12-06" },
+    { "title": "JetBrains IDEs - Claude Code Docs", "url": "https://code.claude.com/docs/en/jetbrains", "accessedAt": "2026-12-06" },
+    { "title": "Claude Code GitHub Actions - Claude Code Docs", "url": "https://code.claude.com/docs/en/github-actions", "accessedAt": "2026-12-06" },
+    { "title": "Claude Code GitLab CI/CD - Claude Code Docs", "url": "https://code.claude.com/docs/en/gitlab-ci-cd", "accessedAt": "2026-12-06" },
+    { "title": "Connect Claude Code to tools via MCP - Claude Code Docs", "url": "https://code.claude.com/docs/en/mcp", "accessedAt": "2026-12-06" },
+    { "title": "Claude Code on Amazon Bedrock - Claude Code Docs", "url": "https://code.claude.com/docs/en/amazon-bedrock", "accessedAt": "2026-12-06" },
+    { "title": "Claude Code on Google Cloud's Agent Platform - Claude Code Docs", "url": "https://code.claude.com/docs/en/google-vertex-ai", "accessedAt": "2026-12-06" },
+    { "title": "Set up Claude Tag - Claude Docs", "url": "https://claude.com/docs/claude-tag/admins/setup-overview", "accessedAt": "2026-12-06" },
+    { "title": "Work with Claude Tag - Claude Docs", "url": "https://claude.com/docs/claude-tag/overview", "accessedAt": "2026-12-06" },
+    { "title": "Claude Code in Slack - Claude Code Docs", "url": "https://code.claude.com/docs/en/slack", "accessedAt": "2026-12-06" }
   ],
   "provenance": {
     "draftedBy": "claude-opus-5-5",
@@ -498,6 +781,6 @@
   },
   "review": {
     "reviewStatus": "draft",
-    "reviewNote": "Claims NOT verified from a primary source, for the reviewer: (1) The February 2025 research-preview launch is not stated anywhere in this record and launchedAt is set to the verified GA date (2025-05, v1.0.0 per the official changelog) - the original Feb 2025 announcement (anthropic.com/news/claude-code) returned 404 when fetched, and the research-preview date appears only in secondary sources from search results, so no February claim was made. (2) Absolute usage numbers for the 5-hour/weekly plan windows are deliberately not quoted - claude.com/pricing publishes only relative multipliers (5x/10x Pro); confirm no numeric limits were needed. (3) Max and Ultra priceAnnual are null because the pricing page's billing-cycle row shows 'Monthly' for both; if annual billing now exists, the record understates options. (4) Enterprise priceMonthly is null with priceAnnual 20 taken verbatim from the pricing page card 'US$20/seat/month + tax, billed annually, 20 seat minimum' - tax and usage-at-API-rates on top are excluded from the number. (5) 'Native Windows is the least mature surface' and every rating score are editorial judgements, not vendor facts; the macOS-only computer-use statement is drawn from the platforms doc table (CLI row) and needs confirmation that Desktop is or is not macOS-gated. (6) Haiku 5.5 price ranges compress a two-tier price list (<=100K vs >100K prompt size) into one spec value - check against the platform pricing page if the record is repurposed. (7) The 'An update on recent Claude Code quality reports' postmortem (anthropic.com/research/april-23-postmortem; year not verified) appeared in search results only, was not fetched, and is cited nowhere in this record."
+    "reviewNote": "Claims NOT verified from a primary source, for the reviewer: (1) The February 2025 research-preview launch is not stated anywhere in this record and launchedAt is set to the verified GA date (2025-05, v1.0.0 per the official changelog) - the original Feb 2025 announcement (anthropic.com/news/claude-code) returned 404 when fetched, and the research-preview date appears only in secondary sources from search results, so no February claim was made. (2) Absolute usage numbers for the 5-hour/weekly plan windows are deliberately not quoted - claude.com/pricing publishes only relative multipliers (5x/10x Pro); confirm no numeric limits were needed. (3) Max and Ultra priceAnnual are null because the pricing page's billing-cycle row shows 'Monthly' for both; if annual billing now exists, the record understates options. (4) Enterprise priceMonthly is null with priceAnnual 20 taken verbatim from the pricing page card 'US$20/seat/month + tax, billed annually, 20 seat minimum' - tax and usage-at-API-rates on top are excluded from the number. (5) 'Native Windows is the least mature surface' and every rating score are editorial judgements, not vendor facts; the macOS-only computer-use statement is drawn from the platforms doc table (CLI row) and needs confirmation that Desktop is or is not macOS-gated. (6) Haiku 5.5 price ranges compress a two-tier price list (<=100K vs >100K prompt size) into one spec value - check against the platform pricing page if the record is repurposed. (7) The 'An update on recent Claude Code quality reports' postmortem (anthropic.com/research/april-23-postmortem; year not verified) appeared in search results only, was not fetched, and is cited nowhere in this record. Integration setup pass (2026-12-06): setup steps and limitations for VS Code, JetBrains IDEs, GitHub, GitLab, Slack, MCP servers, Amazon Bedrock and Google Cloud's Agent Platform were written from code.claude.com/docs/en/{vs-code, jetbrains, github-actions, gitlab-ci-cd, mcp, amazon-bedrock, google-vertex-ai, slack} and claude.com/docs/claude-tag (overview + admins/setup-overview), all fetched today and added to sources[]; the Bedrock/Agent-Platform telemetry-off claim was re-confirmed against docs/en/data-usage. Sublime Text deliberately left WITHOUT setup: status none is still correct per docs/en/platforms (only CLI, Desktop, VS Code, JetBrains, web, mobile are surfaces), so its entry gets no page; its note was corrected because Sublime Text has no built-in terminal to run the CLI in. No pricing, specs, features, faq, rating or provenance fields were touched."
   }
 }
