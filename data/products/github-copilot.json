@@ -185,15 +185,178 @@
   ],
 
   "integrations": [
-    { "name": "Visual Studio Code", "kind": "IDE", "status": "native", "note": "The richest surface: completions, chat, edit mode, agent mode, checkpoints, MCP, prompt files, workspace indexing and Copilot code review, per GitHub's feature matrix.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix" },
-    { "name": "Visual Studio", "kind": "IDE", "status": "native", "note": "Full chat, agent mode, MCP and Copilot code review; the .NET Upgrade Agent ships here, though edit mode is not available in Visual Studio per the feature matrix.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix" },
-    { "name": "JetBrains IDEs", "kind": "IDE", "status": "native", "note": "Chat, agent mode, code review and MCP are supported across the JetBrains family (IntelliJ, PyCharm, WebStorm and siblings); agent skills and custom instructions are still marked under preview.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix" },
-    { "name": "Neovim / Vim", "kind": "IDE", "status": "native", "note": "Supported for code completion only: the official feature matrix shows no chat, agent mode, MCP or code review in Neovim. First-party plugin, not a community fork.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix" },
-    { "name": "Xcode", "kind": "IDE", "status": "native", "note": "Completions, chat, agent mode and Copilot code review are available in Xcode, but the code-referencing filter and workspace indexing are not, per the feature matrix.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix" },
-    { "name": "Eclipse", "kind": "IDE", "status": "native", "note": "Chat, agent mode, MCP and vision are supported in Eclipse; Copilot code review and checkpoints are not, and next-edit suggestions are still marked under preview.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix" },
-    { "name": "github.com and GitHub Mobile", "kind": "Source hosting", "status": "native", "note": "Chat about repositories, issues and pull requests on the web and mobile; the cloud agent takes assigned issues and returns pull requests. GitHub Desktop adds commit-message help.", "docsUrl": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot" },
-    { "name": "GitHub Actions", "kind": "CI", "status": "native", "note": "Copilot's agentic workflows run on the GitHub platform: agents can be triggered by events or schedules, and a dedicated 'Copilot CLI in Actions' capability automates CI work from within workflows.", "docsUrl": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents" },
-    { "name": "GitHub Enterprise Server", "kind": "Self-hosted Git", "status": "none", "note": "GitHub states plainly that Copilot is not currently available for GitHub Enterprise Server; self-hosted GitHub shops cannot buy their way to a datacenter deployment today." }
+    {
+      "name": "Visual Studio Code",
+      "kind": "IDE",
+      "status": "native",
+      "note": "The richest surface: completions, chat, edit mode, agent mode, checkpoints, MCP, prompt files, workspace indexing and Copilot code review, per GitHub's feature matrix.",
+      "setup": [
+        "Current VS Code builds bundle the Copilot experience: start from the title bar Sign In button, the Accounts menu entry Sign in to use GitHub Copilot, the Copilot icon in the Status Bar, or the Command Palette command Chat: Use AI Features with Copilot for free — GitHub states the required extensions install automatically on first sign-in.",
+        "If VS Code prompts you to trust the workspace, trust your project folder: Restricted Mode blocks Copilot setup and prevents agent mode from running tools or editing files.",
+        "Pick the sign-in method in the dialog — GitHub, Google, Apple, or Continue with GHE.com; enterprise-managed accounts must enter their GHE.com instance name or HTTPS URL and sign in with the account that holds the Copilot seat.",
+        "On Copilot Free the code-referencing filter and product-improvement data sharing are enabled by default; review them in the Copilot settings, and watch the Status Bar Copilot dashboard for the share of your monthly AI-credit allowance already spent.",
+        "Toggle features locally: the arrow beside the title-bar chat icon offers Configure Inline Suggestions (Enable/Disable Completions), Settings under Extensions then Copilot exposes the Inline Suggest: Enable checkbox, and per-language control lives in the github.copilot.enable map edited in settings.json.",
+        "Turn next edit suggestions on with the github.copilot.nextEditSuggestions.enabled setting — but on Business or Enterprise it only takes effect once an administrator enables the Editor preview features policy for your organization or enterprise."
+      ],
+      "limitations": [
+        "Even on this most complete surface, BYOK and vision support are still marked preview in GitHub's feature matrix.",
+        "When Copilot enterprise-managed settings apply, the Anthropic Claude and OpenAI Codex harnesses are disabled by default even if you supply separate provider credentials, unless an administrator explicitly permits them.",
+        "If your GitHub account has no Copilot plan, signing in enrolls an eligible account in Copilot Free, with its capped completions — the status bar looks active even though platform features like Copilot in the cloud are absent.",
+        "There is no per-user override of org policy: if an administrator sets chat.disableAIFeatures or restricts Copilot for your account, VS Code shows no chat and no inline suggestions regardless of local settings."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix"
+    },
+    {
+      "name": "Visual Studio",
+      "kind": "IDE",
+      "status": "native",
+      "note": "Full chat, agent mode, MCP and Copilot code review; the .NET Upgrade Agent ships here, though edit mode is not available in Visual Studio per the feature matrix.",
+      "setup": [
+        "Check the version floor: GitHub's instructions are for Visual Studio 2022 for Windows 17.8 or later, and from version 17.10 the unified GitHub Copilot plus Copilot Chat component ships as a built-in default, so current installs need no separate download.",
+        "On a 17.10-or-newer installation where Copilot was unchecked, launch the Visual Studio Installer, click Modify, keep any workload (for example .NET desktop development), tick GitHub Copilot under Optional components, then click Modify again to install it.",
+        "Sign in to Visual Studio with the GitHub account that carries the Copilot plan: the Copilot status icon in the upper-right corner reports active, inactive, unavailable or not installed, and its dropdown offers Sign in to use Copilot when no account is present.",
+        "If you added several GitHub accounts, make the account with the subscription the active one — Copilot state follows the currently active account — and use Refresh your GitHub credentials from the status dropdown when the stored credential has gone stale.",
+        "Adjust behaviour under Tools then Options: GitHub > Copilot covers completions settings, and Environment > Keyboard is where Copilot commands get rebound.",
+        "Business and Enterprise users: your seat and editor policies come centrally from the organization; if the Copilot status indicates it is disabled by your administrator, no individual setting inside Visual Studio can re-enable it."
+      ],
+      "limitations": [
+        "Edit mode is marked not supported in Visual Studio across the versions GitHub lists — chat and agent mode are the interactive surfaces here.",
+        "Features are version-gated hard: agent skills, custom agents and workspace indexing appear only in the latest Visual Studio release line (18.6.0 in GitHub's matrix), not in 17.14.0.",
+        "The documented path is Windows-only — GitHub's install page targets Visual Studio 2022 for Windows and names no other Visual Studio product.",
+        "Microsoft paused Copilot Pro trials on April 20, 2026, so trial users must move to Copilot Free or a paid plan, and Copilot Chat support routes to GitHub's support channel rather than Microsoft's."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix"
+    },
+    {
+      "name": "JetBrains IDEs",
+      "kind": "IDE",
+      "status": "native",
+      "note": "Chat, agent mode, code review and MCP are supported across the JetBrains family (IntelliJ, PyCharm, WebStorm and siblings); agent skills and custom instructions are still marked under preview.",
+      "setup": [
+        "Confirm your IDE is on GitHub's compatible list — IntelliJ IDEA (Ultimate, Community, Educational), PyCharm, WebStorm, Rider, GoLand, PhpStorm, RubyMine, RustRover, CLion, DataGrip, DataSpell, Android Studio, MPS and others — and check the plugin's version-compatibility table on its JetBrains Marketplace listing (plugin 17718).",
+        "In the IDE's Plugins settings, search the Marketplace tab for the GitHub Copilot plugin, click Install, then click Restart IDE when prompted.",
+        "After the restart open the Tools menu, click GitHub Copilot, then Login to GitHub — the IDE shows a device code and Copy and Open launches the browser activation window.",
+        "Paste the device code in the browser, click Continue, approve the permission request by clicking Authorize GitHub Copilot Plugin, and click OK when the IDE confirms.",
+        "On Business or Enterprise, the GitHub account you authorize must belong to the organization holding your Copilot seat — you cannot activate paid features locally — and GHE.com-managed accounts need GitHub's documented authentication settings applied before sign-in.",
+        "Optionally gate languages from the config rather than the UI: edit the languageAllowList entries (true/false with wildcard support) in the per-product github-copilot.xml file, for example ~/Library/Application Support/JetBrains/IdeaIC2021.1/options/github-copilot.xml on macOS."
+      ],
+      "limitations": [
+        "Seven headline capabilities are still preview in GitHub's matrix for JetBrains: next edit suggestions, prompt files, vision, agent skills, custom agents, custom instructions and BYOK.",
+        "Checkpoints and workspace indexing only exist in recent plugin releases — GitHub's per-version table shows both absent through plugin 1.5.54.",
+        "GitHub, not JetBrains, is the licensor of this plugin: the applicable terms are the GitHub Terms for Additional Products and Features, and JetBrains disclaims responsibility for the plugin.",
+        "The .NET Upgrade Agent is Visual Studio-exclusive — the JetBrains column in the feature matrix does not offer it."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix"
+    },
+    {
+      "name": "Neovim / Vim",
+      "kind": "IDE",
+      "status": "native",
+      "note": "Supported for code completion only: the official feature matrix shows no chat, agent mode, MCP or code review in Neovim. First-party plugin, not a community fork.",
+      "setup": [
+        "Meet the runtime floors GitHub names: Vim 9.0.0185 or Neovim 0.6 (or newer) plus Node.js 18 or above installed on the machine.",
+        "GitHub recommends the built-in package manager: for Neovim on macOS or Linux run git clone https://github.com/github/copilot.vim into ~/.config/nvim/pack/github/start/copilot.vim — Windows clones into %USERPROFILE%/AppData/Local/nvim/pack/github/start/copilot.vim from Git Bash, and Vim uses the matching ~/.vim/pack path.",
+        "Open Vim or Neovim and run :Copilot setup — the plugin shows a device code and drives the GitHub browser authorization; approve it with the account that carries your Copilot plan.",
+        "Activate suggestions with :Copilot enable (or set the equivalent in your init configuration), then type in a supported file to see grayed-out completions.",
+        "Verify against GitHub's IDE quickstart walkthrough: type a function header such as calculateDaysBetweenDates in a JavaScript file and press Tab to accept the suggested function body."
+      ],
+      "limitations": [
+        "Completion only: GitHub's feature matrix marks chat, agent mode, MCP, checkpoints, custom instructions and Copilot code review as not supported in Neovim, so agentic work has to happen on another surface.",
+        "There is no workspace indexing and no code referencing here either — suggestions draw on the local buffer context rather than a repository-wide index.",
+        "The plugin shells out to a Node.js runtime, so a locked-down machine without Node 18 cannot run it even with a valid Copilot plan.",
+        "Next edit suggestions are unsupported here too: the matrix shows code completion as the single enabled feature in Neovim, so unlike VS Code there is no edit-prediction layer to turn on even after :Copilot enable."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix"
+    },
+    {
+      "name": "Xcode",
+      "kind": "IDE",
+      "status": "native",
+      "note": "Completions, chat, agent mode and Copilot code review are available in Xcode, but the code-referencing filter and workspace indexing are not, per the feature matrix.",
+      "setup": [
+        "Check the floors GitHub lists for Copilot in Xcode: Xcode version 8.0 or above and macOS Monterey (12.0) or above installed.",
+        "Download the latest GitHubCopilotForXcode release from the github/CopilotForXcode repository and install it; a background item is registered so the helper app can start itself when Xcode starts.",
+        "Open the GitHub Copilot for Xcode application from the Applications folder and step through its on-screen setup instructions.",
+        "Grant the two required permissions: accept the Accessibility prompt on first start, then in the app click Extension Permission, enable GitHub Copilot, click Done, and restart Xcode — a GitHub Copilot item then appears in the Editor menu.",
+        "In the same app, click Login to GitHub and follow the browser prompts to authorize the extension; accounts on GHE.com must apply GitHub's documented GHE.com settings before signing in."
+      ],
+      "limitations": [
+        "This is a companion app, not an editor plugin: if GitHub Copilot for Xcode is not running or its macOS permissions lapse, completions stop in Xcode with nothing built into the IDE to fall back on.",
+        "Code referencing filters and workspace indexing are not supported in Xcode per the feature matrix, so suggestions never draw on a repository-wide index.",
+        "Custom instructions, BYOK, next edit suggestions, prompt files, vision and custom agents remain preview-marked for Xcode, and checkpoints plus Copilot code review only appear in recent releases (0.44.0 and above in GitHub's version table).",
+        "Edit mode is not available in Xcode — the chat panel and agent mode carry that workflow instead."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix"
+    },
+    {
+      "name": "Eclipse",
+      "kind": "IDE",
+      "status": "native",
+      "note": "Chat, agent mode, MCP and vision are supported in Eclipse; Copilot code review and checkpoints are not, and next-edit suggestions are still marked under preview.",
+      "setup": [
+        "Run Eclipse 2024-03 or newer — GitHub's install page names that release as the compatibility floor for the Copilot extension.",
+        "Install GitHub Copilot from the Eclipse Marketplace, or add it directly through the Eclipse update site using the Install New Software flow documented in the Eclipse help.",
+        "Restart Eclipse to apply the extension.",
+        "In the bottom-right corner of the workbench click Copilot, then click Sign In to GitHub; in the dialog choose Copy Code and Open so the device code is copied and the browser activation window launches.",
+        "Paste the device code in the browser, click Continue, click Authorize GitHub Copilot Plugin when GitHub asks for permissions, and click OK on the confirmation Eclipse shows."
+      ],
+      "limitations": [
+        "Copilot code review and checkpoints are unavailable in Eclipse, and edit mode, prompt files and the .NET and Java Upgrade Agents are likewise not offered there.",
+        "Next edit suggestions, custom instructions and BYOK are preview-marked in GitHub's matrix, so behaviour on this surface can still change between plugin releases.",
+        "Some capabilities arrive late on Eclipse specifically: custom agents only show as supported from plugin 0.13.0 in the version table, so installs that skipped marketplace updates will not see them.",
+        "Seats and editor policies for Business or Enterprise are administered centrally on GitHub rather than inside Eclipse — a feature switched off org-wide simply does not appear in the plugin."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix"
+    },
+    {
+      "name": "github.com and GitHub Mobile",
+      "kind": "Source hosting",
+      "status": "native",
+      "note": "Chat about repositories, issues and pull requests on the web and mobile; the cloud agent takes assigned issues and returns pull requests. GitHub Desktop adds commit-message help.",
+      "setup": [
+        "Nothing installs here: individuals go to github.com/copilot — eligible accounts without a plan start on Copilot Free, and Pro, Pro+ or Max are subscribed from the same flow; confirm what your account can actually use at github.com/settings/copilot/features.",
+        "On Business or Enterprise an organization owner must subscribe the organization, set the Copilot policies and grant you a seat first; members then open github.com/settings/copilot and request access under 'Get Copilot from an organization' — you cannot enable the platform features yourself.",
+        "Start a web session from github.com/copilot, use the Chat session scope picker under Work in a repository to point Copilot at a specific repository, and type @ in the prompt box to attach a particular file, issue or pull request as context.",
+        "To use the cloud agent, ask for a change in a repository where you have write access: Copilot works the task in the background, shows each step in the session log, and then presents Changes and Create pull request — review the diff before opening it.",
+        "In GitHub Mobile, tap the Copilot icon in the bottom-right corner and use the Ask Copilot box; on a pull request, selecting affected lines in Files changed and leaving an @copilot review comment then submitting the review starts a session that makes the requested change.",
+        "Continue sessions across the two surfaces from the mobile session list, and set personal instructions in any Copilot Chat conversation via your profile picture menu to apply preferences on both."
+      ],
+      "limitations": [
+        "Copilot Free users keep chat on github.com and GitHub Mobile only — the cloud agent that turns requests into pull requests is not included on the free plan, per GitHub's plan comparison.",
+        "The Copilot icon is not shown on every page in GitHub Mobile; GitHub's own guidance is to navigate to a different page and look for it there.",
+        "Pro, Pro+ or Max purchased through iOS or Android in-app purchase cannot buy additional AI credits in the app store — overage bills your GitHub payment method, and consolidating billing means cancelling on the store and re-subscribing on GitHub.com.",
+        "On Business, switching the AI model in web chat requires the organization to grant members that permission — it is an admin policy, not a setting you can change in the chat panel, and reviewers on Copilot Free or without a license cannot request IDE-side reviews even when org-paid reviews are enabled."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot"
+    },
+    {
+      "name": "GitHub Actions",
+      "kind": "CI",
+      "status": "native",
+      "note": "Copilot's agentic workflows run on the GitHub platform: agents can be triggered by events or schedules, and a dedicated 'Copilot CLI in Actions' capability automates CI work from within workflows.",
+      "setup": [
+        "Install the agentic-workflow tooling first: authenticate the GitHub CLI v2.0.0 or later with gh auth login --scopes repo,workflow, then run gh extension install github/gh-aw — on gh 2.90.0 or later any gh aw command prompts to install the extension automatically.",
+        "Author a workflow as a markdown file in .github/workflows/ whose YAML frontmatter sets on, permissions, safe-outputs and engine (copilot is the default; claude, codex and gemini also work), compile it with gh aw compile, and commit both the markdown and the generated .lock.yml.",
+        "To bill Copilot usage to your organization instead of a personal seat, put copilot-requests: write in the frontmatter permissions block so the run authenticates with the short-lived GITHUB_TOKEN; COPILOT_GITHUB_TOKEN is ignored for those requests.",
+        "The organization owner must enable Copilot CLI and 'Allow use of Copilot CLI billed to the organization' under the organization's Copilot then Policies settings — without that policy an org-token workflow fails when it sends Copilot requests, and no individual can turn it on.",
+        "For personal repositories or third-party engines, store a fine-grained personal access token in the COPILOT_GITHUB_TOKEN repository secret instead — or run gh aw add-wizard githubnext/agentics/daily-repo-status, which checks prerequisites, prompts for the right secret per engine, generates the workflow and opens the setup pull request.",
+        "If you invoke the CLI directly in a step rather than using agentic workflows, install it with npm install -g @github/copilot and pass GITHUB_TOKEN in the environment, pre-approving every tool with --allow-tool because non-interactive runs deny anything not approved up front."
+      ],
+      "limitations": [
+        "GitHub steers you away from raw CLI steps: direct invocation gives Copilot broad access to the runner environment, and workflows triggered by pull requests from forks are flagged as particularly at risk of prompt injection.",
+        "GITHUB_TOKEN billing to an organization only works for repositories owned by an organization with a Copilot plan and the billing policy enabled; otherwise the run must fall back to a personal token secret.",
+        "When usage is billed to the organization, individual Copilot budgets are not consulted at all — spend control moves to organization budgets and cost centers that admins must configure separately.",
+        "The markdown-plus-lockfile model means editing the .md without rerunning gh aw compile leaves the workflow stale, and imported workflows carry a source pin that you must review before they execute against your tokens."
+      ],
+      "docsUrl": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents"
+    },
+    {
+      "name": "GitHub Enterprise Server",
+      "kind": "Self-hosted Git",
+      "status": "none",
+      "note": "Still a hard no as of GitHub's plans page today, which states plainly: Copilot is not currently available for GitHub Enterprise Server. There is no datacenter deployment to buy, and GHES itself ships none of the platform features — no Copilot chat in the GHES web UI, no cloud agents, no Copilot code review. A GHES shop wanting the full experience should expect GitHub Enterprise Cloud, or GHE.com, GitHub's managed enterprise cloud, which is supported even though managed GHE.com accounts need the documented per-IDE authentication settings before Copilot will sign in.",
+      "docsUrl": "https://docs.github.com/en/copilot/get-started/plans"
+    }
   ],
 
   "faq": [
@@ -384,31 +547,140 @@
       },
       "integrations": {
         "Visual Studio Code": {
-          "note": "功能最全的界面：按 GitHub 的功能矩阵，补全、聊天、编辑模式、智能体模式、检查点、MCP、提示词文件、工作区索引与 Copilot 代码评审均可用。"
+          "note": "功能最全的界面：按 GitHub 的功能矩阵，补全、聊天、编辑模式、智能体模式、检查点、MCP、提示词文件、工作区索引与 Copilot 代码评审均可用。",
+          "setup": [
+            "新版 VS Code 已内置 Copilot 体验：从标题栏的 Sign In、活动栏账户菜单里的 Sign in to use GitHub Copilot、状态栏的 Copilot 图标，或命令面板命令 Chat: Use AI Features with Copilot for free 进入；GitHub 说明首次登录时所需扩展会自动安装。",
+            "如果 VS Code 提示你信任工作区，请信任项目文件夹：受限模式会阻止 Copilot 完成配置，也会阻止智能体模式运行工具或修改文件。",
+            "在登录对话框中选择登录方式——GitHub、Google、Apple 或 Continue with GHE.com；受企业管理的账户要填写 GHE.com 实例名或 HTTPS 地址，并用持有 Copilot 席位的账户登录。",
+            "Copilot Free 下，公开代码引用过滤器与产品改进数据共享默认开启；先在 Copilot 设置里检查这两项，再通过状态栏的 Copilot 面板查看当月 AI 积分额度已用比例。",
+            "本地功能开关：标题栏聊天图标旁的箭头里有 Configure Inline Suggestions（启用/禁用补全）；设置面板 Extensions 下的 Copilot 分组提供 Inline Suggest: Enable 复选框；按语言开关则写在 settings.json 的 github.copilot.enable 映射里。",
+            "后续编辑建议用 github.copilot.nextEditSuggestions.enabled 打开——但在 Business 或 Enterprise 下，必须先由管理员为你的组织或企业启用 Editor preview features 策略才会生效。"
+          ],
+          "limitations": [
+            "即便这是最完整的 Copilot 界面，BYOK 与视觉能力在 GitHub 功能矩阵中仍标注为预览。",
+            "当 Copilot 企业管理设置生效时，Anthropic Claude 与 OpenAI Codex harness 默认被禁用，即使自备供应商凭据，也需管理员明确放行。",
+            "GitHub 账户没有 Copilot 套餐时，登录会把符合条件的账户注册进 Copilot Free，补全受月配额约束——状态栏看着是激活的，但云端 Copilot 等平台功能并不存在。",
+            "组织策略对个人是不可绕过的：管理员一旦设置 chat.disableAIFeatures 或限制你的 Copilot 访问，VS Code 既无聊天也无行内补全，本地设置无从改变。"
+          ]
         },
         "Visual Studio": {
-          "note": "完整的聊天、智能体模式、MCP 与 Copilot 代码评审；.NET Upgrade Agent 在此提供，但按功能矩阵，Visual Studio 中没有编辑模式。"
+          "note": "完整的聊天、智能体模式、MCP 与 Copilot 代码评审；.NET Upgrade Agent 在此提供，但按功能矩阵，Visual Studio 中没有编辑模式。",
+          "setup": [
+            "先核对版本底线：GitHub 的说明面向 Visual Studio 2022 for Windows 17.8 或更高；从 17.10 起，Copilot 与 Copilot Chat 的合并组件作为内置项默认提供，新装环境无需另行下载。",
+            "若 17.10 及以上的安装当初取消过勾选：打开 Visual Studio Installer，点击 Modify，保留任意工作负载（例如 .NET 桌面开发），在 Optional components 中勾选 GitHub Copilot，再次点击 Modify 完成安装。",
+            "用持有 Copilot 套餐的 GitHub 账户登录 Visual Studio：右上角的 Copilot 状态图标会显示 active、inactive、unavailable 或 not installed，缺账户时其下拉菜单提供 Sign in to use Copilot。",
+            "添加了多个 GitHub 账户时，要把带订阅的那个设为活动账户——Copilot 状态跟随当前活动账户；凭据过期时可在状态下拉菜单选择 Refresh your GitHub credentials。",
+            "在 Tools 然后 Options 中调整行为：GitHub > Copilot 管理补全相关设置，Environment > Keyboard 用于重新绑定 Copilot 命令的快捷键。",
+            "Business 与 Enterprise 用户：席位与编辑器策略由组织集中下发；若 Copilot 状态显示被管理员禁用，Visual Studio 内的任何个人设置都无法重新启用它。"
+          ],
+          "limitations": [
+            "按 GitHub 列出的各版本，编辑模式（Edit mode）在 Visual Studio 中均不受支持，这里的交互主力是聊天与智能体模式。",
+            "能力受版本硬性门槛限制：agent skills、custom agents 与工作区索引只在功能矩阵中最新的 Visual Studio 发布线（18.6.0）可用，17.14.0 没有。",
+            "文档路径仅限 Windows——GitHub 的安装页只面向 Visual Studio 2022 for Windows，未提及任何其他 Visual Studio 产品线。",
+            "微软自 2026 年 4 月 20 日起暂停 Copilot Pro 试用：试用用户需改用 Copilot Free 或付费套餐，且 Copilot Chat 的支持入口指向 GitHub 的渠道而非微软。"
+          ]
         },
         "JetBrains IDEs": {
-          "note": "整个 JetBrains 家族（IntelliJ、PyCharm、WebStorm 及其同门产品）都支持聊天、智能体模式、代码评审与 MCP；智能体技能与自定义指令仍标注为预览状态。"
+          "note": "整个 JetBrains 家族（IntelliJ、PyCharm、WebStorm 及其同门产品）都支持聊天、智能体模式、代码评审与 MCP；智能体技能与自定义指令仍标注为预览状态。",
+          "setup": [
+            "先确认你的 IDE 在 GitHub 列出的兼容清单内——IntelliJ IDEA（Ultimate、Community、Educational）、PyCharm、WebStorm、Rider、GoLand、PhpStorm、RubyMine、RustRover、CLion、DataGrip、DataSpell、Android Studio、MPS 等——并到 JetBrains Marketplace 的插件页（编号 17718）核对版本兼容表。",
+            "在 IDE 的 Plugins 设置中打开 Marketplace 标签页，搜索 GitHub Copilot 插件并点击 Install，随后按提示点击 Restart IDE。",
+            "重启后打开 Tools 菜单，点击 GitHub Copilot，再选 Login to GitHub——IDE 会显示设备码，点击 Copy and Open 即可唤起浏览器激活页。",
+            "在浏览器中粘贴设备码并点击 Continue，再在权限请求页点击 Authorize GitHub Copilot Plugin，待 IDE 弹出确认框后点击 OK。",
+            "在 Business 或 Enterprise 下，被授权的 GitHub 账户必须属于持有你 Copilot 席位的组织——付费功能无法在本地自行激活；GHE.com 受管账户还需在登录前先按 GitHub 文档完成认证设置。",
+            "也可以不动 IDE 界面而按语言管控：编辑各产品配置目录下的 github-copilot.xml 中的 languageAllowList 条目（值为 true/false，支持通配符），macOS 上路径形如 ~/Library/Application Support/JetBrains/IdeaIC2021.1/options/github-copilot.xml。"
+          ],
+          "limitations": [
+            "七项主打能力在 GitHub 矩阵中对 JetBrains 仍标为预览：后续编辑建议、prompt files、视觉、agent skills、custom agents、自定义指令与 BYOK。",
+            "检查点与工作区索引仅存在于较新的插件版本——GitHub 的版本表显示截至插件 1.5.54 两者均不可用。",
+            "该插件的许可方是 GitHub 而非 JetBrains：适用条款为 GitHub 附加产品与服务条款，JetBrains 声明对插件不承担责任。",
+            ".NET Upgrade Agent 为 Visual Studio 独有——功能矩阵中 JetBrains 一列不提供该能力。"
+          ]
         },
         "Neovim / Vim": {
-          "note": "仅支持代码补全：官方功能矩阵显示 Neovim 中没有聊天、智能体模式、MCP 或代码评审。这是第一方插件，并非社区分支。"
+          "note": "仅支持代码补全：官方功能矩阵显示 Neovim 中没有聊天、智能体模式、MCP 或代码评审。这是第一方插件，并非社区分支。",
+          "setup": [
+            "先满足 GitHub 给出的运行环境底线：Vim 9.0.0185 或 Neovim 0.6 及以上，并且机器上装有 Node.js 18 或更高版本。",
+            "GitHub 推荐用 Vim/Neovim 内置的包管理器安装：macOS 或 Linux 下的 Neovim，把 github/copilot.vim 克隆进 ~/.config/nvim/pack/github/start/copilot.vim——Windows 在 Git Bash 中克隆到 %USERPROFILE%/AppData/Local/nvim/pack/github/start/copilot.vim，Vim 使用对应的 ~/.vim/pack 路径。",
+            "打开 Vim 或 Neovim 执行 :Copilot setup——插件会显示设备码并唤起 GitHub 的浏览器授权流程，用持有 Copilot 套餐的账户完成批准。",
+            "用 :Copilot enable 启用建议（或在初始化配置里做等价设置），随后在受支持的文件中键入代码即可看到灰色补全文本。",
+            "按 GitHub 的 IDE 快速上手验证配置：在 JavaScript 文件里敲出 calculateDaysBetweenDates 这样的函数头，Copilot 会灰显整个函数体，按 Tab 接受。"
+          ],
+          "limitations": [
+            "只有补全：GitHub 功能矩阵把聊天、智能体模式、MCP、检查点、自定义指令与 Copilot 代码评审在 Neovim 一列全部标为不支持，智能体工作必须换到其他界面。",
+            "Neovim 同样没有工作区索引与代码引用过滤器——建议只依赖本地缓冲区上下文，而非全仓库索引。",
+            "插件在机器上调用 Node.js 运行时，因此即使 Copilot 套餐有效，禁装 Node 18 的受管控机器也无法运行。",
+            "后续编辑建议同样不支持：矩阵中 Neovim 唯一启用的功能就是代码补全，即便 :Copilot enable 之后也不存在 VS Code 那样的编辑预测层。"
+          ]
         },
         "Xcode": {
-          "note": "Xcode 中可使用补全、聊天、智能体模式与 Copilot 代码评审，但按功能矩阵，代码引用过滤器和工作区索引不可用。"
+          "note": "Xcode 中可使用补全、聊天、智能体模式与 Copilot 代码评审，但按功能矩阵，代码引用过滤器和工作区索引不可用。",
+          "setup": [
+            "按 GitHub 列出的底线检查环境：Xcode 版本 8.0 及以上，且系统为 macOS Monterey（12.0）及以上。",
+            "从 github/CopilotForXcode 仓库下载最新的 GitHubCopilotForXcode 发布包并安装；安装会注册一个后台项，让这个辅助应用能随 Xcode 启动而自行运行。",
+            "在「应用程序」文件夹中打开 GitHub Copilot for Xcode 应用，按照屏幕上的引导完成扩展配置。",
+            "授予两项必需权限：首次启动时接受辅助功能（Accessibility）提示，然后在应用里点击 Extension Permission，启用 GitHub Copilot 并点击 Done，再重启 Xcode——「Editor」菜单中随即出现 GitHub Copilot 项。",
+            "仍在该应用中点击 Login to GitHub，按浏览器提示为扩展完成授权；GHE.com 受管账户必须先按 GitHub 文档完成相应设置才能登录。"
+          ],
+          "limitations": [
+            "这是配套应用而非编辑器插件：GitHub Copilot for Xcode 未在运行或 macOS 权限失效时，Xcode 里的补全会直接停摆，编辑器内部没有可退回的内置实现。",
+            "按功能矩阵，Xcode 不支持代码引用过滤器与工作区索引，建议不会利用全仓库索引。",
+            "自定义指令、BYOK、后续编辑建议、prompt files、视觉与 custom agents 在 Xcode 中仍是预览；检查点和 Copilot 代码评审只在较新的发布版本（GitHub 版本表中的 0.44.0 及以上）出现。",
+            "Xcode 中没有编辑模式（Edit mode）——相应工作流由聊天面板与智能体模式承担。"
+          ]
         },
         "Eclipse": {
-          "note": "Eclipse 支持聊天、智能体模式、MCP 与视觉能力；Copilot 代码评审与检查点不可用，后续编辑建议仍标注为预览。"
+          "note": "Eclipse 支持聊天、智能体模式、MCP 与视觉能力；Copilot 代码评审与检查点不可用，后续编辑建议仍标注为预览。",
+          "setup": [
+            "运行 Eclipse 2024-03 或更新版本——GitHub 的安装页将该版本列为 Copilot 扩展的兼容底线。",
+            "从 Eclipse Marketplace 安装 GitHub Copilot，或按 Eclipse 帮助文档的 Install New Software 流程直接经由 Eclipse 更新站点安装。",
+            "重启 Eclipse 使扩展生效。",
+            "在工作台右下角点击 Copilot，再点击 Sign In to GitHub；在对话框中选择 Copy Code and Open，复制设备码并打开浏览器激活窗口。",
+            "在浏览器中粘贴设备码并点击 Continue，再在 GitHub 的权限请求页点击 Authorize GitHub Copilot Plugin，最后在 Eclipse 的确认提示上点击 OK。"
+          ],
+          "limitations": [
+            "Eclipse 没有 Copilot 代码评审与检查点，编辑模式、prompt files 以及 .NET 与 Java Upgrade Agent 同样不受支持。",
+            "后续编辑建议、自定义指令与 BYOK 在 GitHub 矩阵中仍标注为预览，该界面的行为可能随插件版本变化。",
+            "部分能力在 Eclipse 上落地较晚——版本表中 custom agents 直到插件 0.13.0 才显示为受支持，长期未更新 Marketplace 的安装看不到它。",
+            "Business 或 Enterprise 的席位与编辑器策略在 GitHub 侧集中管理而非 Eclipse 内——组织级关闭的功能不会出现在插件中。"
+          ]
         },
         "github.com and GitHub Mobile": {
-          "note": "在网页端和移动端就代码库、issue 与拉取请求进行聊天；云端智能体接手被指派的 issue 并返回拉取请求。GitHub Desktop 额外提供提交信息辅助。"
+          "note": "在网页端和移动端就代码库、issue 与拉取请求进行聊天；云端智能体接手被指派的 issue 并返回拉取请求。GitHub Desktop 额外提供提交信息辅助。",
+          "setup": [
+            "这里没有任何要安装的东西：个人用户直接访问 github.com/copilot——没有套餐的合资格账户可开通 Copilot Free，Pro、Pro+、Max 也在同一流程订阅；实际可用的功能范围到 github.com/settings/copilot/features 核对。",
+            "在 Business 或 Enterprise 下，须由组织 owner 先为组织订阅、设定 Copilot 策略并授予席位；成员随后打开 github.com/settings/copilot，在 'Get Copilot from an organization' 下申请访问——平台功能不由个人自行开启。",
+            "从 github.com/copilot 发起网页会话，用 Chat 会话范围选择器在 Work in a repository 下指向具体仓库，并在输入框键入 @ 来挂载特定文件、issue 或拉取请求作为上下文。",
+            "要用云端智能体，就在拥有写入权限的仓库里直接提出改动需求：Copilot 会在后台执行任务、在会话日志中展开每一步，最后给出 Changes 与 Create pull request——先审 diff 再开 PR。",
+            "在 GitHub Mobile 中点击右下角的 Copilot 图标并使用 Ask Copilot 输入框；在拉取请求的 Files changed 里选中受影响代码行、留下 @copilot 评审评论并提交评审，即可启动会话去落实修改。",
+            "会话可在两个入口之间延续：网页会话会出现在移动端的会话列表里；个人指令可在任意 Copilot Chat 对话中通过你的头像菜单设置，并在两侧同时生效。"
+          ],
+          "limitations": [
+            "Copilot Free 用户的聊天仅限 github.com 与 GitHub Mobile——按 GitHub 的套餐对比，能把需求变成拉取请求的云端智能体不包含在免费档。",
+            "GitHub Mobile 并非每个页面都显示 Copilot 图标；GitHub 自己给出的办法是换到别的页面再找。",
+            "经 iOS 或 Android 应用内购买订阅的 Pro、Pro+、Max 无法在应用商店加购 AI 积分——超额改用你的 GitHub 付款方式计费；要把计费收回 GitHub，需在商店取消订阅后到 GitHub.com 重新订阅。",
+            "在 Business 下，网页聊天中切换模型需要组织授予成员该权限——这是管理员策略而非聊天面板里的设置；且即便组织开启了代付评审，无许可成员与 Copilot Free 用户也不能在 IDE 侧发起评审请求。"
+          ]
         },
         "GitHub Actions": {
-          "note": "Copilot 的智能体化工作流运行在 GitHub 平台上：智能体可由事件或定时计划触发，另有专门的 'Copilot CLI in Actions' 能力可在工作流内自动化 CI 工作。"
+          "note": "Copilot 的智能体化工作流运行在 GitHub 平台上：智能体可由事件或定时计划触发，另有专门的 'Copilot CLI in Actions' 能力可在工作流内自动化 CI 工作。",
+          "setup": [
+            "先装好智能体工作流的工具链：用 gh auth login --scopes repo,workflow 登录 GitHub CLI（v2.0.0 及以上），再执行 gh extension install github/gh-aw——gh 2.90.0 起，任何 gh aw 命令都会提示自动安装该扩展。",
+            "把工作流写成 .github/workflows/ 下的 markdown 文件：YAML frontmatter 定义 on、permissions、safe-outputs 与 engine（默认 copilot，也支持 claude、codex、gemini），正文是给智能体的自然语言指令；用 gh aw compile 编译，并把 markdown 与生成的 .lock.yml 一并提交。",
+            "要让 Copilot 用量计入组织而非个人席位，就在 frontmatter 的 permissions 中写 copilot-requests: write，让运行改用短生命周期的 GITHUB_TOKEN；此时 COPILOT_GITHUB_TOKEN 对这类请求会被忽略。",
+            "组织 owner 必须在该组织的 Copilot 然后 Policies 设置中启用 Copilot CLI，并勾选 'Allow use of Copilot CLI billed to the organization'——缺了这条策略，用组织令牌的工作流会在发出 Copilot 请求时失败，而个人无权开启它。",
+            "个人仓库或第三方引擎则改为把精细权限的个人访问令牌存入 COPILOT_GITHUB_TOKEN 仓库密钥——或运行 gh aw add-wizard githubnext/agentics/daily-repo-status，它会检查前置条件、按引擎提示配置正确的密钥、生成工作流并替你开出配置拉取请求。",
+            "若不走 agentic workflow 而要在步骤里直接调用 CLI：先用 npm install -g @github/copilot 安装，运行时在环境中传入 GITHUB_TOKEN，并用 --allow-tool 预先放行每一个工具，因为非交互运行会自动拒绝一切未获批准的动作。"
+          ],
+          "limitations": [
+            "GitHub 明确不建议在 run 步骤里裸调 CLI：直接调用会赋予 Copilot 对整个运行环境的广泛访问，而由 fork 发起的 pull request 触发被点名为风险尤高的场景——Agentic Workflows 才自带护栏。",
+            "GITHUB_TOKEN 计入组织仅适用于所在组织已持有 Copilot 套餐且启用了计费策略的组织仓库；否则运行只能退回个人令牌密钥。",
+            "按组织计费时，个人 Copilot 预算完全不起作用——费用控制上移到组织预算与成本中心，需管理员另行配置。",
+            "markdown 加锁文件的双文件机制意味着：只改 .md 而不重跑 gh aw compile，.lock.yml 就会与实际行为脱节；从别处导入的工作流带有 source 固定版本，用你的令牌执行前必须先审查其内容。"
+          ]
         },
         "GitHub Enterprise Server": {
-          "note": "GitHub 明确表示 Copilot 目前不适用于 GitHub Enterprise Server；自建 GitHub 的团队现阶段无法通过购买获得本地数据中心部署，这是产品缺口而非文档遗漏。"
+          "note": "截至今天，GitHub 的套餐页仍是明确的不支持：Copilot 目前不适用于 GitHub Enterprise Server。既没有可供购买的数据中心部署，GHES 自身也不带平台侧功能——GHES 网页端没有 Copilot 聊天，没有云端智能体，也没有 Copilot 代码评审。自建 GitHub 的团队若要完整体验只能转向 GitHub Enterprise Cloud，或 GitHub 托管的单租户企业云 GHE.com；GHE.com 是被支持的，只是受管账户在各 IDE 登录前需按文档完成对应的认证配置，Copilot 才能连上。"
         }
       },
       "faq": [
@@ -454,7 +726,19 @@
     { "title": "Where to use GitHub Copilot — GitHub Docs", "url": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot", "accessedAt": "2026-12-05" },
     { "title": "About GitHub Copilot agents — GitHub Docs", "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents", "accessedAt": "2026-12-05" },
     { "title": "GitHub Copilot · Plans & pricing (official page incl. privacy FAQ)", "url": "https://github.com/features/copilot/plans", "accessedAt": "2026-12-05" },
-    { "title": "Introducing GitHub Copilot: your AI pair programmer — The GitHub Blog (2021-06-29)", "url": "https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/", "accessedAt": "2026-12-05" }
+    { "title": "Introducing GitHub Copilot: your AI pair programmer — The GitHub Blog (2021-06-29)", "url": "https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/", "accessedAt": "2026-12-05" },
+    { "title": "Installing the GitHub Copilot extension in your environment — GitHub Docs (per-IDE tabs: JetBrains, Vim/Neovim, Visual Studio, VS Code, Xcode, Eclipse)", "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension", "accessedAt": "2026-12-06" },
+    { "title": "Set up GitHub Copilot in VS Code — Visual Studio Code documentation", "url": "https://code.visualstudio.com/docs/copilot/setup", "accessedAt": "2026-12-06" },
+    { "title": "Manage GitHub Copilot installation and state — Microsoft Learn (Visual Studio)", "url": "https://learn.microsoft.com/en-us/visualstudio/ide/visual-studio-github-copilot-install-and-states", "accessedAt": "2026-12-06" },
+    { "title": "Configuring GitHub Copilot in your IDE (per-IDE settings, github.copilot.enable, github-copilot.xml, Editor preview features policy) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide", "accessedAt": "2026-12-06" },
+    { "title": "Quickstart for using GitHub Copilot on GitHub.com (web chat scope picker, cloud agent session, GitHub Mobile continuation) — GitHub Docs", "url": "https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-on-github-com", "accessedAt": "2026-12-06" },
+    { "title": "Asking GitHub Copilot questions in GitHub Mobile — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/chat-with-copilot/chat-in-mobile", "accessedAt": "2026-12-06" },
+    { "title": "Setting up GitHub Copilot for your organization (owner subscription, policies, member access grants) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-organization", "accessedAt": "2026-12-06" },
+    { "title": "Creating GitHub Agentic Workflows (markdown + .lock.yml, gh aw CLI, permissions: copilot-requests) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows", "accessedAt": "2026-12-06" },
+    { "title": "Using Copilot CLI in GitHub Actions with GITHUB_TOKEN — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions", "accessedAt": "2026-12-06" },
+    { "title": "Copilot CLI in GitHub Actions (authentication, org billing policy, security considerations) — GitHub Docs", "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions", "accessedAt": "2026-12-06" },
+    { "title": "Enabling GitHub Copilot code review in your organization (policy path, license-free reviews) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review", "accessedAt": "2026-12-06" },
+    { "title": "GitHub Copilot plugin for JetBrains IDEs — JetBrains Marketplace", "url": "https://plugins.jetbrains.com/plugin/17718-github-copilot", "accessedAt": "2026-12-06" }
   ],
 
   "provenance": {
@@ -465,6 +749,6 @@
 
   "review": {
     "reviewStatus": "draft",
-    "reviewNote": "Could not verify from primary sources fetched today, and deliberately left as gaps: (1) Copilot Free's and Student's AI-credit allowance amounts — docs say only 'an allowance', so no number is recorded. (2) Annual billing prices for any tier — neither the docs plans table nor the fetched marketing page showed annual rates, so every priceAnnual is null; note existing annual Pro/Pro+ subscribers remained on legacy premium-request billing after 2026-06-01. (3) Per-plan, per-model availability checkmarks — the docs model table renders as icons that did not survive text extraction, so tier claims rely on prose only (Free/Student auto-selection only; Pro 'a selection of models'; Pro+/Max premium models). (4) The release date of the Copilot Max plan and of the Copilot app — not recorded. (5) GitHub's Copilot Trust Center page is a JavaScript shell and could not be read; training/retention claims come from the model-hosting docs page and the plans-page privacy FAQ instead. (6) A reported 28-day CLI retention nuance for Business/Enterprise appeared only in community discussions (secondary) and is NOT stated in this record. (7) 'Generally available June 2022' appeared in search summaries but was not verified against a fetched primary page; only the 2021-06-29 technical preview date is claimed. (8) The per-token rate comparison in the FAQ is drawn from the models-and-pricing page fetched today, but that table changes often — re-check before approval."
+    "reviewNote": "Could not verify from primary sources fetched today, and deliberately left as gaps: (1) Copilot Free's and Student's AI-credit allowance amounts — docs say only 'an allowance', so no number is recorded. (2) Annual billing prices for any tier — neither the docs plans table nor the fetched marketing page showed annual rates, so every priceAnnual is null; note existing annual Pro/Pro+ subscribers remained on legacy premium-request billing after 2026-06-01. (3) Per-plan, per-model availability checkmarks — the docs model table renders as icons that did not survive text extraction, so tier claims rely on prose only (Free/Student auto-selection only; Pro 'a selection of models'; Pro+/Max premium models). (4) The release date of the Copilot Max plan and of the Copilot app — not recorded. (5) GitHub's Copilot Trust Center page is a JavaScript shell and could not be read; training/retention claims come from the model-hosting docs page and the plans-page privacy FAQ instead. (6) A reported 28-day CLI retention nuance for Business/Enterprise appeared only in community discussions (secondary) and is NOT stated in this record. (7) 'Generally available June 2022' appeared in search summaries but was not verified against a fetched primary page; only the 2021-06-29 technical preview date is claimed. (8) The per-token rate comparison in the FAQ is drawn from the models-and-pricing page fetched today, but that table changes often — re-check before approval. Integration setup pass (2026-12-06): added setup + limitations (English and zh) for the eight native integrations — Visual Studio Code, Visual Studio, JetBrains IDEs, Neovim / Vim, Xcode, Eclipse, github.com and GitHub Mobile, and GitHub Actions — all steps taken from primary pages fetched today: the docs.github install-copilot-extension page (per-IDE tabs), code.visualstudio.com/docs/copilot/setup, learn.microsoft.com Visual Studio install-and-states, the docs IDE-configuration page, the Copilot feature matrix, the github.com quickstart and mobile chat pages, and the agentic-workflows / Copilot-CLI-in-Actions pages. GitHub Enterprise Server deliberately received NO setup: it stays status 'none' — verified against the plans page, which still states 'Copilot is not currently available for GitHub Enterprise Server'; its note now also says what GHES shops should expect instead (no platform features on GHES; Enterprise Cloud or GHE.com as the supported paths). Flagged items from the prior review: (a) Pro+ 'Audit logs' — CONFIRMED accurate, not a contradiction: the plans page comparison table marks audit logs as not included on Free/Student/Pro but included on Pro+ and Max, and included on Business and Enterprise; the record nowhere claims audit logs are Business/Enterprise-exclusive, so both the Pro+ line and the Business/Enterprise framing are consistent with the same table. (b) Copilot SDK in specs 'Surfaces' — CONFIRMED as a real first-party surface: the where-to-use page lists Copilot SDK ('Build custom applications that use the same primitives as Copilot') with an sdk-quickstart and a whole copilot-sdk docs section. (c) Zed in specs 'Surfaces' — STILL UNVERIFIED against primary sources: Zed appears in neither the Copilot feature matrix (six IDEs only) nor the where-to-use page, and zed.dev content could not be extracted in this environment; the spec claim should be sourced to Zed's own docs or removed before approval — flagged, not silently edited, per instructions. Also noted: the docs give Xcode's extension floor as 'Xcode 8.0 or above and macOS Monterey (12.0) or above' for the CopilotForXcode companion app, recorded verbatim; Visual Studio's page dates the Copilot Pro trial pause to April 20, 2026."
   }
 }
