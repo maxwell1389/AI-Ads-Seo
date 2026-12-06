@@ -852,28 +852,15 @@ function composeIntegration(
           }),
         ]
       : []),
-    section(copy.integrationFits(integration.name, p.name), {
-      paragraphs: [
-        copy.s.integrationFits(
-          p.name,
-          p.pricingModel,
-          p.rating.overall,
-          integration.name,
-          p.integrations.length,
-        ),
-      ],
-      facts: [
-        `${p.name} overall score: ${p.rating.overall} out of 5`,
-        `${p.name} pricing model: ${p.pricingModel}`,
-        `${p.name} total integrations recorded: ${p.integrations.length}`,
-        ...p.integrations.map((i) => `${p.name} supports ${i.name}: ${i.status}`),
-      ],
-      table: {
-        caption: copy.capAllIntegrations(p.name),
-        head: headers(copy, ["Integration", "Kind", "Support"]),
-        rows: p.integrations.map((i) => [i.name, i.kind, statusLabel(i.status, copy)]),
-      },
-    }),
+    /*
+     * Deliberately no closing "where this fits" section listing every
+     * integration the product has. It was near-identical across all nine of a
+     * product's integration pages — the same nine-row table, plus a paragraph
+     * differing by one noun — which is the exact pattern the template-dominance
+     * check exists to catch, and it would have failed the moment these pages
+     * existed. The related links below already carry that navigation, and they
+     * are not part of the measured body text.
+     */
   ];
 
   return {

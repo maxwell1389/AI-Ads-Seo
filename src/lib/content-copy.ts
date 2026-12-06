@@ -60,8 +60,6 @@ const EN = {
   everyWeCover: (name: string) => `Every ${name} we cover`,
   planSection: (plan: string) => `The ${plan} plan`,
   integrationDoes: (name: string) => `What the ${name} integration does`,
-  integrationFits: (integration: string, product: string) =>
-    `Where ${integration} fits with ${product}`,
   stayingRight: (name: string) => `When staying with ${name} is the right call`,
   whyLeave: (name: string) => `Why you would leave ${name}`,
   altsAtGlance: (count: number, name: string) =>
@@ -113,7 +111,6 @@ const EN = {
   capFeatures: (name: string) => `${name} features`,
   capSpecs: (name: string) => `${name} specifications`,
   capIntegrations: (name: string) => `${name} integrations`,
-  capAllIntegrations: (name: string) => `All ${name} integrations`,
   capPlans: (name: string) => `${name} plans`,
   capScores: (name: string) => `${name} scores`,
   capLimits: (plan: string) => `${plan} limits`,
@@ -227,16 +224,6 @@ const EN = {
       `The steps below are the shortest path we could confirm from ${vendor} documentation. Where ` +
       `a step depends on your plan or workspace settings, that is called out rather than glossed ` +
       `over.`,
-    integrationFits: (
-      name: string,
-      model: string,
-      score: number,
-      integration: string,
-      total: number,
-    ) =>
-      `${name} is a ${model} product scoring ${score} out of 5 overall. ${integration} support is ` +
-      `one of ${total} integrations we have recorded for it. If this integration is a hard ` +
-      `requirement, check the plan you are buying: access to it is not always uniform across tiers.`,
     comparisonPrices: (
       a: string,
       priceA: string,
@@ -406,8 +393,6 @@ const ZH: Copy = {
   everyWeCover: (name: string) => `我们收录的全部${name}`,
   planSection: (plan: string) => `${plan} 套餐`,
   integrationDoes: (name: string) => `${name} 集成能做什么`,
-  integrationFits: (integration: string, product: string) =>
-    `${integration} 在 ${product} 里的位置`,
   stayingRight: (name: string) => `什么情况下继续用 ${name} 才对`,
   whyLeave: (name: string) => `你为什么会想离开 ${name}`,
   altsAtGlance: (count: number, name: string) => `${count} 个 ${name} 替代品一览`,
@@ -456,7 +441,6 @@ const ZH: Copy = {
   capFeatures: (name: string) => `${name} 功能列表`,
   capSpecs: (name: string) => `${name} 规格参数`,
   capIntegrations: (name: string) => `${name} 集成列表`,
-  capAllIntegrations: (name: string) => `${name} 的全部集成`,
   capPlans: (name: string) => `${name} 套餐`,
   capScores: (name: string) => `${name} 评分`,
   capLimits: (plan: string) => `${plan} 的限制`,
@@ -555,16 +539,6 @@ const ZH: Copy = {
     setupIntro: (vendor: string) =>
       `下面的步骤是我们能从 ${vendor} 官方文档里确认的最短路径。凡是取决于你的套餐或工作区设置的地方，` +
       `都明确标出，不做含糊处理。`,
-    integrationFits: (
-      productName: string,
-      model: string,
-      score: number,
-      integration: string,
-      total: number,
-    ) =>
-      `${productName} 采用${model}，综合评分 ${score} 分（满分 5）。在我们记录的 ${total} 项集成中，` +
-      `${integration} 是其中之一。如果这项集成对你是硬性要求，下单前请确认你买的档位——各档位能用到的` +
-      `集成并不总是一致。`,
     comparisonPrices: (
       a: string,
       priceA: string,
