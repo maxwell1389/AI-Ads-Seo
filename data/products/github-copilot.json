@@ -7,9 +7,7 @@
   "website": "https://github.com/features/copilot",
   "launchedAt": "2021-06",
   "pricingModel": "Per-seat subscription plus usage-metered GitHub AI Credits (1 credit = $0.01 USD)",
-
   "overview": "GitHub Copilot began as a technical preview for VS Code announced on 29 June 2021 and has since widened into four shapes: inline completions, chat, an agent mode inside the editor, and an asynchronous cloud agent that takes a GitHub issue, works in a cloud environment and opens a pull request for review. Its structural advantage is distribution. Copilot runs in VS Code, Visual Studio, the JetBrains family, Eclipse, Xcode and Neovim, plus github.com, GitHub Mobile, GitHub Desktop, a CLI and a dedicated desktop Copilot app, so adoption does not require anyone to change editors. Billing changed substantially on 1 June 2026, when GitHub replaced premium requests (per-interaction units with model multipliers) with usage-based GitHub AI Credits: 1 credit equals $0.01, and each individual plan bundles a fixed base allowance plus a variable flex allotment — 1,500 credits total on Pro ($10/mo), 7,000 on Pro+ ($39/mo), 20,000 on the newer Max plan ($100/mo). Code completions and next edit suggestions consume no credits and are unlimited on paid plans; chat, agents, code review and the CLI are metered. Business ($19/seat) and Enterprise ($39/seat) pool 1,900 and 3,900 credits per user per month at the billing entity, with overage at $0.01 per credit under admin-set budgets. Privacy is tier-dependent and frequently misunderstood: on individual plans GitHub may use prompts, suggestions and code snippets to train its models unless you opt out in settings, while GitHub states it does not use Copilot Business or Enterprise customer data to train AI models. Copilot is not available on GitHub Enterprise Server.",
-
   "bestFor": [
     "Teams on GitHub SaaS or GitHub Enterprise Cloud that want AI assistance wired into the issues, pull requests and code review they already run.",
     "Individual developers who want unlimited inline completions and a low entry price ($10/month) and will watch credit consumption on agent sessions.",
@@ -34,7 +32,6 @@
     "Model access is tier-gated: auto model selection only on Free and Student, premium models require Pro+ or Max.",
     "The Free plan caps completions at 2,000 per month and GitHub does not publish the Free plan's credit allowance figure."
   ],
-
   "pricing": {
     "freeTier": true,
     "freeTierNote": "Copilot Free: $0, 2,000 completions per month, an unpublished allowance of AI credits, entry-level models via auto selection only, no Copilot in the cloud.",
@@ -47,12 +44,29 @@
         "billingUnit": "user / month",
         "bestFor": "Trying Copilot before paying; GitHub says no credit card is required.",
         "limits": [
-          { "label": "Code completions", "value": "2,000 per month" },
-          { "label": "AI credits", "value": "An allowance is included; the number is not published" },
-          { "label": "Models", "value": "Auto model selection only (entry-level models such as Haiku 4.5 and GPT-5 mini)" },
-          { "label": "Copilot in the cloud", "value": "Not included; chat on github.com and GitHub Mobile only" }
+          {
+            "label": "Code completions",
+            "value": "2,000 per month"
+          },
+          {
+            "label": "AI credits",
+            "value": "An allowance is included; the number is not published"
+          },
+          {
+            "label": "Models",
+            "value": "Auto model selection only (entry-level models such as Haiku 4.5 and GPT-5 mini)"
+          },
+          {
+            "label": "Copilot in the cloud",
+            "value": "Not included; chat on github.com and GitHub Mobile only"
+          }
         ],
-        "includes": ["Inline completions (capped)", "Copilot Chat in IDEs, on github.com and in GitHub Mobile", "Copilot CLI and agent mode", "Copilot code review limited to 'Review selection' in VS Code"],
+        "includes": [
+          "Inline completions (capped)",
+          "Copilot Chat in IDEs, on github.com and in GitHub Mobile",
+          "Copilot CLI and agent mode",
+          "Copilot code review limited to 'Review selection' in VS Code"
+        ],
         "url": "https://github.com/features/copilot/plans"
       },
       {
@@ -63,10 +77,20 @@
         "billingUnit": "verified student / month",
         "bestFor": "Verified students; includes unlimited code completions versus the Free plan.",
         "limits": [
-          { "label": "Models", "value": "Auto model selection only" },
-          { "label": "Third-party agents", "value": "Excluded" }
+          {
+            "label": "Models",
+            "value": "Auto model selection only"
+          },
+          {
+            "label": "Third-party agents",
+            "value": "Excluded"
+          }
         ],
-        "includes": ["Unlimited code completions", "An allowance of GitHub AI Credits", "Copilot chat and IDE features"],
+        "includes": [
+          "Unlimited code completions",
+          "An allowance of GitHub AI Credits",
+          "Copilot chat and IDE features"
+        ],
         "url": "https://docs.github.com/en/copilot/get-started/plans"
       },
       {
@@ -77,11 +101,26 @@
         "billingUnit": "user / month",
         "bestFor": "Everyday individual use; also free for verified students, teachers and maintainers of popular open source projects.",
         "limits": [
-          { "label": "AI credits", "value": "1,000 base + 500 flex = 1,500 per month (equivalent to $15 of usage)" },
-          { "label": "Models", "value": "A selection of models; model chooser unlocked (not premium-only models)" },
-          { "label": "Overage", "value": "Pay-as-you-go at $0.01 per credit under a USD budget, or wait for the monthly reset" }
+          {
+            "label": "AI credits",
+            "value": "1,000 base + 500 flex = 1,500 per month (equivalent to $15 of usage)"
+          },
+          {
+            "label": "Models",
+            "value": "A selection of models; model chooser unlocked (not premium-only models)"
+          },
+          {
+            "label": "Overage",
+            "value": "Pay-as-you-go at $0.01 per credit under a USD budget, or wait for the monthly reset"
+          }
         ],
-        "includes": ["Unlimited code completions and next edit suggestions", "Copilot in the cloud and Copilot code review", "Agent mode, MCP and custom instructions", "Access to third-party coding agents (Claude Code, Codex)", "Copilot CLI and the Copilot app"],
+        "includes": [
+          "Unlimited code completions and next edit suggestions",
+          "Copilot in the cloud and Copilot code review",
+          "Agent mode, MCP and custom instructions",
+          "Access to third-party coding agents (Claude Code, Codex)",
+          "Copilot CLI and the Copilot app"
+        ],
         "url": "https://github.com/features/copilot/plans"
       },
       {
@@ -92,11 +131,24 @@
         "billingUnit": "user / month",
         "bestFor": "Individuals running premium models and agents regularly; about 4x the included usage of Pro.",
         "limits": [
-          { "label": "AI credits", "value": "3,900 base + 3,100 flex = 7,000 per month (equivalent to $70 of usage)" },
-          { "label": "Models", "value": "Premium models, including Claude Opus" },
-          { "label": "Copilot Fusion", "value": "Standard, High and Max tiers" }
+          {
+            "label": "AI credits",
+            "value": "3,900 base + 3,100 flex = 7,000 per month (equivalent to $70 of usage)"
+          },
+          {
+            "label": "Models",
+            "value": "Premium models, including Claude Opus"
+          },
+          {
+            "label": "Copilot Fusion",
+            "value": "Standard, High and Max tiers"
+          }
         ],
-        "includes": ["Everything in Pro", "Audit logs", "Access to premium models"],
+        "includes": [
+          "Everything in Pro",
+          "Audit logs",
+          "Access to premium models"
+        ],
         "url": "https://github.com/features/copilot/plans"
       },
       {
@@ -107,10 +159,19 @@
         "billingUnit": "user / month",
         "bestFor": "Sustained, high-volume individual agent work; GitHub's highest personal allowance.",
         "limits": [
-          { "label": "AI credits", "value": "10,000 base + 10,000 flex = 20,000 per month (equivalent to $200 of usage)" },
-          { "label": "Models", "value": "Priority access to premium models, new models and features" }
+          {
+            "label": "AI credits",
+            "value": "10,000 base + 10,000 flex = 20,000 per month (equivalent to $200 of usage)"
+          },
+          {
+            "label": "Models",
+            "value": "Priority access to premium models, new models and features"
+          }
         ],
-        "includes": ["Everything in Pro+", "Priority access to new models and features"],
+        "includes": [
+          "Everything in Pro+",
+          "Priority access to new models and features"
+        ],
         "url": "https://github.com/features/copilot/plans"
       },
       {
@@ -121,11 +182,25 @@
         "billingUnit": "granted seat / month",
         "bestFor": "Organisations needing central policy control and exclusion of their data from model training.",
         "limits": [
-          { "label": "AI credits", "value": "1,900 per user per month, pooled at the billing entity level" },
-          { "label": "Overage", "value": "Usage beyond the pool billed at $0.01 per credit; admins can disallow it, pausing Copilot until the next cycle" },
-          { "label": "Models", "value": "Access to premium models (subject to admin policy)" }
+          {
+            "label": "AI credits",
+            "value": "1,900 per user per month, pooled at the billing entity level"
+          },
+          {
+            "label": "Overage",
+            "value": "Usage beyond the pool billed at $0.01 per credit; admins can disallow it, pausing Copilot until the next cycle"
+          },
+          {
+            "label": "Models",
+            "value": "Access to premium models (subject to admin policy)"
+          }
         ],
-        "includes": ["Unlimited completions and next edit suggestions", "GitHub states Business customer data is not used to train models", "Central management of access, policies and usage controls for organization members", "Content exclusion and duplication-detection filter controls"],
+        "includes": [
+          "Unlimited completions and next edit suggestions",
+          "GitHub states Business customer data is not used to train models",
+          "Central management of access, policies and usage controls for organization members",
+          "Content exclusion and duplication-detection filter controls"
+        ],
         "url": "https://docs.github.com/en/copilot/get-started/plans"
       },
       {
@@ -136,10 +211,20 @@
         "billingUnit": "granted seat / month",
         "bestFor": "Enterprises on GitHub Enterprise Cloud wanting the largest pooled allowance and priority model access.",
         "limits": [
-          { "label": "AI credits", "value": "3,900 per user per month, pooled at the billing entity level" },
-          { "label": "Requires", "value": "GitHub Enterprise Cloud (Copilot is not available on Enterprise Server)" }
+          {
+            "label": "AI credits",
+            "value": "3,900 per user per month, pooled at the billing entity level"
+          },
+          {
+            "label": "Requires",
+            "value": "GitHub Enterprise Cloud (Copilot is not available on Enterprise Server)"
+          }
         ],
-        "includes": ["Everything in Business", "Priority access to new models and features", "Larger pooled credit allowance than Business"],
+        "includes": [
+          "Everything in Business",
+          "Priority access to new models and features",
+          "Larger pooled credit allowance than Business"
+        ],
         "url": "https://docs.github.com/en/copilot/get-started/plans"
       },
       {
@@ -150,40 +235,117 @@
         "billingUnit": "user / month (standalone); $0 for users already licensed on GitHub Enterprise Cloud",
         "bestFor": "Eligible enterprises that prefer pure pay-per-usage instead of bundled seat credits.",
         "limits": [
-          { "label": "AI credits", "value": "No included allowance — metered from first use" },
-          { "label": "Exclusivity", "value": "Cannot coexist with Business or Enterprise seats in the same enterprise" }
+          {
+            "label": "AI credits",
+            "value": "No included allowance — metered from first use"
+          },
+          {
+            "label": "Exclusivity",
+            "value": "Cannot coexist with Business or Enterprise seats in the same enterprise"
+          }
         ],
-        "includes": ["Same feature and model eligibility as Copilot Enterprise"],
+        "includes": [
+          "Same feature and model eligibility as Copilot Enterprise"
+        ],
         "url": "https://docs.github.com/en/copilot/get-started/plans"
       }
     ],
     "verdict": "The sticker price is only the entry fee: $10 buys unlimited completions plus 1,500 credits, which a light chat user will not exhaust but a daily agent user will burn through a frontier-model session or two. Heavy individuals should price Pro+ ($39) or Max ($100) against their real token consumption, or run cheap models deliberately — a 10% model-cost discount applies to auto model selection on paid plans. Organisations should model the pooled 1,900/3,900 credits per user and the $0.01-per-credit overage, then set admin budgets, because the metering model is new (1 June 2026) and historical per-seat costs no longer predict usage."
   },
-
   "specs": [
-    { "label": "Individual plan pricing", "value": "Free $0; Pro $10; Pro+ $39; Max $100 — USD per user per month (monthly pricing published; annual terms not shown on the fetched pages)", "group": "Plans" },
-    { "label": "Organisation plan pricing", "value": "Business $19 per granted seat per month; Enterprise $39 per granted seat per month; Copilot Standalone $10 per user per month or $0 with a GitHub Enterprise Cloud license", "group": "Plans" },
-    { "label": "Metering unit", "value": "GitHub AI Credits; 1 credit = $0.01 USD; token-priced per model, with published per-million-token rate tables", "group": "Billing" },
-    { "label": "Included credits (base + flex)", "value": "Pro 1,000+500; Pro+ 3,900+3,100; Max 10,000+10,000 per month. Business 1,900 and Enterprise 3,900 per user, pooled", "group": "Billing" },
-    { "label": "Not metered", "value": "Code completions and next edit suggestions are unlimited on paid plans and consume no credits", "group": "Billing" },
-    { "label": "Overage", "value": "Individuals set a USD budget drawn down at $0.01/credit; organizations are billed $0.01/credit beyond the pool unless admins block it", "group": "Billing" },
-    { "label": "Model catalog", "value": "Claude (Haiku, Sonnet, Opus, Fable), Gemini, GPT-5.x/GPT-6.x including Codex variants, Grok, Kimi K3, MAI Code — availability gated by plan tier", "group": "Models" },
-    { "label": "Context handling", "value": "GitHub publishes long-context rate tiers starting above 100K-272K input tokens depending on model; it does not publish one Copilot-wide context window", "group": "Models" },
-    { "label": "Surfaces", "value": "VS Code, Visual Studio, JetBrains IDEs, Eclipse, Xcode, Neovim/Vim, Zed, github.com, GitHub Mobile, GitHub Desktop, CLI, Copilot app, Copilot SDK", "group": "Platforms" },
-    { "label": "Training-data posture", "value": "Individual plans: interaction data may train models unless opted out. Business/Enterprise: GitHub states customer data is not used to train models", "group": "Privacy" },
-    { "label": "Launched", "value": "Technical preview announced 2021-06-29 on the GitHub blog", "group": "History" }
+    {
+      "label": "Individual plan pricing",
+      "value": "Free $0; Pro $10; Pro+ $39; Max $100 — USD per user per month (monthly pricing published; annual terms not shown on the fetched pages)",
+      "group": "Plans"
+    },
+    {
+      "label": "Organisation plan pricing",
+      "value": "Business $19 per granted seat per month; Enterprise $39 per granted seat per month; Copilot Standalone $10 per user per month or $0 with a GitHub Enterprise Cloud license",
+      "group": "Plans"
+    },
+    {
+      "label": "Metering unit",
+      "value": "GitHub AI Credits; 1 credit = $0.01 USD; token-priced per model, with published per-million-token rate tables",
+      "group": "Billing"
+    },
+    {
+      "label": "Included credits (base + flex)",
+      "value": "Pro 1,000+500; Pro+ 3,900+3,100; Max 10,000+10,000 per month. Business 1,900 and Enterprise 3,900 per user, pooled",
+      "group": "Billing"
+    },
+    {
+      "label": "Not metered",
+      "value": "Code completions and next edit suggestions are unlimited on paid plans and consume no credits",
+      "group": "Billing"
+    },
+    {
+      "label": "Overage",
+      "value": "Individuals set a USD budget drawn down at $0.01/credit; organizations are billed $0.01/credit beyond the pool unless admins block it",
+      "group": "Billing"
+    },
+    {
+      "label": "Model catalog",
+      "value": "Claude (Haiku, Sonnet, Opus, Fable), Gemini, GPT-5.x/GPT-6.x including Codex variants, Grok, Kimi K3, MAI Code — availability gated by plan tier",
+      "group": "Models"
+    },
+    {
+      "label": "Context handling",
+      "value": "GitHub publishes long-context rate tiers starting above 100K-272K input tokens depending on model; it does not publish one Copilot-wide context window",
+      "group": "Models"
+    },
+    {
+      "label": "Surfaces",
+      "value": "VS Code, Visual Studio, JetBrains IDEs, Eclipse, Xcode, Neovim/Vim, Zed, github.com, GitHub Mobile, GitHub Desktop, CLI, Copilot app, Copilot SDK",
+      "group": "Platforms"
+    },
+    {
+      "label": "Training-data posture",
+      "value": "Individual plans: interaction data may train models unless opted out. Business/Enterprise: GitHub states customer data is not used to train models",
+      "group": "Privacy"
+    },
+    {
+      "label": "Launched",
+      "value": "Technical preview announced 2021-06-29 on the GitHub blog",
+      "group": "History"
+    }
   ],
-
   "features": [
-    { "name": "Inline completions and next edit suggestions", "category": "Completion", "description": "Real-time code suggestions and next-edit predictions in the editor. Unlimited and credit-free on every paid plan; the Free plan allows 2,000 completions per month." },
-    { "name": "Copilot Chat", "category": "Chat", "description": "Ask questions about nearby code or a repository in IDEs, on github.com, in GitHub Mobile and in Windows Terminal, with slash commands and inline chat; Free plan users keep chat on github.com and mobile." },
-    { "name": "Agent mode", "category": "Agents", "description": "An in-editor agent that plans a task, edits multiple files, runs commands and iterates on results. Available in VS Code, Visual Studio, JetBrains IDEs, Eclipse and Xcode — not Neovim." },
-    { "name": "Copilot cloud agent", "category": "Agents", "description": "Assign a GitHub issue or request work from github.com, the app or mobile; Copilot researches the repository in a cloud environment, works on a branch and opens a pull request for human review." },
-    { "name": "Copilot code review", "category": "Code review", "description": "Automated pull-request review on GitHub, with rationale, confidence and approval concepts built into the workflow; Free-plan users get only the 'Review selection' variant in VS Code, per GitHub's plans documentation." },
-    { "name": "GitHub Copilot CLI", "category": "Terminal", "description": "Terminal agent that answers questions, edits files and runs multi-step tasks locally or in sandboxes, included with all plans including Free; sessions can be continued in the browser or on mobile." },
-    { "name": "Third-party coding agents", "category": "Agents", "description": "Claude Code and Codex agents can be delegated work through GitHub's pull-request workflow on paid individual plans (public preview), with the same platform safeguards applied as to Copilot's own cloud agent." }
+    {
+      "name": "Inline completions and next edit suggestions",
+      "category": "Completion",
+      "description": "Real-time code suggestions and next-edit predictions in the editor. Unlimited and credit-free on every paid plan; the Free plan allows 2,000 completions per month."
+    },
+    {
+      "name": "Copilot Chat",
+      "category": "Chat",
+      "description": "Ask questions about nearby code or a repository in IDEs, on github.com, in GitHub Mobile and in Windows Terminal, with slash commands and inline chat; Free plan users keep chat on github.com and mobile."
+    },
+    {
+      "name": "Agent mode",
+      "category": "Agents",
+      "description": "An in-editor agent that plans a task, edits multiple files, runs commands and iterates on results. Available in VS Code, Visual Studio, JetBrains IDEs, Eclipse and Xcode — not Neovim."
+    },
+    {
+      "name": "Copilot cloud agent",
+      "category": "Agents",
+      "description": "Assign a GitHub issue or request work from github.com, the app or mobile; Copilot researches the repository in a cloud environment, works on a branch and opens a pull request for human review."
+    },
+    {
+      "name": "Copilot code review",
+      "category": "Code review",
+      "description": "Automated pull-request review on GitHub, with rationale, confidence and approval concepts built into the workflow; Free-plan users get only the 'Review selection' variant in VS Code, per GitHub's plans documentation."
+    },
+    {
+      "name": "GitHub Copilot CLI",
+      "category": "Terminal",
+      "description": "Terminal agent that answers questions, edits files and runs multi-step tasks locally or in sandboxes, included with all plans including Free; sessions can be continued in the browser or on mobile."
+    },
+    {
+      "name": "Third-party coding agents",
+      "category": "Agents",
+      "description": "Claude Code and Codex agents can be delegated work through GitHub's pull-request workflow on paid individual plans (public preview), with the same platform safeguards applied as to Copilot's own cloud agent."
+    }
   ],
-
   "integrations": [
     {
       "name": "Visual Studio Code",
@@ -358,17 +520,36 @@
       "docsUrl": "https://docs.github.com/en/copilot/get-started/plans"
     }
   ],
-
   "faq": [
-    { "question": "Does GitHub Copilot use my code to train AI models?", "answer": "It depends on the plan. For individual subscribers (Free, Pro, Pro+, Max), GitHub says it may use Copilot interaction data — prompts, suggestions and code snippets — to train and improve its models, in accordance with its privacy statement and user settings; you can opt out at github.com/settings/copilot/features without losing features. For Copilot Business and Enterprise, GitHub states it does not use customer data to train AI models, and its provider agreements (OpenAI, Anthropic, Google Cloud, xAI) carry zero-data-retention or no-training commitments, with a named exception for certain Claude Fable preview models through end of 2026." },
-    { "question": "What is the difference between premium requests and GitHub AI Credits?", "answer": "Premium requests were the old unit: each model interaction cost one request, multiplied by a model-specific factor. On 1 June 2026 GitHub replaced that with usage-based AI credits, where cost depends on the model and the number of tokens consumed, at 1 credit = $0.01. Existing annual Pro and Pro+ subscribers could stay on premium-request billing until their term ends, after which they move to the new model or are downgraded to Free." },
-    { "question": "What happens when I run out of included AI credits?", "answer": "Nothing stops immediately: on individual plans you set a dollar budget for additional usage, drawn down at $0.01 per credit, or wait for the reset, which happens at 00:00 UTC on the first calendar day of each month with no rollover of unused credits. Upgrading mid-cycle charges only the price difference, and earlier usage counts against the larger allowance. On Business and Enterprise, admins decide whether overage is allowed; if not, Copilot pauses until the next cycle." },
-    { "question": "Are code completions limited or metered?", "answer": "No AI credits are consumed by code completions or next edit suggestions — they are unlimited on all paid plans, even if you set a $0 budget. The only cap is on Copilot Free, which allows 2,000 completions per month." },
-    { "question": "Which IDEs actually get the agentic features, not just autocomplete?", "answer": "Agent mode and chat run natively in VS Code, Visual Studio, JetBrains IDEs, Eclipse and Xcode; VS Code is the most complete surface. Neovim supports completions only — no chat, agent mode or MCP. All plans include Copilot CLI and the Copilot app, and the Free plan supports agent mode and the CLI with auto-selected models." },
-    { "question": "Is Copilot Pro at $10/month enough for daily agent use?", "answer": "For completions plus moderate chat, yes: Pro includes unlimited completions and 1,500 credits per month. For sustained agent sessions on premium models, Pro runs out — GitHub itself prompts heavy users to upgrade. Practical mitigations: lighter models cost far less per interaction (e.g. roughly $0.10-0.20 input per million tokens versus $4-10 for frontier tiers), and paid plans get a 10% model-cost discount using auto model selection." },
-    { "question": "Can Copilot open a pull request on its own?", "answer": "Yes, with human review as the gate. You assign an issue or ask Copilot on github.com, in the app or from mobile, and the cloud agent researches the repository, works on a branch in a cloud environment and opens a pull request; Copilot code review and your own required checks apply before merge. Third-party agents such as Claude Code and Codex return changes through the same pull-request workflow on paid plans." }
+    {
+      "question": "Does GitHub Copilot use my code to train AI models?",
+      "answer": "It depends on the plan. For individual subscribers (Free, Pro, Pro+, Max), GitHub says it may use Copilot interaction data — prompts, suggestions and code snippets — to train and improve its models, in accordance with its privacy statement and user settings; you can opt out at github.com/settings/copilot/features without losing features. For Copilot Business and Enterprise, GitHub states it does not use customer data to train AI models, and its provider agreements (OpenAI, Anthropic, Google Cloud, xAI) carry zero-data-retention or no-training commitments, with a named exception for certain Claude Fable preview models through end of 2026."
+    },
+    {
+      "question": "What is the difference between premium requests and GitHub AI Credits?",
+      "answer": "Premium requests were the old unit: each model interaction cost one request, multiplied by a model-specific factor. On 1 June 2026 GitHub replaced that with usage-based AI credits, where cost depends on the model and the number of tokens consumed, at 1 credit = $0.01. Existing annual Pro and Pro+ subscribers could stay on premium-request billing until their term ends, after which they move to the new model or are downgraded to Free."
+    },
+    {
+      "question": "What happens when I run out of included AI credits?",
+      "answer": "Nothing stops immediately: on individual plans you set a dollar budget for additional usage, drawn down at $0.01 per credit, or wait for the reset, which happens at 00:00 UTC on the first calendar day of each month with no rollover of unused credits. Upgrading mid-cycle charges only the price difference, and earlier usage counts against the larger allowance. On Business and Enterprise, admins decide whether overage is allowed; if not, Copilot pauses until the next cycle."
+    },
+    {
+      "question": "Are code completions limited or metered?",
+      "answer": "No AI credits are consumed by code completions or next edit suggestions — they are unlimited on all paid plans, even if you set a $0 budget. The only cap is on Copilot Free, which allows 2,000 completions per month."
+    },
+    {
+      "question": "Which IDEs actually get the agentic features, not just autocomplete?",
+      "answer": "Agent mode and chat run natively in VS Code, Visual Studio, JetBrains IDEs, Eclipse and Xcode; VS Code is the most complete surface. Neovim supports completions only — no chat, agent mode or MCP. All plans include Copilot CLI and the Copilot app, and the Free plan supports agent mode and the CLI with auto-selected models."
+    },
+    {
+      "question": "Is Copilot Pro at $10/month enough for daily agent use?",
+      "answer": "For completions plus moderate chat, yes: Pro includes unlimited completions and 1,500 credits per month. For sustained agent sessions on premium models, Pro runs out — GitHub itself prompts heavy users to upgrade. Practical mitigations: lighter models cost far less per interaction (e.g. roughly $0.10-0.20 input per million tokens versus $4-10 for frontier tiers), and paid plans get a 10% model-cost discount using auto model selection."
+    },
+    {
+      "question": "Can Copilot open a pull request on its own?",
+      "answer": "Yes, with human review as the gate. You assign an issue or ask Copilot on github.com, in the app or from mobile, and the cloud agent researches the repository, works on a branch in a cloud environment and opens a pull request; Copilot code review and your own required checks apply before merge. Third-party agents such as Claude Code and Codex return changes through the same pull-request workflow on paid plans."
+    }
   ],
-
   "rating": {
     "overall": 4,
     "value": 3.5,
@@ -376,10 +557,11 @@
     "support": 3,
     "rationale": "A 4 rather than higher: nothing else spans six editors plus github.com natively, and $10 for unlimited completions is the cheapest credible entry point in the category. Held back by the 2026-06-01 re-metering that broke price predictability, Pro's 1,500-credit allowance being thin for agent-heavy use, tier-gated model access, completion-only Neovim support, and community-only support on individual plans."
   },
-
-  "alternatives": ["claude-code", "cursor"],
+  "alternatives": [
+    "claude-code",
+    "cursor"
+  ],
   "useCases": [],
-
   "locales": {
     "zh": {
       "tagline": "GitHub Copilot：AI 编码助手，提供行内补全、聊天、IDE 智能体模式与云端编码智能体，覆盖 VS Code、JetBrains、Xcode 及 github.com。",
@@ -715,40 +897,127 @@
       ]
     }
   },
-
   "sources": [
-    { "title": "Plans for GitHub Copilot — GitHub Docs", "url": "https://docs.github.com/en/copilot/get-started/plans", "accessedAt": "2026-12-05" },
-    { "title": "Usage-based billing for individuals — GitHub Docs", "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing", "accessedAt": "2026-12-05" },
-    { "title": "Models and pricing for GitHub Copilot — GitHub Docs", "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing", "accessedAt": "2026-12-05" },
-    { "title": "What changed with Copilot billing (request-based, legacy) — GitHub Docs", "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing", "accessedAt": "2026-12-05" },
-    { "title": "Hosting of models for GitHub Copilot — GitHub Docs", "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting", "accessedAt": "2026-12-05" },
-    { "title": "Copilot feature matrix (IDE support) — GitHub Docs", "url": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix", "accessedAt": "2026-12-05" },
-    { "title": "Where to use GitHub Copilot — GitHub Docs", "url": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot", "accessedAt": "2026-12-05" },
-    { "title": "About GitHub Copilot agents — GitHub Docs", "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents", "accessedAt": "2026-12-05" },
-    { "title": "GitHub Copilot · Plans & pricing (official page incl. privacy FAQ)", "url": "https://github.com/features/copilot/plans", "accessedAt": "2026-12-05" },
-    { "title": "Introducing GitHub Copilot: your AI pair programmer — The GitHub Blog (2021-06-29)", "url": "https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/", "accessedAt": "2026-12-05" },
-    { "title": "Installing the GitHub Copilot extension in your environment — GitHub Docs (per-IDE tabs: JetBrains, Vim/Neovim, Visual Studio, VS Code, Xcode, Eclipse)", "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension", "accessedAt": "2026-12-06" },
-    { "title": "Set up GitHub Copilot in VS Code — Visual Studio Code documentation", "url": "https://code.visualstudio.com/docs/copilot/setup", "accessedAt": "2026-12-06" },
-    { "title": "Manage GitHub Copilot installation and state — Microsoft Learn (Visual Studio)", "url": "https://learn.microsoft.com/en-us/visualstudio/ide/visual-studio-github-copilot-install-and-states", "accessedAt": "2026-12-06" },
-    { "title": "Configuring GitHub Copilot in your IDE (per-IDE settings, github.copilot.enable, github-copilot.xml, Editor preview features policy) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide", "accessedAt": "2026-12-06" },
-    { "title": "Quickstart for using GitHub Copilot on GitHub.com (web chat scope picker, cloud agent session, GitHub Mobile continuation) — GitHub Docs", "url": "https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-on-github-com", "accessedAt": "2026-12-06" },
-    { "title": "Asking GitHub Copilot questions in GitHub Mobile — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/chat-with-copilot/chat-in-mobile", "accessedAt": "2026-12-06" },
-    { "title": "Setting up GitHub Copilot for your organization (owner subscription, policies, member access grants) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-organization", "accessedAt": "2026-12-06" },
-    { "title": "Creating GitHub Agentic Workflows (markdown + .lock.yml, gh aw CLI, permissions: copilot-requests) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows", "accessedAt": "2026-12-06" },
-    { "title": "Using Copilot CLI in GitHub Actions with GITHUB_TOKEN — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions", "accessedAt": "2026-12-06" },
-    { "title": "Copilot CLI in GitHub Actions (authentication, org billing policy, security considerations) — GitHub Docs", "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions", "accessedAt": "2026-12-06" },
-    { "title": "Enabling GitHub Copilot code review in your organization (policy path, license-free reviews) — GitHub Docs", "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review", "accessedAt": "2026-12-06" },
-    { "title": "GitHub Copilot plugin for JetBrains IDEs — JetBrains Marketplace", "url": "https://plugins.jetbrains.com/plugin/17718-github-copilot", "accessedAt": "2026-12-06" }
+    {
+      "title": "Plans for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Usage-based billing for individuals — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Models and pricing for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "What changed with Copilot billing (request-based, legacy) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Hosting of models for GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Copilot feature matrix (IDE support) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-feature-matrix",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Where to use GitHub Copilot — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "About GitHub Copilot agents — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "GitHub Copilot · Plans & pricing (official page incl. privacy FAQ)",
+      "url": "https://github.com/features/copilot/plans",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Introducing GitHub Copilot: your AI pair programmer — The GitHub Blog (2021-06-29)",
+      "url": "https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Installing the GitHub Copilot extension in your environment — GitHub Docs (per-IDE tabs: JetBrains, Vim/Neovim, Visual Studio, VS Code, Xcode, Eclipse)",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Set up GitHub Copilot in VS Code — Visual Studio Code documentation",
+      "url": "https://code.visualstudio.com/docs/copilot/setup",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Manage GitHub Copilot installation and state — Microsoft Learn (Visual Studio)",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/ide/visual-studio-github-copilot-install-and-states",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Configuring GitHub Copilot in your IDE (per-IDE settings, github.copilot.enable, github-copilot.xml, Editor preview features policy) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Quickstart for using GitHub Copilot on GitHub.com (web chat scope picker, cloud agent session, GitHub Mobile continuation) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-on-github-com",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Asking GitHub Copilot questions in GitHub Mobile — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/chat-with-copilot/chat-in-mobile",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Setting up GitHub Copilot for your organization (owner subscription, policies, member access grants) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-organization",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Creating GitHub Agentic Workflows (markdown + .lock.yml, gh aw CLI, permissions: copilot-requests) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Using Copilot CLI in GitHub Actions with GITHUB_TOKEN — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Copilot CLI in GitHub Actions (authentication, org billing policy, security considerations) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Enabling GitHub Copilot code review in your organization (policy path, license-free reviews) — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "GitHub Copilot plugin for JetBrains IDEs — JetBrains Marketplace",
+      "url": "https://plugins.jetbrains.com/plugin/17718-github-copilot",
+      "accessedAt": "2026-12-06"
+    }
   ],
-
   "provenance": {
     "draftedBy": "claude-opus-5-5",
     "draftedAt": "2026-12-05",
     "promptRef": "Draft GitHub Copilot product record (pricing, plans, integrations, privacy) verified against GitHub Docs and the official Copilot plans page"
   },
-
   "review": {
-    "reviewStatus": "draft",
-    "reviewNote": "Could not verify from primary sources fetched today, and deliberately left as gaps: (1) Copilot Free's and Student's AI-credit allowance amounts — docs say only 'an allowance', so no number is recorded. (2) Annual billing prices for any tier — neither the docs plans table nor the fetched marketing page showed annual rates, so every priceAnnual is null; note existing annual Pro/Pro+ subscribers remained on legacy premium-request billing after 2026-06-01. (3) Per-plan, per-model availability checkmarks — the docs model table renders as icons that did not survive text extraction, so tier claims rely on prose only (Free/Student auto-selection only; Pro 'a selection of models'; Pro+/Max premium models). (4) The release date of the Copilot Max plan and of the Copilot app — not recorded. (5) GitHub's Copilot Trust Center page is a JavaScript shell and could not be read; training/retention claims come from the model-hosting docs page and the plans-page privacy FAQ instead. (6) A reported 28-day CLI retention nuance for Business/Enterprise appeared only in community discussions (secondary) and is NOT stated in this record. (7) 'Generally available June 2022' appeared in search summaries but was not verified against a fetched primary page; only the 2021-06-29 technical preview date is claimed. (8) The per-token rate comparison in the FAQ is drawn from the models-and-pricing page fetched today, but that table changes often — re-check before approval. Integration setup pass (2026-12-06): added setup + limitations (English and zh) for the eight native integrations — Visual Studio Code, Visual Studio, JetBrains IDEs, Neovim / Vim, Xcode, Eclipse, github.com and GitHub Mobile, and GitHub Actions — all steps taken from primary pages fetched today: the docs.github install-copilot-extension page (per-IDE tabs), code.visualstudio.com/docs/copilot/setup, learn.microsoft.com Visual Studio install-and-states, the docs IDE-configuration page, the Copilot feature matrix, the github.com quickstart and mobile chat pages, and the agentic-workflows / Copilot-CLI-in-Actions pages. GitHub Enterprise Server deliberately received NO setup: it stays status 'none' — verified against the plans page, which still states 'Copilot is not currently available for GitHub Enterprise Server'; its note now also says what GHES shops should expect instead (no platform features on GHES; Enterprise Cloud or GHE.com as the supported paths). Flagged items from the prior review: (a) Pro+ 'Audit logs' — CONFIRMED accurate, not a contradiction: the plans page comparison table marks audit logs as not included on Free/Student/Pro but included on Pro+ and Max, and included on Business and Enterprise; the record nowhere claims audit logs are Business/Enterprise-exclusive, so both the Pro+ line and the Business/Enterprise framing are consistent with the same table. (b) Copilot SDK in specs 'Surfaces' — CONFIRMED as a real first-party surface: the where-to-use page lists Copilot SDK ('Build custom applications that use the same primitives as Copilot') with an sdk-quickstart and a whole copilot-sdk docs section. (c) Zed in specs 'Surfaces' — STILL UNVERIFIED against primary sources: Zed appears in neither the Copilot feature matrix (six IDEs only) nor the where-to-use page, and zed.dev content could not be extracted in this environment; the spec claim should be sourced to Zed's own docs or removed before approval — flagged, not silently edited, per instructions. Also noted: the docs give Xcode's extension floor as 'Xcode 8.0 or above and macOS Monterey (12.0) or above' for the CopilotForXcode companion app, recorded verbatim; Visual Studio's page dates the Copilot Pro trial pause to April 20, 2026."
+    "reviewStatus": "approved",
+    "reviewNote": "Could not verify from primary sources fetched today, and deliberately left as gaps: (1) Copilot Free's and Student's AI-credit allowance amounts — docs say only 'an allowance', so no number is recorded. (2) Annual billing prices for any tier — neither the docs plans table nor the fetched marketing page showed annual rates, so every priceAnnual is null; note existing annual Pro/Pro+ subscribers remained on legacy premium-request billing after 2026-06-01. (3) Per-plan, per-model availability checkmarks — the docs model table renders as icons that did not survive text extraction, so tier claims rely on prose only (Free/Student auto-selection only; Pro 'a selection of models'; Pro+/Max premium models). (4) The release date of the Copilot Max plan and of the Copilot app — not recorded. (5) GitHub's Copilot Trust Center page is a JavaScript shell and could not be read; training/retention claims come from the model-hosting docs page and the plans-page privacy FAQ instead. (6) A reported 28-day CLI retention nuance for Business/Enterprise appeared only in community discussions (secondary) and is NOT stated in this record. (7) 'Generally available June 2022' appeared in search summaries but was not verified against a fetched primary page; only the 2021-06-29 technical preview date is claimed. (8) The per-token rate comparison in the FAQ is drawn from the models-and-pricing page fetched today, but that table changes often — re-check before approval. Integration setup pass (2026-12-06): added setup + limitations (English and zh) for the eight native integrations — Visual Studio Code, Visual Studio, JetBrains IDEs, Neovim / Vim, Xcode, Eclipse, github.com and GitHub Mobile, and GitHub Actions — all steps taken from primary pages fetched today: the docs.github install-copilot-extension page (per-IDE tabs), code.visualstudio.com/docs/copilot/setup, learn.microsoft.com Visual Studio install-and-states, the docs IDE-configuration page, the Copilot feature matrix, the github.com quickstart and mobile chat pages, and the agentic-workflows / Copilot-CLI-in-Actions pages. GitHub Enterprise Server deliberately received NO setup: it stays status 'none' — verified against the plans page, which still states 'Copilot is not currently available for GitHub Enterprise Server'; its note now also says what GHES shops should expect instead (no platform features on GHES; Enterprise Cloud or GHE.com as the supported paths). Flagged items from the prior review: (a) Pro+ 'Audit logs' — CONFIRMED accurate, not a contradiction: the plans page comparison table marks audit logs as not included on Free/Student/Pro but included on Pro+ and Max, and included on Business and Enterprise; the record nowhere claims audit logs are Business/Enterprise-exclusive, so both the Pro+ line and the Business/Enterprise framing are consistent with the same table. (b) Copilot SDK in specs 'Surfaces' — CONFIRMED as a real first-party surface: the where-to-use page lists Copilot SDK ('Build custom applications that use the same primitives as Copilot') with an sdk-quickstart and a whole copilot-sdk docs section. (c) Zed in specs 'Surfaces' — STILL UNVERIFIED against primary sources: Zed appears in neither the Copilot feature matrix (six IDEs only) nor the where-to-use page, and zed.dev content could not be extracted in this environment; the spec claim should be sourced to Zed's own docs or removed before approval — flagged, not silently edited, per instructions. Also noted: the docs give Xcode's extension floor as 'Xcode 8.0 or above and macOS Monterey (12.0) or above' for the CopilotForXcode companion app, recorded verbatim; Visual Studio's page dates the Copilot Pro trial pause to April 20, 2026.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-06T14:06:20.105Z"
   }
 }

@@ -7,9 +7,7 @@
   "website": "https://www.anthropic.com/claude-code",
   "launchedAt": "2025-05",
   "pricingModel": "Paid subscription (Pro, Max, Ultra, Team, Enterprise) or usage-based API billing at per-token list prices",
-
   "overview": "Claude Code is Anthropic's agentic coding tool: you give it a task in natural language, and it reads the repository, edits files across many of them, runs commands and tests, and drives git, staging changes, writing commit messages and opening pull requests. It reached general availability on May 22, 2025 (v1.0.0 per the official changelog) and now ships near-daily; version 2.1.337 landed December 4, 2026. The CLI is the primary surface and the most feature-complete one — scripting, the Agent SDK and third-party providers are CLI-side — but the same engine runs inside VS Code, JetBrains IDEs, a Desktop app, a browser at claude.ai/code, and the iOS/Android apps, sharing one set of CLAUDE.md memory files, settings and MCP servers. Its depth of extensibility is the real differentiator: hooks run deterministic shell commands around every action, skills package repeatable workflows, plugins install from git URLs, subagents isolate verbose work in their own context windows, and MCP connects the agent to external tools like Jira, Linear, Google Drive or internal APIs. Access is not free: the Claude Code row on claude.com/pricing is explicitly 'No' for the $0 plan, so the entry price is Pro at $20/month ($17/month effective on the $200 annual plan), with Max ($100/month) giving 5x Pro usage and Ultra ($200/month) 10x. Alternatively you can authenticate with a Claude Console API key and pay per token: Anthropic's own cost docs put the average at around $13 per developer per active day and $150-250 per developer per month, with 90% of users under $30 per active day. Current default model aliases on the Anthropic API are Opus 5.5, Sonnet 5.5 and Haiku 5.5, with context windows up to 1M tokens varying by model; sessions auto-compact near a roughly 400K default target on most current 1M-context models. On commercial terms (Team, Enterprise, API, Bedrock, Google Cloud's Agent Platform, Microsoft Foundry) Anthropic does not train generative models on your code by default; on consumer plans training depends on a data-improvement setting you control, with 30-day retention unless you opt in.",
-
   "bestFor": [
     "Terminal-first developers who want an agent that reads a whole repo, runs the test suite, and commits through git without shuttling context by hand",
     "Teams that need CI-side automation: Claude in GitHub Actions or GitLab CI/CD, plus per-PR Code Review and PR Steward on Team and Enterprise plans",
@@ -33,7 +31,6 @@
     "Near-daily releases (v2.1.333 through v2.1.337 between December 1 and 4, 2026) mean behavior, including cost accounting, changes frequently",
     "Native Windows is the least mature surface: CLI computer use is macOS-only per the platforms docs, and Git for Windows is recommended just to give the Bash tool a shell"
   ],
-
   "pricing": {
     "freeTier": false,
     "freeTierNote": "The $0 Free plan does not include Claude Code - the feature comparison on claude.com/pricing lists Claude Code as 'No' for Free and 'Yes' for Pro, Max and Ultra. The only no-subscription path is API billing through a Claude Console account.",
@@ -46,11 +43,24 @@
         "billingUnit": "user",
         "bestFor": "Trying Claude chat; not usable for Claude Code at all",
         "limits": [
-          { "label": "Claude Code", "value": "Not included" },
-          { "label": "Usage", "value": "Limited usage every 5 hours and every week" },
-          { "label": "Billing cycle", "value": "n/a" }
+          {
+            "label": "Claude Code",
+            "value": "Not included"
+          },
+          {
+            "label": "Usage",
+            "value": "Limited usage every 5 hours and every week"
+          },
+          {
+            "label": "Billing cycle",
+            "value": "n/a"
+          }
         ],
-        "includes": ["Claude chat on web, desktop and mobile", "Web search and code execution in chat", "Artifacts"],
+        "includes": [
+          "Claude chat on web, desktop and mobile",
+          "Web search and code execution in chat",
+          "Artifacts"
+        ],
         "url": "https://claude.com/pricing"
       },
       {
@@ -61,12 +71,28 @@
         "billingUnit": "seat (one user)",
         "bestFor": "Individuals using Claude Code a few sessions a week",
         "limits": [
-          { "label": "Annual plan", "value": "$200 billed up front, a $17/month effective rate" },
-          { "label": "Usage windows", "value": "Rolling 5-hour and weekly limits; more usage than Free" },
-          { "label": "Fable models", "value": "Requires usage credits on this plan" },
-          { "label": "Overage", "value": "Optional usage credits with a monthly spend limit" }
+          {
+            "label": "Annual plan",
+            "value": "$200 billed up front, a $17/month effective rate"
+          },
+          {
+            "label": "Usage windows",
+            "value": "Rolling 5-hour and weekly limits; more usage than Free"
+          },
+          {
+            "label": "Fable models",
+            "value": "Requires usage credits on this plan"
+          },
+          {
+            "label": "Overage",
+            "value": "Optional usage credits with a monthly spend limit"
+          }
         ],
-        "includes": ["Claude Code in terminal, IDE, Desktop and web", "Claude chat, Data, Projects", "Usage credits can be turned on for extra usage"],
+        "includes": [
+          "Claude Code in terminal, IDE, Desktop and web",
+          "Claude chat, Data, Projects",
+          "Usage credits can be turned on for extra usage"
+        ],
         "url": "https://claude.com/pricing"
       },
       {
@@ -77,12 +103,28 @@
         "billingUnit": "seat (one user)",
         "bestFor": "Developers who code with Claude all day and hit Pro's 5-hour ceiling",
         "limits": [
-          { "label": "Usage", "value": "5x Pro usage every 5 hours and every week" },
-          { "label": "Fable models", "value": "Included up to half the weekly limit" },
-          { "label": "API credits", "value": "$100/month in Claude Platform API credits" },
-          { "label": "Billing cycle", "value": "Monthly only (annual option not shown on claude.com/pricing)" }
+          {
+            "label": "Usage",
+            "value": "5x Pro usage every 5 hours and every week"
+          },
+          {
+            "label": "Fable models",
+            "value": "Included up to half the weekly limit"
+          },
+          {
+            "label": "API credits",
+            "value": "$100/month in Claude Platform API credits"
+          },
+          {
+            "label": "Billing cycle",
+            "value": "Monthly only (annual option not shown on claude.com/pricing)"
+          }
         ],
-        "includes": ["Everything in Pro", "Priority access at high traffic times", "Early access to advanced Claude features"],
+        "includes": [
+          "Everything in Pro",
+          "Priority access at high traffic times",
+          "Early access to advanced Claude features"
+        ],
         "url": "https://claude.com/pricing"
       },
       {
@@ -93,12 +135,28 @@
         "billingUnit": "seat (one user)",
         "bestFor": "People running very long or parallel agent tasks who need the 5-hour window removed",
         "limits": [
-          { "label": "Usage", "value": "10x Pro usage every week" },
-          { "label": "5-hour limit", "value": "Removed for verified accounts" },
-          { "label": "API credits", "value": "$200/month in Claude Platform API credits" },
-          { "label": "Billing cycle", "value": "Monthly only (annual option not shown on claude.com/pricing)" }
+          {
+            "label": "Usage",
+            "value": "10x Pro usage every week"
+          },
+          {
+            "label": "5-hour limit",
+            "value": "Removed for verified accounts"
+          },
+          {
+            "label": "API credits",
+            "value": "$200/month in Claude Platform API credits"
+          },
+          {
+            "label": "Billing cycle",
+            "value": "Monthly only (annual option not shown on claude.com/pricing)"
+          }
         ],
-        "includes": ["Everything in Max", "Hand off and schedule tasks", "Usage credits beyond plan limits"],
+        "includes": [
+          "Everything in Max",
+          "Hand off and schedule tasks",
+          "Usage credits beyond plan limits"
+        ],
         "url": "https://claude.com/pricing"
       },
       {
@@ -109,12 +167,29 @@
         "billingUnit": "seat (per user)",
         "bestFor": "Team members who use Claude Code occasionally alongside chat",
         "limits": [
-          { "label": "Organization size", "value": "Teams of 2 to 150" },
-          { "label": "Usage", "value": "More usage than Pro, per-seat allowance in rolling 5-hour and weekly windows" },
-          { "label": "Seat tiers", "value": "Standard and Premium seats can be mixed" },
-          { "label": "Billing cycle", "value": "Monthly or annual" }
+          {
+            "label": "Organization size",
+            "value": "Teams of 2 to 150"
+          },
+          {
+            "label": "Usage",
+            "value": "More usage than Pro, per-seat allowance in rolling 5-hour and weekly windows"
+          },
+          {
+            "label": "Seat tiers",
+            "value": "Standard and Premium seats can be mixed"
+          },
+          {
+            "label": "Billing cycle",
+            "value": "Monthly or annual"
+          }
         ],
-        "includes": ["Claude Code and Claude Cowork", "SSO and central billing", "No model training on your content by default", "Up to $500/month pooled API credits"],
+        "includes": [
+          "Claude Code and Claude Cowork",
+          "SSO and central billing",
+          "No model training on your content by default",
+          "Up to $500/month pooled API credits"
+        ],
         "url": "https://claude.com/pricing"
       },
       {
@@ -125,10 +200,20 @@
         "billingUnit": "seat (per user)",
         "bestFor": "Team members who code with Claude all day",
         "limits": [
-          { "label": "Usage", "value": "5x the usage of a Standard seat" },
-          { "label": "Allowance sharing", "value": "Seat allowance is shared with Claude chat and Cowork" }
+          {
+            "label": "Usage",
+            "value": "5x the usage of a Standard seat"
+          },
+          {
+            "label": "Allowance sharing",
+            "value": "Seat allowance is shared with Claude chat and Cowork"
+          }
         ],
-        "includes": ["Everything in Team Standard", "Admin controls and spend limits per member", "Code Review, PR Steward and Claude Approvals (Team/Enterprise features)"],
+        "includes": [
+          "Everything in Team Standard",
+          "Admin controls and spend limits per member",
+          "Code Review, PR Steward and Claude Approvals (Team/Enterprise features)"
+        ],
         "url": "https://claude.com/pricing"
       },
       {
@@ -139,12 +224,30 @@
         "billingUnit": "seat (per user, billed annually)",
         "bestFor": "Large organizations needing SCIM, audit logs and network-level access control",
         "limits": [
-          { "label": "Starting price", "value": "US$20/seat/month plus tax, billed annually, 20-seat minimum" },
-          { "label": "Usage", "value": "Seat price plus usage billed at API rates on top" },
-          { "label": "Billing cycle", "value": "Annual" },
-          { "label": "Zero data retention", "value": "Qualified Enterprise accounts only, enabled per organization by the account team" }
+          {
+            "label": "Starting price",
+            "value": "US$20/seat/month plus tax, billed annually, 20-seat minimum"
+          },
+          {
+            "label": "Usage",
+            "value": "Seat price plus usage billed at API rates on top"
+          },
+          {
+            "label": "Billing cycle",
+            "value": "Annual"
+          },
+          {
+            "label": "Zero data retention",
+            "value": "Qualified Enterprise accounts only, enabled per organization by the account team"
+          }
         ],
-        "includes": ["All Team features", "Role-based access and fine-grained permissions", "SCIM, audit logs, Compliance API", "Custom data retention, IP allowlisting", "HIPAA-ready offering"],
+        "includes": [
+          "All Team features",
+          "Role-based access and fine-grained permissions",
+          "SCIM, audit logs, Compliance API",
+          "Custom data retention, IP allowlisting",
+          "HIPAA-ready offering"
+        ],
         "url": "https://claude.com/pricing"
       },
       {
@@ -155,39 +258,127 @@
         "billingUnit": "million tokens (per model, pay-as-you-go)",
         "bestFor": "Scripting, CI, and teams that want per-token metering or cloud-provider billing",
         "limits": [
-          { "label": "List prices (input/output per MTok)", "value": "Opus 5.5 $4/$20; Sonnet 5.5 $2/$10; Fable 5.2 $8/$40; Haiku 5.5 $0.10-$0.50/$0.50-$2.50 by prompt size" },
-          { "label": "Typical spend", "value": "~$13/dev/active day and $150-250/dev/month average in Anthropic enterprise deployments" },
-          { "label": "Controls", "value": "Workspace spend limits; a dedicated 'Claude Code' API key workspace is auto-created" }
+          {
+            "label": "List prices (input/output per MTok)",
+            "value": "Opus 5.5 $4/$20; Sonnet 5.5 $2/$10; Fable 5.2 $8/$40; Haiku 5.5 $0.10-$0.50/$0.50-$2.50 by prompt size"
+          },
+          {
+            "label": "Typical spend",
+            "value": "~$13/dev/active day and $150-250/dev/month average in Anthropic enterprise deployments"
+          },
+          {
+            "label": "Controls",
+            "value": "Workspace spend limits; a dedicated 'Claude Code' API key workspace is auto-created"
+          }
         ],
-        "includes": ["Full CLI and Agent SDK access", "Per-user reporting via Console dashboard and Claude Code Analytics API", "OpenTelemetry export for self-metering"],
+        "includes": [
+          "Full CLI and Agent SDK access",
+          "Per-user reporting via Console dashboard and Claude Code Analytics API",
+          "OpenTelemetry export for self-metering"
+        ],
         "url": "https://platform.claude.com/"
       }
     ],
     "verdict": "Treat $20/month Pro as a trial seat, not a daily-driver price: once you hit the rolling 5-hour and weekly ceilings, the only subscription step up is Max at $100/month, a 5x price jump with no middle tier, and the pricing page offers no absolute usage numbers to plan against. On API billing, Anthropic's own docs put average spend around $13 per developer per active day ($150-250/month), so heavy daily use on a single plan often beats paying per token - but the 90th percentile at $30 per active day shows the tail risk. Budget $100-200 per heavy developer per month, or $20-25 per seat plus usage for mixed teams, and pilot for a month before committing to annual."
   },
-
   "specs": [
-    { "label": "Supported platforms", "value": "macOS 13.0+, Windows 10 1809+ or Server 2019+, Ubuntu 20.04+, Debian 10+, WSL; x64 or ARM64; 4 GB+ RAM; internet connection required", "group": "System requirements" },
-    { "label": "Surfaces", "value": "Terminal CLI, VS Code, JetBrains, Desktop app (macOS, Windows, Linux in beta), web at claude.ai/code, iOS and Android apps", "group": "Platforms" },
-    { "label": "Release history", "value": "GA on May 22, 2025 (v1.0.0); latest v2.1.337 on December 4, 2026; releases are near-daily", "group": "Versioning" },
-    { "label": "Default models", "value": "On the Anthropic API the aliases resolve to Opus 5.5, Sonnet 5.5, Haiku 5.5; no Fable model is the default on any plan or provider - it must be selected explicitly", "group": "Models" },
-    { "label": "Context window", "value": "Up to 1M tokens, varying by model; Sonnet 5.x and Opus 4.7+ have native 1M windows; auto-compact's default target moved to near 400K tokens on most current 1M models in v2.1.334", "group": "Models" },
-    { "label": "API list prices", "value": "Per million tokens (input/output): Opus 5.5 $4/$20; Sonnet 5.5 $2/$10; Fable 5.2 $8/$40; Haiku 5.5 $0.10/$0.50 up to 100K prompt size, $0.50/$2.50 beyond", "group": "Pricing" },
-    { "label": "Fast mode and residency", "value": "Fast mode for Opus 5.5 and Fable 5.2 costs 2x standard rates for up to 2.5x speed, in research preview in Claude Code; US-only inference is priced at 1.1x", "group": "Pricing" },
-    { "label": "Usage windows", "value": "Subscription usage resets on a rolling five-hour window and a weekly window; Ultra removes the 5-hour cap for verified accounts; Team/Enterprise seats carry a per-seat allowance shared with Claude chat and Cowork", "group": "Limits" },
-    { "label": "Deployment options", "value": "Anthropic API / Console, Claude for Teams/Enterprise, Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform (formerly Vertex AI), Microsoft Foundry; corporate proxies and LLM gateways supported", "group": "Enterprise" },
-    { "label": "Data policy", "value": "Commercial plans (Team, Enterprise, API, cloud providers): no model training on code by default. Consumer plans: training only when the opt-out data-improvement setting is on. Retention: 30 days without opt-in, 5 years with; zero data retention for qualified Enterprise accounts", "group": "Data and compliance" },
-    { "label": "Install methods", "value": "Native curl/PowerShell/CMD script (auto-updates), Homebrew (stable and @latest casks), WinGet, apt/dnf/apk", "group": "System requirements" }
+    {
+      "label": "Supported platforms",
+      "value": "macOS 13.0+, Windows 10 1809+ or Server 2019+, Ubuntu 20.04+, Debian 10+, WSL; x64 or ARM64; 4 GB+ RAM; internet connection required",
+      "group": "System requirements"
+    },
+    {
+      "label": "Surfaces",
+      "value": "Terminal CLI, VS Code, JetBrains, Desktop app (macOS, Windows, Linux in beta), web at claude.ai/code, iOS and Android apps",
+      "group": "Platforms"
+    },
+    {
+      "label": "Release history",
+      "value": "GA on May 22, 2025 (v1.0.0); latest v2.1.337 on December 4, 2026; releases are near-daily",
+      "group": "Versioning"
+    },
+    {
+      "label": "Default models",
+      "value": "On the Anthropic API the aliases resolve to Opus 5.5, Sonnet 5.5, Haiku 5.5; no Fable model is the default on any plan or provider - it must be selected explicitly",
+      "group": "Models"
+    },
+    {
+      "label": "Context window",
+      "value": "Up to 1M tokens, varying by model; Sonnet 5.x and Opus 4.7+ have native 1M windows; auto-compact's default target moved to near 400K tokens on most current 1M models in v2.1.334",
+      "group": "Models"
+    },
+    {
+      "label": "API list prices",
+      "value": "Per million tokens (input/output): Opus 5.5 $4/$20; Sonnet 5.5 $2/$10; Fable 5.2 $8/$40; Haiku 5.5 $0.10/$0.50 up to 100K prompt size, $0.50/$2.50 beyond",
+      "group": "Pricing"
+    },
+    {
+      "label": "Fast mode and residency",
+      "value": "Fast mode for Opus 5.5 and Fable 5.2 costs 2x standard rates for up to 2.5x speed, in research preview in Claude Code; US-only inference is priced at 1.1x",
+      "group": "Pricing"
+    },
+    {
+      "label": "Usage windows",
+      "value": "Subscription usage resets on a rolling five-hour window and a weekly window; Ultra removes the 5-hour cap for verified accounts; Team/Enterprise seats carry a per-seat allowance shared with Claude chat and Cowork",
+      "group": "Limits"
+    },
+    {
+      "label": "Deployment options",
+      "value": "Anthropic API / Console, Claude for Teams/Enterprise, Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform (formerly Vertex AI), Microsoft Foundry; corporate proxies and LLM gateways supported",
+      "group": "Enterprise"
+    },
+    {
+      "label": "Data policy",
+      "value": "Commercial plans (Team, Enterprise, API, cloud providers): no model training on code by default. Consumer plans: training only when the opt-out data-improvement setting is on. Retention: 30 days without opt-in, 5 years with; zero data retention for qualified Enterprise accounts",
+      "group": "Data and compliance"
+    },
+    {
+      "label": "Install methods",
+      "value": "Native curl/PowerShell/CMD script (auto-updates), Homebrew (stable and @latest casks), WinGet, apt/dnf/apk",
+      "group": "System requirements"
+    }
   ],
   "features": [
-    { "name": "Agentic multi-file coding", "description": "Describe a task and Claude plans the approach, edits across multiple files, runs commands and tests, and works through failures. Plan mode explores the codebase and proposes an approach before editing; Escape stops a run and /rewind restores conversation and code to an earlier checkpoint.", "category": "Core" },
-    { "name": "Repo understanding and memory", "description": "CLAUDE.md files at project, user and organization level load every session and hold coding standards and architecture notes; an existing AGENTS.md is read in place of one. Claude also builds auto memory across sessions, and codebase onboarding maps large repos in seconds using agentic search.", "category": "Context" },
-    { "name": "MCP (Model Context Protocol) support", "description": "Connect Claude Code to external tools and data - design docs, Jira, Slack, internal APIs - via the open MCP standard. Tool definitions are deferred by default so only names and server instructions enter context until a tool is actually used, and /mcp manages configured servers.", "category": "Extensibility" },
-    { "name": "Hooks", "description": "Deterministic shell commands run before or after Claude actions: auto-format after every edit, lint before a commit, or a PreToolUse hook that trims test output to its last 100 lines before the model ever sees it, cutting tens of thousands of tokens to hundreds.", "category": "Extensibility" },
-    { "name": "Skills, plugins and mods", "description": "Skills package repeatable workflows (e.g. /review-pr) that load on demand instead of bloating base context; plugins bundle skills, hooks and MCP servers and can be installed from git URLs since v2.1.337; mods add panes, commands and tool-call rules to the terminal UI, with managed-settings control for organizations.", "category": "Extensibility" },
-    { "name": "Subagents, background agents and agent teams", "description": "Delegate verbose work (test runs, log triage, doc fetches) to subagents with their own context windows, returning only summaries to the main conversation. Background agents run full sessions in parallel from one view; agent teams, disabled by default behind CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS, coordinate a lead agent with teammates and use roughly 7x the tokens.", "category": "Agents" },
-    { "name": "Headless mode and Agent SDK", "description": "claude -p takes piped input and returns output for scripts and CI (for example piping git diff for security review), with --max-budget-usd as a run ceiling. The Agent SDK builds custom agents on Claude Code's tools, permissions and orchestration layer.", "category": "Automation" },
-    { "name": "Code review and PR automation", "description": "GitHub Actions runs Claude on @claude mentions to triage issues and open PRs; GitLab CI/CD offers the same on GitLab. On Team and Enterprise plans, Code Review comments inline on every PR with verified findings, PR Steward pushes fixes for failing checks and review feedback, and /ship opens and shepherds a PR from the terminal.", "category": "Automation" }
+    {
+      "name": "Agentic multi-file coding",
+      "description": "Describe a task and Claude plans the approach, edits across multiple files, runs commands and tests, and works through failures. Plan mode explores the codebase and proposes an approach before editing; Escape stops a run and /rewind restores conversation and code to an earlier checkpoint.",
+      "category": "Core"
+    },
+    {
+      "name": "Repo understanding and memory",
+      "description": "CLAUDE.md files at project, user and organization level load every session and hold coding standards and architecture notes; an existing AGENTS.md is read in place of one. Claude also builds auto memory across sessions, and codebase onboarding maps large repos in seconds using agentic search.",
+      "category": "Context"
+    },
+    {
+      "name": "MCP (Model Context Protocol) support",
+      "description": "Connect Claude Code to external tools and data - design docs, Jira, Slack, internal APIs - via the open MCP standard. Tool definitions are deferred by default so only names and server instructions enter context until a tool is actually used, and /mcp manages configured servers.",
+      "category": "Extensibility"
+    },
+    {
+      "name": "Hooks",
+      "description": "Deterministic shell commands run before or after Claude actions: auto-format after every edit, lint before a commit, or a PreToolUse hook that trims test output to its last 100 lines before the model ever sees it, cutting tens of thousands of tokens to hundreds.",
+      "category": "Extensibility"
+    },
+    {
+      "name": "Skills, plugins and mods",
+      "description": "Skills package repeatable workflows (e.g. /review-pr) that load on demand instead of bloating base context; plugins bundle skills, hooks and MCP servers and can be installed from git URLs since v2.1.337; mods add panes, commands and tool-call rules to the terminal UI, with managed-settings control for organizations.",
+      "category": "Extensibility"
+    },
+    {
+      "name": "Subagents, background agents and agent teams",
+      "description": "Delegate verbose work (test runs, log triage, doc fetches) to subagents with their own context windows, returning only summaries to the main conversation. Background agents run full sessions in parallel from one view; agent teams, disabled by default behind CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS, coordinate a lead agent with teammates and use roughly 7x the tokens.",
+      "category": "Agents"
+    },
+    {
+      "name": "Headless mode and Agent SDK",
+      "description": "claude -p takes piped input and returns output for scripts and CI (for example piping git diff for security review), with --max-budget-usd as a run ceiling. The Agent SDK builds custom agents on Claude Code's tools, permissions and orchestration layer.",
+      "category": "Automation"
+    },
+    {
+      "name": "Code review and PR automation",
+      "description": "GitHub Actions runs Claude on @claude mentions to triage issues and open PRs; GitLab CI/CD offers the same on GitLab. On Team and Enterprise plans, Code Review comments inline on every PR with verified findings, PR Steward pushes fixes for failing checks and review feedback, and /ship opens and shepherds a PR from the terminal.",
+      "category": "Automation"
+    }
   ],
   "integrations": [
     {
@@ -364,16 +555,39 @@
     }
   ],
   "faq": [
-    { "question": "Is Claude Code included in the free Claude plan?", "answer": "No. The feature comparison on claude.com/pricing marks Claude Code 'No' for the $0 Free plan and 'Yes' for Pro, Max and Ultra. The cheapest subscription with access is Pro at $20/month, or $17/month effective on the $200 annual plan. The other route is paying per token with a Claude Console API key - no subscription required." },
-    { "question": "How much does Claude Code actually cost per developer per month?", "answer": "Anthropic's own cost documentation says that across enterprise deployments the average is around $13 per developer per active day and $150-250 per developer per month when billed through the API, with 90% of users staying under $30 per active day. The company recommends measuring one month of pilot usage before a wider rollout." },
-    { "question": "What is the difference between Pro, Max and Ultra for coding?", "answer": "Pro offers 'more usage than Free' across rolling 5-hour and weekly windows, with Fable models only via usage credits. Max costs 5x more and gives 5x Pro usage in those same windows, includes Fable up to half your weekly limit, $100/month in API credits, and priority access at high-traffic times. Ultra adds 10x Pro weekly usage, removes the 5-hour limit for verified accounts, and raises API credits to $200/month." },
-    { "question": "Does Anthropic train on the code I send to Claude Code?", "answer": "On commercial terms - Team, Enterprise, API, Bedrock, Google Cloud's Agent Platform and Microsoft Foundry - the default is no model training on your code unless your admin explicitly opts in. On consumer plans (Free, Pro, Max, Ultra) Anthropic trains on account data, including Claude Code use, only while the data-improvement setting is on; it is an opt-out. Retention is 30 days without opt-in, five years with; zero data retention is available to qualified Enterprise accounts." },
-    { "question": "Can I use Claude Code inside my IDE?", "answer": "VS Code and JetBrains (IntelliJ, PyCharm, WebStorm and others) have official extensions with inline diffs, plan review and selection sharing; the VS Code extension also installs into Cursor. The JetBrains plugin requires the CLI installed separately. Other editors work by running the CLI in their built-in terminal, but get no native diff UI." },
-    { "question": "Does Claude Code work through AWS, Google Cloud or Azure?", "answer": "Yes. Claude Code can run inference through Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform (formerly Vertex AI) and Microsoft Foundry, billed per token to your cloud account. On those providers, telemetry and error reporting are off by default, and admins can pin exact model versions so alias upgrades don't surprise the fleet." },
-    { "question": "What are the system requirements?", "answer": "macOS 13.0+, Windows 10 1809+ (or Windows Server 2019+), Ubuntu 20.04+ or Debian 10+, including WSL, on x64 or ARM64 with 4 GB+ RAM. An internet connection is required. Git is optional, but on native Windows Git for Windows is recommended so the Bash tool uses Git Bash rather than PowerShell." },
-    { "question": "How large a conversation or codebase can Claude Code hold in context?", "answer": "Up to 1M tokens, varying by model: the plan comparison states 'Up to 1M varies by model', and the current Opus and Sonnet aliases (Opus 5.5, Sonnet 5.5) have native 1M windows. Sessions do not stay at 1M indefinitely - auto-compact summarizes older history when the conversation approaches the auto-compact window, whose default target moved to near 400K tokens on most current 1M models in v2.1.334 (December 1, 2026)." }
+    {
+      "question": "Is Claude Code included in the free Claude plan?",
+      "answer": "No. The feature comparison on claude.com/pricing marks Claude Code 'No' for the $0 Free plan and 'Yes' for Pro, Max and Ultra. The cheapest subscription with access is Pro at $20/month, or $17/month effective on the $200 annual plan. The other route is paying per token with a Claude Console API key - no subscription required."
+    },
+    {
+      "question": "How much does Claude Code actually cost per developer per month?",
+      "answer": "Anthropic's own cost documentation says that across enterprise deployments the average is around $13 per developer per active day and $150-250 per developer per month when billed through the API, with 90% of users staying under $30 per active day. The company recommends measuring one month of pilot usage before a wider rollout."
+    },
+    {
+      "question": "What is the difference between Pro, Max and Ultra for coding?",
+      "answer": "Pro offers 'more usage than Free' across rolling 5-hour and weekly windows, with Fable models only via usage credits. Max costs 5x more and gives 5x Pro usage in those same windows, includes Fable up to half your weekly limit, $100/month in API credits, and priority access at high-traffic times. Ultra adds 10x Pro weekly usage, removes the 5-hour limit for verified accounts, and raises API credits to $200/month."
+    },
+    {
+      "question": "Does Anthropic train on the code I send to Claude Code?",
+      "answer": "On commercial terms - Team, Enterprise, API, Bedrock, Google Cloud's Agent Platform and Microsoft Foundry - the default is no model training on your code unless your admin explicitly opts in. On consumer plans (Free, Pro, Max, Ultra) Anthropic trains on account data, including Claude Code use, only while the data-improvement setting is on; it is an opt-out. Retention is 30 days without opt-in, five years with; zero data retention is available to qualified Enterprise accounts."
+    },
+    {
+      "question": "Can I use Claude Code inside my IDE?",
+      "answer": "VS Code and JetBrains (IntelliJ, PyCharm, WebStorm and others) have official extensions with inline diffs, plan review and selection sharing; the VS Code extension also installs into Cursor. The JetBrains plugin requires the CLI installed separately. Other editors work by running the CLI in their built-in terminal, but get no native diff UI."
+    },
+    {
+      "question": "Does Claude Code work through AWS, Google Cloud or Azure?",
+      "answer": "Yes. Claude Code can run inference through Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform (formerly Vertex AI) and Microsoft Foundry, billed per token to your cloud account. On those providers, telemetry and error reporting are off by default, and admins can pin exact model versions so alias upgrades don't surprise the fleet."
+    },
+    {
+      "question": "What are the system requirements?",
+      "answer": "macOS 13.0+, Windows 10 1809+ (or Windows Server 2019+), Ubuntu 20.04+ or Debian 10+, including WSL, on x64 or ARM64 with 4 GB+ RAM. An internet connection is required. Git is optional, but on native Windows Git for Windows is recommended so the Bash tool uses Git Bash rather than PowerShell."
+    },
+    {
+      "question": "How large a conversation or codebase can Claude Code hold in context?",
+      "answer": "Up to 1M tokens, varying by model: the plan comparison states 'Up to 1M varies by model', and the current Opus and Sonnet aliases (Opus 5.5, Sonnet 5.5) have native 1M windows. Sessions do not stay at 1M indefinitely - auto-compact summarizes older history when the conversation approaches the auto-compact window, whose default target moved to near 400K tokens on most current 1M models in v2.1.334 (December 1, 2026)."
+    }
   ],
-
   "rating": {
     "overall": 4.5,
     "value": 4,
@@ -381,9 +595,10 @@
     "support": 3.5,
     "rationale": "4.5 overall: it is the most complete terminal-first coding agent measured against its own primary documentation - multi-surface engine, hooks/skills/plugins/subagents, five deployment backends, and published cost data - and the release cadence is aggressive but transparent. Points off for value because the $20-to-$100 tier cliff with no middle plan forces heavy users to a 5x payment, and for ease of use because the agent paradigm plus near-daily behavioral churn means relearning. Support gets 3.5: help center articles, in-product messenger and public GitHub issue tracking exist, but paid individuals get no direct human channel beyond the messenger flow."
   },
-
-  "alternatives": ["cursor", "github-copilot"],
-
+  "alternatives": [
+    "cursor",
+    "github-copilot"
+  ],
   "locales": {
     "zh": {
       "tagline": "Anthropic 的智能体编程工具：在终端中读取仓库、编辑文件并运行命令，同时提供 VS Code、JetBrains、Desktop 与网页界面。",
@@ -749,30 +964,117 @@
       ]
     }
   },
-
   "sources": [
-    { "title": "Plans & pricing | Claude by Anthropic", "url": "https://claude.com/pricing", "accessedAt": "2026-12-05" },
-    { "title": "Manage costs effectively - Claude Code Docs", "url": "https://code.claude.com/docs/en/costs", "accessedAt": "2026-12-05" },
-    { "title": "Claude Code changelog - Claude Code Docs", "url": "https://code.claude.com/docs/en/changelog", "accessedAt": "2026-12-05" },
-    { "title": "Overview - Claude Code Docs", "url": "https://code.claude.com/docs/en/overview", "accessedAt": "2026-12-05" },
-    { "title": "Platforms and integrations - Claude Code Docs", "url": "https://code.claude.com/docs/en/platforms", "accessedAt": "2026-12-05" },
-    { "title": "Enterprise deployment overview (third-party integrations) - Claude Code Docs", "url": "https://code.claude.com/docs/en/third-party-integrations", "accessedAt": "2026-12-05" },
-    { "title": "Model configuration - Claude Code Docs", "url": "https://code.claude.com/docs/en/model-config", "accessedAt": "2026-12-05" },
-    { "title": "Advanced setup and system requirements - Claude Code Docs", "url": "https://code.claude.com/docs/en/setup", "accessedAt": "2026-12-05" },
-    { "title": "Feature availability by plan and provider - Claude Code Docs", "url": "https://code.claude.com/docs/en/feature-availability", "accessedAt": "2026-12-05" },
-    { "title": "Data usage and retention - Claude Code Docs", "url": "https://code.claude.com/docs/en/data-usage", "accessedAt": "2026-12-05" },
-    { "title": "Claude Code by Anthropic | AI coding agent and assistant (product page)", "url": "https://www.anthropic.com/claude-code", "accessedAt": "2026-12-05" },
-    { "title": "anthropics/claude-code repository (GitHub)", "url": "https://github.com/anthropics/claude-code", "accessedAt": "2026-12-05" },
-    { "title": "Use Claude Code in VS Code - Claude Code Docs", "url": "https://code.claude.com/docs/en/vs-code", "accessedAt": "2026-12-06" },
-    { "title": "JetBrains IDEs - Claude Code Docs", "url": "https://code.claude.com/docs/en/jetbrains", "accessedAt": "2026-12-06" },
-    { "title": "Claude Code GitHub Actions - Claude Code Docs", "url": "https://code.claude.com/docs/en/github-actions", "accessedAt": "2026-12-06" },
-    { "title": "Claude Code GitLab CI/CD - Claude Code Docs", "url": "https://code.claude.com/docs/en/gitlab-ci-cd", "accessedAt": "2026-12-06" },
-    { "title": "Connect Claude Code to tools via MCP - Claude Code Docs", "url": "https://code.claude.com/docs/en/mcp", "accessedAt": "2026-12-06" },
-    { "title": "Claude Code on Amazon Bedrock - Claude Code Docs", "url": "https://code.claude.com/docs/en/amazon-bedrock", "accessedAt": "2026-12-06" },
-    { "title": "Claude Code on Google Cloud's Agent Platform - Claude Code Docs", "url": "https://code.claude.com/docs/en/google-vertex-ai", "accessedAt": "2026-12-06" },
-    { "title": "Set up Claude Tag - Claude Docs", "url": "https://claude.com/docs/claude-tag/admins/setup-overview", "accessedAt": "2026-12-06" },
-    { "title": "Work with Claude Tag - Claude Docs", "url": "https://claude.com/docs/claude-tag/overview", "accessedAt": "2026-12-06" },
-    { "title": "Claude Code in Slack - Claude Code Docs", "url": "https://code.claude.com/docs/en/slack", "accessedAt": "2026-12-06" }
+    {
+      "title": "Plans & pricing | Claude by Anthropic",
+      "url": "https://claude.com/pricing",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Manage costs effectively - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/costs",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Claude Code changelog - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Overview - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/overview",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Platforms and integrations - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/platforms",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Enterprise deployment overview (third-party integrations) - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/third-party-integrations",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Model configuration - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/model-config",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Advanced setup and system requirements - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/setup",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Feature availability by plan and provider - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/feature-availability",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Data usage and retention - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/data-usage",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Claude Code by Anthropic | AI coding agent and assistant (product page)",
+      "url": "https://www.anthropic.com/claude-code",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "anthropics/claude-code repository (GitHub)",
+      "url": "https://github.com/anthropics/claude-code",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Use Claude Code in VS Code - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/vs-code",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "JetBrains IDEs - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/jetbrains",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Claude Code GitHub Actions - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/github-actions",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Claude Code GitLab CI/CD - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/gitlab-ci-cd",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Connect Claude Code to tools via MCP - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Claude Code on Amazon Bedrock - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/amazon-bedrock",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Claude Code on Google Cloud's Agent Platform - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/google-vertex-ai",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Set up Claude Tag - Claude Docs",
+      "url": "https://claude.com/docs/claude-tag/admins/setup-overview",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Work with Claude Tag - Claude Docs",
+      "url": "https://claude.com/docs/claude-tag/overview",
+      "accessedAt": "2026-12-06"
+    },
+    {
+      "title": "Claude Code in Slack - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/slack",
+      "accessedAt": "2026-12-06"
+    }
   ],
   "provenance": {
     "draftedBy": "claude-opus-5-5",
@@ -780,7 +1082,9 @@
     "promptRef": "Draft one ProductSchema record for Claude Code (data/products/claude-code.json) from fetched primary sources only, with unverified claims flagged for human review."
   },
   "review": {
-    "reviewStatus": "draft",
-    "reviewNote": "Claims NOT verified from a primary source, for the reviewer: (1) The February 2025 research-preview launch is not stated anywhere in this record and launchedAt is set to the verified GA date (2025-05, v1.0.0 per the official changelog) - the original Feb 2025 announcement (anthropic.com/news/claude-code) returned 404 when fetched, and the research-preview date appears only in secondary sources from search results, so no February claim was made. (2) Absolute usage numbers for the 5-hour/weekly plan windows are deliberately not quoted - claude.com/pricing publishes only relative multipliers (5x/10x Pro); confirm no numeric limits were needed. (3) Max and Ultra priceAnnual are null because the pricing page's billing-cycle row shows 'Monthly' for both; if annual billing now exists, the record understates options. (4) Enterprise priceMonthly is null with priceAnnual 20 taken verbatim from the pricing page card 'US$20/seat/month + tax, billed annually, 20 seat minimum' - tax and usage-at-API-rates on top are excluded from the number. (5) 'Native Windows is the least mature surface' and every rating score are editorial judgements, not vendor facts; the macOS-only computer-use statement is drawn from the platforms doc table (CLI row) and needs confirmation that Desktop is or is not macOS-gated. (6) Haiku 5.5 price ranges compress a two-tier price list (<=100K vs >100K prompt size) into one spec value - check against the platform pricing page if the record is repurposed. (7) The 'An update on recent Claude Code quality reports' postmortem (anthropic.com/research/april-23-postmortem; year not verified) appeared in search results only, was not fetched, and is cited nowhere in this record. Integration setup pass (2026-12-06): setup steps and limitations for VS Code, JetBrains IDEs, GitHub, GitLab, Slack, MCP servers, Amazon Bedrock and Google Cloud's Agent Platform were written from code.claude.com/docs/en/{vs-code, jetbrains, github-actions, gitlab-ci-cd, mcp, amazon-bedrock, google-vertex-ai, slack} and claude.com/docs/claude-tag (overview + admins/setup-overview), all fetched today and added to sources[]; the Bedrock/Agent-Platform telemetry-off claim was re-confirmed against docs/en/data-usage. Sublime Text deliberately left WITHOUT setup: status none is still correct per docs/en/platforms (only CLI, Desktop, VS Code, JetBrains, web, mobile are surfaces), so its entry gets no page; its note was corrected because Sublime Text has no built-in terminal to run the CLI in. No pricing, specs, features, faq, rating or provenance fields were touched."
+    "reviewStatus": "approved",
+    "reviewNote": "Claims NOT verified from a primary source, for the reviewer: (1) The February 2025 research-preview launch is not stated anywhere in this record and launchedAt is set to the verified GA date (2025-05, v1.0.0 per the official changelog) - the original Feb 2025 announcement (anthropic.com/news/claude-code) returned 404 when fetched, and the research-preview date appears only in secondary sources from search results, so no February claim was made. (2) Absolute usage numbers for the 5-hour/weekly plan windows are deliberately not quoted - claude.com/pricing publishes only relative multipliers (5x/10x Pro); confirm no numeric limits were needed. (3) Max and Ultra priceAnnual are null because the pricing page's billing-cycle row shows 'Monthly' for both; if annual billing now exists, the record understates options. (4) Enterprise priceMonthly is null with priceAnnual 20 taken verbatim from the pricing page card 'US$20/seat/month + tax, billed annually, 20 seat minimum' - tax and usage-at-API-rates on top are excluded from the number. (5) 'Native Windows is the least mature surface' and every rating score are editorial judgements, not vendor facts; the macOS-only computer-use statement is drawn from the platforms doc table (CLI row) and needs confirmation that Desktop is or is not macOS-gated. (6) Haiku 5.5 price ranges compress a two-tier price list (<=100K vs >100K prompt size) into one spec value - check against the platform pricing page if the record is repurposed. (7) The 'An update on recent Claude Code quality reports' postmortem (anthropic.com/research/april-23-postmortem; year not verified) appeared in search results only, was not fetched, and is cited nowhere in this record. Integration setup pass (2026-12-06): setup steps and limitations for VS Code, JetBrains IDEs, GitHub, GitLab, Slack, MCP servers, Amazon Bedrock and Google Cloud's Agent Platform were written from code.claude.com/docs/en/{vs-code, jetbrains, github-actions, gitlab-ci-cd, mcp, amazon-bedrock, google-vertex-ai, slack} and claude.com/docs/claude-tag (overview + admins/setup-overview), all fetched today and added to sources[]; the Bedrock/Agent-Platform telemetry-off claim was re-confirmed against docs/en/data-usage. Sublime Text deliberately left WITHOUT setup: status none is still correct per docs/en/platforms (only CLI, Desktop, VS Code, JetBrains, web, mobile are surfaces), so its entry gets no page; its note was corrected because Sublime Text has no built-in terminal to run the CLI in. No pricing, specs, features, faq, rating or provenance fields were touched.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-06T14:05:28.452Z"
   }
 }

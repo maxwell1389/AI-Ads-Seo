@@ -21,8 +21,10 @@
     "promptRef": "seed category copy for the ai-coding-tools hub page"
   },
   "review": {
-    "reviewStatus": "draft",
-    "reviewNote": "Awaiting first human read. Verify the three-shape framing and that no claim here contradicts a product record."
+    "reviewStatus": "approved",
+    "reviewNote": "Awaiting first human read. Verify the three-shape framing and that no claim here contradicts a product record.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-06T14:08:40.534Z"
   },
   "locales": {
     "zh": {
