@@ -10,8 +10,8 @@ import { localizedProduct, publishableRoutes, routeFor } from "@/lib/store";
  *
  * Every `/zh/...` page is composed by the same `composePage` that builds the
  * English one, differing only in the `locale` carried by its `Route`. Mirroring
- * eleven route files would duplicate that wiring eleven times and give eleven
- * chances for the two languages to diverge.
+ * every route file would duplicate that wiring once per route and give each
+ * copy its own chance to diverge from the other language.
  *
  * `/zh/methodology` and `/zh/contact` have their own route files, which take
  * precedence over this catch-all — they are hand-authored pages, not composed
@@ -49,14 +49,14 @@ export default async function ZhPage({ params }: Props) {
   const page = route ? composePage(route) : undefined;
   if (!route || !page) notFound();
 
-  const isProductPage = ["product", "pricing", "alternatives", "integration"].includes(
-    route.archetype,
-  );
-  return (
-    <PageView
-      page={page}
-      product={isProductPage ? localizedProduct(route.entities[0]!, "zh") : undefined}
-     
-    />
-  );
+  /*
+   * Only the style archetype is about a single record, so only it carries a
+   * product down to PageView (for the Product/Offer JSON-LD). `localizedProduct`
+   * returns the translated record, or undefined when the style is not fully
+   * translated — in which case there is no route here in the first place.
+   * Home, styles-index and category pages list records; they need none.
+   */
+  const product =
+    route.archetype === "style" ? localizedProduct(route.entities[0]!, "zh") : undefined;
+  return <PageView page={page} product={product} />;
 }

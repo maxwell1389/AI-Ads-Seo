@@ -1,0 +1,80 @@
+{
+  "slug": "2404",
+  "name": "2404 floral bustier high-waist set",
+  "styleNo": "2404",
+  "category": "high-waist-sets",
+  "tagline": "Underwired bustier top and high-waisted bottoms in black-and-white floral; one colourway listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/2404/image22.jpeg",
+      "alt": "Outdoor shot of a black bustier-style top with white floral print, wide adjustable double straps, seamed undercup shaping and a rectangular buckle at the centre front, worn with matching printed high-waisted bottoms with a gathered waistband and front tie.",
+      "colorway": "black"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "black"
+  ],
+  "price": {
+    "amount": 45,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a structured bustier band on black fabric scattered with white flowers and fern-like leaves. Each cup is seamed into panels that lift toward the centre, and the two cups bridge through a square buckle fixed at the middle of the bust line. Over each shoulder the straps run double and wide, in plain white, with sliders for adjusting the length.\n\nThe bottoms carry the same black floral print as a high waist that rises to the natural waistline, gathered into a ruffled paper-bag edge and finished with a thin self-fabric tie knotted at the centre front. The photo crops below the hips, so the leg line of the bottoms is not visible; only the waist, tie and printed fabric can be confirmed from the frame.",
+  "features": [
+    "Panelled undercup seams on both cups",
+    "Square centre buckle at the bust bridge",
+    "Wide double white straps with sliders",
+    "Black ground with white floral print",
+    "Paper-bag gathered waistband with front tie"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "带钢圈束胸上衣配高腰裤，黑白花卉印花；列出一种配色，尺码 S 至 XL。",
+      "design": "上装是一件带有结构的束胸式带面，黑色的布面上散落着白色的花朵和类似蕨类叶子的纹样。每一片罩杯都由好几块裁片沿着边缘缝合而成，从两侧向中间的方向托举聚拢，两片罩杯在胸线正中的位置通过一枚方形的扣环相互连接起来，横跨连接成一座小桥。两个肩头上的带子都是加宽的双层肩带，两条都是素净的白色，带子上配有滑扣，用来随意调节肩带的长短。\n\n下装沿用同样的黑底白花印花，它的腰头一直向上提，收到自然腰际的位置，腰头的上缘抽褶收成一圈蓬松的纸袋边，正中间系着一条同种面料裁出的细带，打好了一个结。这一张照片在胯部以下的位置就被裁掉了，裤腿的线条看不到，从画面里能够确认的只有腰头、系带和印花布料本身这几处，其余的部分一概看不到。",
+      "features": [
+        "两片罩杯下方均有拼片接缝",
+        "胸线正中的方形扣环过桥",
+        "白色宽双肩带，带调节滑扣",
+        "黑底白色花卉印花布",
+        "纸袋式抽褶腰头配前系带"
+      ],
+      "colors": {
+        "black": "黑"
+      },
+      "faq": [],
+      "name": "2404 碎花束胸高腰套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 24",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row24",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image22.jpeg",
+      "url": "odata/media/image22.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The photo crops below the hip, so whether the bottoms are shorts, a skirt or briefs cannot be confirmed from the frame.\n- This is the highest unit price on the sheet (45 CNY); no reason is recorded for it.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:33.428Z"
+  }
+}

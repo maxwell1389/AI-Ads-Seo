@@ -1,0 +1,105 @@
+{
+  "slug": "8812",
+  "name": "8812 textured bandeau and string sets",
+  "styleNo": "8812",
+  "category": "bikinis",
+  "tagline": "Textured bandeau set, pleated string set and a skirted pairing shown; three colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/8812/image29.jpeg",
+      "alt": "Indoor shot of a pale blue textured strapless bandeau with a wide twisted centre panel and matching high-cut briefs with a pointed V front.",
+      "colorway": "blue"
+    },
+    {
+      "src": "/styles/8812/image30.jpeg",
+      "alt": "Close-up of a neon green micro-pleated triangle halter bikini with a rope-tie string at one hip and a rose-red lining visible along the edges.",
+      "colorway": "green"
+    },
+    {
+      "src": "/styles/8812/image31.jpeg",
+      "alt": "Mirror selfie showing a hot-pink triangle bra top with a contrasting underband worn with a matching sheer pink long wrap skirt pooling on the floor.",
+      "colorway": "rose red"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "blue",
+    "green",
+    "rose red"
+  ],
+  "price": {
+    "amount": 20,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The first photo shows a strapless bandeau in pale blue with a fine crinkle texture, its front folded into a broad vertical twist that gathers both sides inward, paired with matching briefs cut high at the hips and angled to a shallow point at the centre front. Neither piece has straps, ties or hardware.\n\nThe second photo shows a micro-pleated neon-green triangle halter, pleats running across each cup and a pink lining showing along the edges, with a rope-cord string tie knotted at one hip of the bottom. The third photo pairs a plain hot-pink triangle bra with a contrast underband against a long, sheer pink wrap skirt that crosses at the waist and falls to the floor. The three photos differ in silhouette and are all attached as supplied for this row.",
+  "features": [
+    "Broad centre twist on the bandeau front",
+    "Fine crinkle texture on the blue set",
+    "Pointed V front on high-cut briefs",
+    "Micro-pleating across the green cups",
+    "Rope-cord hip tie in the second photo",
+    "Sheer floor-length wrap skirt in the third"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "展示肌理抹胸套装、褶裥细带套装与配裙套装三组搭配；列出三个颜色，尺码 S 至 L。",
+      "design": "第一张照片是一件浅蓝色的无肩带抹胸，布面带着细密的压皱肌理：前胸整片布折成一道宽大的竖向扭结，把左右两侧布面都向中间收拢进去；下身配同料同色的三角裤，裤腿在胯部高高上收，两侧裤边斜斜向前中汇拢，收成一道浅浅的尖角。这一组的上装和下装都没有肩带、没有系绳，也看不到任何五金件。\n\n第二张照片换作荧光绿色的微褶裥三角挂脖款：细密的褶裥横向穿过每只罩杯，罩杯边缘处一线一线地露出粉色的内衬；下装在一侧胯部用一根绳带打结系合。第三张照片则把一件纯玫红色的三角文胸——胸下配一道撞色的收边宽带——与一条长及地面的透明粉色裹裙搭在一起：裙子在腰间交叠裹住身体，一路垂到地上。三张照片的廓形彼此并不相同，却都是这一行原始资料里原本附带的实拍图，整套搭配就以这三张并列呈现。",
+      "features": [
+        "抹胸前片宽大竖向扭结",
+        "蓝色套装细密压皱肌理",
+        "高腰裤前片收成浅尖角",
+        "绿色罩杯满幅细密褶裥",
+        "第二张图胯部系绳带结",
+        "第三张图透明及地裹裙"
+      ],
+      "colors": {
+        "blue": "蓝",
+        "green": "绿",
+        "rose red": "玫红"
+      },
+      "faq": [],
+      "name": "8812 肌理抹胸细带套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 31",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row31",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image29.jpeg",
+      "url": "odata/media/image29.jpeg",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image30.jpeg",
+      "url": "odata/media/image30.jpeg",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image31.jpeg",
+      "url": "odata/media/image31.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The three attributed photos show visibly different garments (bandeau set, pleated string set, bra with sheer maxi skirt), one per listed colour (blue, green, rose red). The category was taken from image29, the first photo; confirm all three belong to row 31.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:06.350Z"
+  }
+}

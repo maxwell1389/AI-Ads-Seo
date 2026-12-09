@@ -1,0 +1,93 @@
+{
+  "slug": "3668",
+  "name": "3668 twist-front geometric-print set",
+  "styleNo": "3668",
+  "category": "bikinis",
+  "tagline": "Twist-front triangle bikini in a geometric print, cover-up shown in matching fabric; seven colours listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/3668/image14.png",
+      "alt": "Seven-panel collage of a twist-front bikini with thin straps, printed bottoms in a zigzag geometric pattern, and a matching long-sleeve cover-up shown in two panels, in pink, yellow, blue, orange, magenta, green and white colourways."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "rose red",
+    "pink",
+    "green",
+    "yellow",
+    "white",
+    "blue",
+    "orange"
+  ],
+  "price": {
+    "amount": 38,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a one-shoulder-style bikini top with a single thin strap rising to the neck and a broad twisted knot across the bust, where the two panels wrap over each other and gather inward. The twist leaves the lower edge of the top curved and high, sitting well above the natural waist.\n\nThe bottoms are printed briefs in the same zigzag geometric pattern: angular bars in a dark tone over a bright base, cut low and plain-edged without side ties. Two collage panels add the matching piece: a knee-length cover-up with long sleeves, an open front and a self-tie at the waist, cut from the identical geometric print. Each colourway repeats the whole look with only the print's base and knot colours changing.",
+  "features": [
+    "Broad twisted knot across the bust",
+    "Single thin neck strap on the top",
+    "Zigzag geometric print on both pieces",
+    "Low-cut plain-edged brief bottoms",
+    "Matching long-sleeve cover-up in two panels",
+    "Seven colourways shown in the collage"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "几何印花扭结前襟三角比基尼，罩衫以同料呈现；列出七个颜色，尺码 S 至 XL。",
+      "design": "上装是一件单肩样式的比基尼上衣：全身只有一根细肩带，从身前斜斜升起、系到颈侧；胸前横着一枚宽大的扭结，两片布在胸前一上一下相互交叠包裹，边缘彼此压住，再向中间收拢拧成一只结。这枚扭结把上衣的下缘顶成一条偏高而上扬的弧线，整条下摆因此稳稳落在自然腰线之上不少的位置，腰腹完全不碰。\n\n下装是与上装同料的印花三角裤，布面图案是同一种之字形几何纹：明亮的底色上排着一道道深色的折线斜条，条与条之间转角分明；裤脚剪得低，裤口是平直的普通光边，两侧没有系带。拼贴图中另加了两格，展示用完全相同的几何印花裁出的配套单品——一条及膝罩衫，长袖、前开襟，腰间系一根同料布带，它的布料与两件套一模一样。拼贴图里的每一种配色都把这一身造型原样重复一遍，改变的只有印花的底色和扭结部分的颜色，剪裁分毫不动。",
+      "features": [
+        "胸前一枚宽大的扭结",
+        "上装只有一根细颈带",
+        "两件套都是之字几何印花",
+        "低腰平口三角裤",
+        "拼贴含同料长袖罩衫两格",
+        "拼贴展示七种配色"
+      ],
+      "colors": {
+        "rose red": "玫红",
+        "pink": "粉",
+        "green": "绿",
+        "yellow": "黄",
+        "white": "白",
+        "blue": "蓝",
+        "orange": "橘"
+      },
+      "faq": [],
+      "name": "3668 扭前几何印花套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 19",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row19",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image14.png",
+      "url": "odata/media/image14.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- Colour re-segmentation: the joined tokens 粉绿色, 黄白色 and 蓝橘色 were split greedily into pink/green, yellow/white and blue/orange. They may instead name two-colour combinations of the print; confirm against the sheet.\n- The photo suggests the price of 38 buys a bikini plus cover-up, but the sheet does not state what one unit includes; verify whether the unit is the set or the bikini alone.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:10.597Z"
+  }
+}

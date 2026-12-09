@@ -1,0 +1,84 @@
+{
+  "slug": "2410",
+  "name": "2410 sheer draped cover-up dress set",
+  "styleNo": "2410",
+  "category": "skirted-sets",
+  "tagline": "Sheer crinkle cover-up dress worn over a halter bikini; two colourways listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/2410/image23.jpeg",
+      "alt": "Beach shot of a sheer orange crinkle cover-up dress with long flared sleeves and a draped cowl neckline, worn over a halter bikini whose neck cords and rose-red cup edges show at the chest, with a ruchled skirt and tie cords at the hem.",
+      "colorway": "orange"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "rose red",
+    "orange"
+  ],
+  "price": {
+    "amount": 32,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The outer layer is a dress of sheer orange crinkle gauze. It hangs from the shoulders in long sleeves that flare open at the cuff, and the front falls in a deep draped cowl that plunges to the waistline, edged with a narrow rose-pink trim along the neckline. Below, the fabric gathers into a short ruchled skirt whose hem draws up with cord ties at the sides.\n\nWorn beneath it, the halter bikini is visible only partly: thin rose-red cords cross the neck and the upper edge of the cups shows inside the draped opening, matching the pink trim on the dress. The dress itself carries no fastening, print or lining visible in the photo, and its sheer weave shows the body and the swimsuit through it.",
+  "features": [
+    "Sheer crinkle gauze weave throughout",
+    "Long flared open cuffs on the sleeves",
+    "Deep draped cowl front opening",
+    "Rose-pink trim edging the neckline",
+    "Ruchled hem drawn by side cords",
+    "Halter cords of the bikini at the neck"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "通透皱纱罩衫裙，内搭挂脖比基尼；列出两种配色，尺码 S 至 XL。",
+      "design": "外面罩着的一层是一件橘色的通透皱纱连衣裙。它从肩部开始向下自然垂坠，两只长长的衣袖各自在袖口的地方散开，形成喇叭一样向外敞开的廓形；连衣裙的前身堆叠出很深的一道垂褶荡领，领口向下低低地垂坠，一直开到腰线的位置，领口的沿边镶着一条窄窄的玫瑰粉色滚条作为收边。再往下，布料收拢聚成一段短短的抽褶裙身，裙摆的两侧靠绳带束起来收紧。\n\n穿在里面的那套挂脖比基尼只能看到局部：细细的玫红色绳带在颈间交叠着系住，在荡领敞开的开口里面能够看见罩杯的上边缘，颜色和裙子上的粉色滚边相互对应。裙子本身在照片里看不到任何扣合的地方，既没有印花，也没有内衬，通透而稀疏的纱织让人隔着裙子看见穿着者的身形，也看见里面穿着的那套泳衣。",
+      "features": [
+        "通体通透的皱纱织纹",
+        "长袖的袖口散开成喇叭形",
+        "前身深深的垂褶荡领开口",
+        "领口镶玫瑰粉色细滚边",
+        "裙摆抽褶，两侧绳带收束",
+        "比基尼挂脖绳带系于颈间"
+      ],
+      "colors": {
+        "rose red": "玫红",
+        "orange": "橘"
+      },
+      "faq": [],
+      "name": "2410 透纱垂坠罩衫套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 25",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row25",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image23.jpeg",
+      "url": "odata/media/image23.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The photo shows a cover-up dress plus a glimpse of a halter bikini; the sheet does not state whether the unit price covers both pieces or only one. Confirm what one piece includes.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:18.847Z"
+  }
+}

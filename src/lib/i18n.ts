@@ -66,26 +66,28 @@ export const HTML_LANG: Record<Locale, string> = {
  * require the Chinese object to contain the English text.
  */
 const EN_MESSAGES = {
-  navTools: "Tools",
+  navStyles: "Styles",
   navContact: "Contact",
-  navMethodology: "How we review",
+  navMethodology: "Methodology",
   navSitemap: "Sitemap",
   skipToContent: "Skip to content",
   footerStatement:
-    "Independent research on AI coding tools. Every figure is traced to a vendor document and every page is signed off by a named reviewer before it is published. We do not take money from the vendors we cover and we do not run affiliate links on review pages.",
+    "An independent catalog of Huayang Foreign Trade's wholesale swimwear. Every style number, size run, colour list and per-piece price is checked against the seller's own price sheet, and every page is approved by a named human reviewer before it is published. Anything the sheet does not state is left out, never invented.",
   footerCorrections: "Corrections to",
   footerStale:
-    "Prices and limits change; where ours are stale the page says when it was last checked.",
+    "Wholesale prices and stock change; where ours are stale the page says when it was last checked.",
   breadcrumbHome: "Home",
-  breadcrumbTools: "Tools",
+  // Key name kept because compose.ts references it for the styles breadcrumb;
+  // the value now labels /styles. Rename only in lockstep with the composer.
+  breadcrumbTools: "Styles",
   sourcesHeading: "Sources",
   sourcesNote:
-    "Facts on this page are drawn from the following, checked on the date shown. A figure we could not confirm reads “not disclosed” rather than being estimated.",
+    "Facts on this page are drawn from the following, checked on the date shown. Anything the seller's price sheet does not state is omitted rather than estimated.",
   sourcesChecked: "checked",
   relatedHeading: "Related",
   reviewStampDated: (date: string) => `Last checked by a human reviewer on ${date}.`,
   reviewStampUndated: "Last checked by a human reviewer before publication.",
-  ctaHeadingFallback: "Get the evaluation pack",
+  ctaHeadingFallback: "Request a quote",
   localeSwitch: "中文",
   localeSwitchLabel: "Switch language",
 };
@@ -94,24 +96,24 @@ export type Messages = typeof EN_MESSAGES;
 
 /** Typed against `Messages`, so a missing or renamed key is a compile error. */
 const ZH_MESSAGES: Messages = {
-  navTools: "工具",
+  navStyles: "款式",
   navContact: "联系我们",
-  navMethodology: "评测方法",
+  navMethodology: "核验流程",
   navSitemap: "站点地图",
   skipToContent: "跳到正文",
   footerStatement:
-    "关于 AI 编程工具的独立调研。每一个数字都追溯到厂商官方文档，每一个页面在发布前都经具名审核人签核。我们不收受访厂商的费用，评测页面上也不放联盟链接。",
+    "本站是华阳外贸泳衣批发目录的独立页面。每个款号、尺码组合、颜色清单和单件价格，发布前都对照卖方自己的价目表逐一核实；每个页面都由具名审核人签核。价目表没有写明的内容一律省略，绝不编造。",
   footerCorrections: "纠错请寄",
-  footerStale: "价格和额度会变；如果我们这里过期了，页面上会标注最后一次核实的时间。",
+  footerStale: "批发价和库存随时在变；页面上会标注最后一次核对价目表的日期。",
   breadcrumbHome: "首页",
-  breadcrumbTools: "工具",
+  breadcrumbTools: "款式",
   sourcesHeading: "资料来源",
-  sourcesNote: "本页事实取自下列来源，核实日期见后。无法核实的数字一律标注「未公开」，不做估算。",
+  sourcesNote: "本页事实取自下列来源，核实日期见后。卖方价目表没有写明的内容一律省略，不做估算。",
   sourcesChecked: "核实于",
-  relatedHeading: "相关内容",
+  relatedHeading: "相关款式",
   reviewStampDated: (date: string) => `最后由人工审核者核对于 ${date}。`,
   reviewStampUndated: "发布前已由人工审核者核对。",
-  ctaHeadingFallback: "获取评测资料包",
+  ctaHeadingFallback: "询价",
   localeSwitch: "English",
   localeSwitchLabel: "切换语言",
 };

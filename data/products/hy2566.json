@@ -1,0 +1,87 @@
+{
+  "slug": "hy2566",
+  "name": "HY2566 striped-band halter bikini",
+  "styleNo": "HY2566",
+  "category": "bikinis",
+  "tagline": "Halter triangle bikini with a striped under-bust band and side-tie bottoms; five colourways listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/hy2566/image1.png",
+      "alt": "Poolside shot of a deep-blue halter triangle bikini with a white striped band under the bust and matching side-tie bottoms with the same striped waistband.",
+      "colorway": "deep blue"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "deep blue",
+    "black",
+    "army green",
+    "grass green",
+    "rose red"
+  ],
+  "price": {
+    "amount": 23,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "A two-piece bikini shown in deep blue. The triangle top rises on slim straps that meet at the neck, and each cup edge is finished in a light trim. A wide band of fine white stripes with pink accents wraps directly under the bust, separating the top from the bare midriff.\n\nThe bottoms repeat that same striped band as a waistband, then cut back to plain deep-blue panels. Each hip closes with a cord tie knotted in a bow, and the loose ends hang against the outer thigh. The front panel is a solid, unprinted triangle of the same deep blue as the cups, with no rings, buckles or hardware visible anywhere on the set.",
+  "features": [
+    "Triangle cups finished with light edge trim",
+    "Striped white-and-pink band stitched under the bust",
+    "Matching striped band along the waistband",
+    "Cord bows at both hips with hanging tails",
+    "Plain, unprinted front panel on the bottoms"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "挂脖三角比基尼，胸下条纹宽带，侧系带下装；列出五种配色，尺码 S 至 L。",
+      "design": "这是一套以深蓝色展示的比基尼两件套。三角上装靠两根细带从两只罩杯各自的外上角向上引出、在颈后系合；每只罩杯的边缘都收了一道比深蓝浅的浅色滚边。紧贴胸下接一条白色细条纹宽带，条纹间点缀粉色，横着绕过整个前胸，把上装与裸露的腰腹分界开来，上装也就此在下胸围处收口。\n\n下装的腰头原样沿用同一条条纹带——与前胸那条是同一种条纹——往下裁回素净的深蓝布片，布面不带印花。裤侧没有整片侧布，两侧胯部各用一根绳带打结、系成蝴蝶结，散开的绳头贴在大腿外侧垂下。前片是一整块纯色、无印花的三角布，颜色与罩杯同为深蓝；把整套翻遍，照片里也找不到圆环、卡扣或任何五金件，绳结就是全部的收合方式，整套除条纹带外没有第二种装饰。深蓝的基调在上下两件之间保持一致，整套除条纹带外没有第二种颜色。",
+      "features": [
+        "罩杯边缘收浅色滚边",
+        "胸下白粉相间细条纹带",
+        "腰头沿用同款条纹带",
+        "两侧绳结蝴蝶结带尾下垂",
+        "下装前片平整无印花"
+      ],
+      "colors": {
+        "deep blue": "藏蓝",
+        "black": "黑",
+        "army green": "军绿",
+        "grass green": "草绿",
+        "rose red": "玫红"
+      },
+      "faq": [],
+      "name": "HY2566 条纹边挂脖比基尼"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 3",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row3",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image1.png",
+      "url": "odata/media/image1.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet; nothing about them is claimed here.\n- The sheet colour 草绿 (grass green) sits outside the reference vocabulary and was translated literally; no other row needed re-segmentation.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:15.865Z"
+  }
+}

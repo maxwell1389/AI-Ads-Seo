@@ -7,15 +7,9 @@ import type { Archetype } from "@/lib/store";
 
 const CHANGE_FREQUENCY: Record<Archetype, "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never"> = {
   home: "weekly",
-  "tools-index": "weekly",
-  product: "monthly",
-  pricing: "monthly",
-  alternatives: "monthly",
-  integration: "monthly",
-  comparison: "monthly",
-  "use-case": "monthly",
+  "styles-index": "weekly",
+  style: "monthly",
   category: "monthly",
-  question: "yearly",
 };
 
 /**

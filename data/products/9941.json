@@ -1,0 +1,56 @@
+{
+  "slug": "9941",
+  "name": "9941 swimwear style without photo",
+  "styleNo": "9941",
+  "tagline": "Sheet row 32 style, rose red, blue and pink colourways in sizes S to XL; no photo was attributable to this style number.",
+  "photos": [],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "rose red",
+    "blue",
+    "pink"
+  ],
+  "price": {
+    "amount": 33,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "价目表第三十二行的款式，玫红、蓝、粉三色，尺码 S 至 XL；没有任何照片能对应到这个款号。",
+      "colors": {
+        "rose red": "玫红",
+        "blue": "蓝",
+        "pink": "粉"
+      },
+      "faq": [],
+      "name": "9941 泳衣款"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 32",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row32",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- No photo could be attributed to 9941 from the source folder, so design, features and category are deliberately omitted rather than guessed; the garment silhouette is unconfirmed.\n- Fabric composition, weight and lead time are absent from the source sheet.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:58:37.294Z"
+  }
+}

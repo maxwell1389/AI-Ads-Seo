@@ -15,30 +15,16 @@ import { z } from "zod";
 import { blockingIssues, catalogIssues, type CatalogIssue } from "./catalog.ts";
 import { DEFAULT_LOCALE, LOCALES, localePrefix, parseLocalePath, type Locale } from "./i18n.ts";
 import { isPublishable } from "./quality/review.ts";
-import {
-  localizeCategory,
-  localizeComparison,
-  localizeProduct,
-  localizeQuestion,
-  localizeUseCase,
-  recordMissingTranslations,
-} from "./translate.ts";
+import { localizeCategory, localizeProduct, recordMissingTranslations } from "./translate.ts";
 import {
   CategorySchema,
-  ComparisonSchema,
   ProductSchema,
-  QuestionSchema,
   SiteConfigSchema,
-  UseCaseSchema,
   type Category,
-  type Comparison,
   type Product,
-  type Question,
   type Review,
   type SiteConfig,
-  type UseCase,
 } from "./schema.ts";
-import { slugify } from "./slug.ts";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -83,9 +69,6 @@ interface Cache {
   siteConfig: SiteConfig;
   categories: Category[];
   products: Product[];
-  comparisons: Comparison[];
-  useCases: UseCase[];
-  questions: Question[];
 }
 
 let cache: Cache | null = null;
@@ -106,9 +89,6 @@ function load(): Cache {
     siteConfig: readJsonFile("site.config.json", SiteConfigSchema),
     categories: readJsonDir("categories", CategorySchema),
     products: readJsonDir("products", ProductSchema),
-    comparisons: readJsonDir("comparisons", ComparisonSchema),
-    useCases: readJsonDir("use-cases", UseCaseSchema),
-    questions: readJsonDir("questions", QuestionSchema),
   };
 
   // Translation coverage is derived from the same records, so it has to be
@@ -211,16 +191,6 @@ export function allCategories(): Category[] {
 export function allProducts(): Product[] {
   return load().products;
 }
-export function allComparisons(): Comparison[] {
-  return load().comparisons;
-}
-export function allUseCases(): UseCase[] {
-  return load().useCases;
-}
-export function allQuestions(): Question[] {
-  return load().questions;
-}
-
 // --- publishable records only (for routes, sitemap, and anything user-facing) --
 
 export function categories(): Category[] {
@@ -229,15 +199,6 @@ export function categories(): Category[] {
 export function products(): Product[] {
   return publishable(load().products);
 }
-export function comparisons(): Comparison[] {
-  return publishable(load().comparisons);
-}
-export function useCases(): UseCase[] {
-  return publishable(load().useCases);
-}
-export function questions(): Question[] {
-  return publishable(load().questions);
-}
 
 export function product(slug: string): Product | undefined {
   return products().find((p) => p.slug === slug);
@@ -245,63 +206,17 @@ export function product(slug: string): Product | undefined {
 export function category(slug: string): Category | undefined {
   return categories().find((c) => c.slug === slug);
 }
-export function comparison(slug: string): Comparison | undefined {
-  return comparisons().find((c) => c.slug === slug);
-}
-export function useCase(slug: string): UseCase | undefined {
-  return useCases().find((u) => u.slug === slug);
-}
-export function question(slug: string): Question | undefined {
-  return questions().find((q) => q.slug === slug);
-}
 
-/** Products in a category, best-rated first. */
+/** Products in a category, by style number then slug for a stable order. */
 export function productsInCategory(categorySlug: string): Product[] {
   return products()
     .filter((p) => p.category === categorySlug)
-    .sort((a, b) => b.rating.overall - a.rating.overall);
-}
-
-/** Every integration on a product, with the route slug it would use. */
-export function productIntegrations(product: Product) {
-  return product.integrations.map((integration) => ({
-    ...integration,
-    slug: slugify(integration.name),
-  }));
-}
-
-/**
- * Integrations substantial enough to warrant their own page.
- *
- * The bar is "has at least three concrete setup steps". An integration entry
- * without them still belongs in the product record — it belongs in the spec
- * table on the hub page — it just does not get a URL of its own. Gating the
- * route here rather than letting the page be built and rejected later keeps the
- * sitemap, the nav and the quality gate in agreement.
- */
-export function integrationPages(product: Product) {
-  return productIntegrations(product).filter(
-    (integration) => (integration.setup?.length ?? 0) >= 3,
-  );
-}
-
-export function integrationPage(product: Product, integrationSlug: string) {
-  return integrationPages(product).find((i) => i.slug === integrationSlug);
+    .sort((a, b) => (a.styleNo ?? a.slug).localeCompare(b.styleNo ?? b.slug));
 }
 
 // --- routes ----------------------------------------------------------------
 
-export type Archetype =
-  | "home"
-  | "tools-index"
-  | "product"
-  | "pricing"
-  | "alternatives"
-  | "integration"
-  | "comparison"
-  | "use-case"
-  | "category"
-  | "question";
+export type Archetype = "home" | "styles-index" | "style" | "category";
 
 export interface Route {
   path: string;
@@ -355,17 +270,8 @@ function gapsByFile(locale: Locale): Map<string, string[]> {
   for (const item of allProducts()) {
     collect(filePath("products", item.slug), recordMissingTranslations({ kind: "product", value: item }, locale));
   }
-  for (const item of allComparisons()) {
-    collect(filePath("comparisons", item.slug), recordMissingTranslations({ kind: "comparison", value: item }, locale));
-  }
-  for (const item of allUseCases()) {
-    collect(filePath("use-cases", item.slug), recordMissingTranslations({ kind: "useCase", value: item }, locale));
-  }
   for (const item of allCategories()) {
     collect(filePath("categories", item.slug), recordMissingTranslations({ kind: "other", value: item }, locale));
-  }
-  for (const item of allQuestions()) {
-    collect(filePath("questions", item.slug), recordMissingTranslations({ kind: "other", value: item }, locale));
   }
 
   gapCache.set(locale, map);
@@ -401,26 +307,6 @@ export function localizedProduct(slug: string, locale: Locale): Product | undefi
   return localizedProducts(locale).find((item) => item.slug === slug);
 }
 
-export function localizedComparisons(locale: Locale): Comparison[] {
-  return comparisons()
-    .filter((item) => publishableIn("comparisons", item.slug, item.review, locale))
-    .map((item) => localizeComparison(item, locale));
-}
-
-export function localizedComparison(slug: string, locale: Locale): Comparison | undefined {
-  return localizedComparisons(locale).find((item) => item.slug === slug);
-}
-
-export function localizedUseCases(locale: Locale): UseCase[] {
-  return useCases()
-    .filter((item) => publishableIn("use-cases", item.slug, item.review, locale))
-    .map((item) => localizeUseCase(item, locale));
-}
-
-export function localizedUseCase(slug: string, locale: Locale): UseCase | undefined {
-  return localizedUseCases(locale).find((item) => item.slug === slug);
-}
-
 export function localizedCategories(locale: Locale): Category[] {
   return categories()
     .filter((item) => publishableIn("categories", item.slug, item.review, locale))
@@ -431,21 +317,11 @@ export function localizedCategory(slug: string, locale: Locale): Category | unde
   return localizedCategories(locale).find((item) => item.slug === slug);
 }
 
-export function localizedQuestions(locale: Locale): Question[] {
-  return questions()
-    .filter((item) => publishableIn("questions", item.slug, item.review, locale))
-    .map((item) => localizeQuestion(item, locale));
-}
-
-export function localizedQuestion(slug: string, locale: Locale): Question | undefined {
-  return localizedQuestions(locale).find((item) => item.slug === slug);
-}
-
-/** Products in a category for a locale, best-rated first. */
+/** Products in a category for a locale, by style number then slug. */
 export function localizedProductsInCategory(categorySlug: string, locale: Locale): Product[] {
   return localizedProducts(locale)
     .filter((item) => item.category === categorySlug)
-    .sort((a, b) => b.rating.overall - a.rating.overall);
+    .sort((a, b) => (a.styleNo ?? a.slug).localeCompare(b.styleNo ?? b.slug));
 }
 
 /**
@@ -488,10 +364,7 @@ function routesForLocale(locale: Locale): Route[] {
    * where the two conditions could be applied inconsistently.
    */
   const productsForLocale = localizedProducts(locale);
-  const comparisonsForLocale = localizedComparisons(locale);
-  const useCasesForLocale = localizedUseCases(locale);
   const categoriesForLocale = localizedCategories(locale);
-  const questionsForLocale = localizedQuestions(locale);
 
   /*
    * The default locale always gets a home page and an index, even with an empty
@@ -508,31 +381,14 @@ function routesForLocale(locale: Locale): Route[] {
 
   const routes: Route[] = [
     at("/", "home", [], 1.0),
-    at("/tools", "tools-index", [], 0.9),
+    at("/styles", "styles-index", [], 0.9),
   ];
 
   for (const item of productsForLocale) {
-    routes.push(at(`/tools/${item.slug}`, "product", [item.slug], 0.9));
-    routes.push(at(`/tools/${item.slug}/pricing`, "pricing", [item.slug], 0.8));
-    routes.push(at(`/tools/${item.slug}/alternatives`, "alternatives", [item.slug], 0.7));
-    for (const integration of integrationPages(item)) {
-      routes.push(
-        at(`/tools/${item.slug}/integrations/${integration.slug}`, "integration", [item.slug], 0.5),
-      );
-    }
-  }
-
-  for (const item of comparisonsForLocale) {
-    routes.push(at(`/compare/${item.slug}`, "comparison", [...item.products], 0.8));
-  }
-  for (const item of useCasesForLocale) {
-    routes.push(at(`/use-cases/${item.slug}`, "use-case", item.picks.map((p) => p.product), 0.7));
+    routes.push(at(`/styles/${item.slug}`, "style", [item.slug], 0.9));
   }
   for (const item of categoriesForLocale) {
-    routes.push(at(`/best/${item.slug}`, "category", [], 0.8));
-  }
-  for (const item of questionsForLocale) {
-    routes.push(at(`/questions/${item.slug}`, "question", item.products, 0.6));
+    routes.push(at(`/categories/${item.slug}`, "category", [item.slug], 0.8));
   }
 
   return routes;
@@ -562,9 +418,6 @@ export function routeFor(path: string): Route | undefined {
 export function catalogReport(): CatalogIssue[] {
   return catalogIssues({
     products: load().products,
-    comparisons: load().comparisons,
-    useCases: load().useCases,
-    questions: load().questions,
     categories: load().categories,
   });
 }

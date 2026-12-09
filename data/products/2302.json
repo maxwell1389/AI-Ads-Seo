@@ -1,0 +1,80 @@
+{
+  "slug": "2302",
+  "name": "2302 red floral halter bikini",
+  "styleNo": "2302",
+  "category": "bikinis",
+  "tagline": "Floral-print halter triangle bikini with string sides; two colourways listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2302/image12.jpeg",
+      "alt": "Mirror selfie on a bed showing a white bikini printed with large red flowers: a halter triangle top with cords running below the cups and matching side-tie bottoms."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "yellow",
+    "blue"
+  ],
+  "price": {
+    "amount": 27,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a halter triangle on a cream-white ground covered with large red blooms and dark leaves. The cups are plain triangles of the print, joined at the centre by thin cords that stretch under the bust line and leave a narrow open gap between the cup bottoms. Halter straps run from the top points of the cups to the neck.\n\nThe bottoms repeat the same floral print as a brief front panel with a straight top edge, narrowing to cord side ties knotted at each hip. Like the top, they finish without rings or buckles; the only hardware-free fastening on the set is the pair of hip knots. The whole look is a single all-over print on both pieces rather than a colour combination.",
+  "features": [
+    "Large red bloom print on white ground",
+    "Under-cup cords with an open centre gap",
+    "Halter straps to the neck",
+    "Cord side ties knotted at both hips",
+    "Matching print across both pieces"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "花卉印花挂脖三角比基尼，两侧系绳；列出两种配色，尺码 S 至 L。",
+      "design": "上装是一件挂脖式的三角比基尼上衣上衣，以偏奶油白的米色布为底，布面上铺满大朵的红色花卉，并衬着深色的枝叶。两片罩杯就是用这块印花布直接裁出的干净三角形，它们在中部由细细的绳带连接在一起，绳带从胸部的下方横向拉过去，两个罩杯的底角之间因此留出一道窄窄的空隙，并不相互合拢。挂脖的系带则从罩杯的上角一直引到颈部。\n\n下装沿用同样的花卉印花，前身是一整块上边缘保持平直的三角布片，两侧渐渐收窄成细细的绳带，在胯部的左右两边分别打结来固定。和上装一样，整套衣服上既没有圆环，也没有扣具，唯一的系合方式就是胯上的那两处绳结，此外再没有别的扣合的地方。整套搭配在两片布件上用的都是同一种满版的印花，而不是由几种颜色拼接而成。",
+      "features": [
+        "米白底大朵红色花卉印花",
+        "罩杯下方细绳相连，中部留缝",
+        "挂脖系带绕向颈部",
+        "两侧绳带在胯部打结固定",
+        "两件使用同一种满版印花"
+      ],
+      "colors": {
+        "yellow": "黄",
+        "blue": "蓝"
+      },
+      "faq": [],
+      "name": "2302 红花挂脖比基尼"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 17",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row17",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image12.jpeg",
+      "url": "odata/media/image12.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The photo shows a red-on-white floral, but the sheet lists only 黄 (yellow) and 蓝 (blue) for this row. Either the photo is misattributed or the colour column is wrong; confirm before approving.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:47.955Z"
+  }
+}

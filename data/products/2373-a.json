@@ -1,0 +1,92 @@
+{
+  "slug": "2373-a",
+  "name": "2373-a gingham ring-front bandeau",
+  "styleNo": "2373",
+  "category": "bikinis",
+  "tagline": "Gingham bandeau bikini with a centre ring and front tie; three colourways listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2373-a/image18.jpeg",
+      "alt": "Balcony shot of a yellow, pink and cream gingham bandeau top gathered through a centre ring with tie ends hanging in front, and matching gingham side-tie bottoms.",
+      "colorway": "pink"
+    },
+    {
+      "src": "/styles/2373-a/image19.png",
+      "alt": "Front close-up of a coral pleated triangle bikini with gold-chain sections on the halter straps, chain links replacing the side strings, and fabric bows at both hips."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "pink",
+    "grey",
+    "green"
+  ],
+  "price": {
+    "amount": 23,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "In the first photo the top is a strapless bandeau band pieced from three gingham checks — yellow, pink and cream — meeting at the centre, where the fabric is threaded through a small ring and knotted, with two cream tie ends left hanging over the front. The band runs straight along the top and bottom edges.\n\nThe bottoms are matching gingham briefs, their front panel carrying the same three-check patchwork, and each hip closes with thin cream cords tied in bows. The second photo shows a different garment: a coral micro-triangle set with dense pleating across the cups, gold chain links worked into the halter straps and hip strings, and larger self-fabric bows where the cords tie. It is attached as supplied and flagged for confirmation.",
+  "features": [
+    "Three-check gingham colour-block panels",
+    "Centre ring with hanging tie ends",
+    "Strapless straight-edged band",
+    "Cord bows at both hips",
+    "Second photo: pleated coral cups with chain straps"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "格纹抹胸比基尼，中部穿环打结；列出三种配色，尺码 S 至 L。",
+      "design": "第一张照片中，上装是一件无肩带的抹胸，由黄色、粉色和米白色三种颜色的维希格纹布块在正中间的位置拼接缝合而成。布料在正中间穿过一枚小小的圆环，收拢之后再打结，两截米白色的系带尾部便从圆环下方垂搭在身前。这条带面的上边缘与下边缘都收得平直而规整。\n\n下装是配套的同款格纹三角裤，前面的布块沿用了与带面同样的三色拼接格子布，两侧的胯部各用一根米白色的细绳系成一个蝴蝶结收住。第二张照片展示的是另一件衣服：一套珊瑚色的微型三角两件套，罩杯上打满了细密的压褶，挂脖的带子与胯侧的绳带上都串着金色的链节，绳结打结的地方另外缀着更大的、用同一种布料做成的蝴蝶结。这张照片按原始提供的资料原样附上，并且已经标注了待确认。",
+      "features": [
+        "三种格纹布块拼接的色块带面",
+        "中部圆环并垂下系带尾部",
+        "无肩带抹胸，边缘平直规整",
+        "胯部两侧细绳系成蝴蝶结",
+        "第二张照片：珊瑚色压褶罩杯配串链带"
+      ],
+      "colors": {
+        "pink": "粉",
+        "grey": "灰",
+        "green": "绿"
+      },
+      "faq": [],
+      "name": "2373-a 格纹环前抹胸"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 20",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row20",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image18.jpeg",
+      "url": "odata/media/image18.jpeg",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image19.png",
+      "url": "odata/media/image19.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- Style number 2373 appears twice on the sheet (rows 20 and 27) with different colour lists; the slug 2373-a distinguishes this row and the two records must be merged or renamed by a human before approval.\n- image19.png is marked NEEDS-CONFIRMATION in the extraction and is attached here on that basis; its coral chain-strap set does not resemble the gingham bandeau in image18 and may belong elsewhere.\n- The photo's yellow and cream checks are not among the listed colours (pink, grey, green); only pink appears.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:38.942Z"
+  }
+}

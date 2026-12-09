@@ -19,7 +19,7 @@ import { blockingIssues } from "../src/lib/catalog.ts";
 import { findPlaceholders } from "../src/lib/quality/placeholders.ts";
 import { formatQualityReport, runQualityChecks } from "../src/lib/quality/validate.ts";
 import { isPlaceholderDomain } from "../src/lib/seo/text.ts";
-import { allProducts, catalogReport, publishableRoutes, siteConfig } from "../src/lib/store.ts";
+import { allCategories, allProducts, catalogReport, publishableRoutes, siteConfig } from "../src/lib/store.ts";
 
 const args = new Set(process.argv.slice(2));
 const asJson = args.has("--json");
@@ -54,7 +54,7 @@ if (warnings.length > 0) {
 // operator configures it, and that is reported separately below as a warning.
 const dataDir = path.join(process.cwd(), "data");
 const records: Array<{ file: string; value: unknown }> = [];
-for (const kind of ["products", "comparisons", "use-cases", "categories", "questions"]) {
+for (const kind of ["products", "categories"]) {
   const dir = path.join(dataDir, kind);
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
@@ -80,13 +80,18 @@ if (placeholders.length > 0) {
 
 // --- 3. Review status -------------------------------------------------------
 const products = allProducts();
+const categories = allCategories();
 const publishable = publishableRoutes();
-const heldBack = products.filter((p) => p.review.reviewStatus !== "approved").length;
+const heldBack =
+  products.filter((p) => p.review.reviewStatus !== "approved").length +
+  categories.filter((c) => c.review.reviewStatus !== "approved").length;
 
 log();
-log(`Records: ${products.length} products, ${publishable.length} publishable routes`);
+log(
+  `Records: ${products.length} styles, ${categories.length} categories, ${publishable.length} publishable routes`,
+);
 if (heldBack > 0) {
-  log(`  ○ ${heldBack} product record(s) are not approved and contribute no pages`);
+  log(`  ○ ${heldBack} record(s) are not approved and contribute no pages`);
 }
 
 // --- 4. Page quality --------------------------------------------------------

@@ -3,18 +3,19 @@
  *
  * Server-only: reads the store. Never import this from a client component.
  *
- * On structured data, one deliberate omission: these pages carry `Review`, not
- * `AggregateRating`. We publish a single editorial score per product, and
- * marking that up as an aggregate rating with a count of one is the kind of
- * review-snippet abuse Google issues manual actions for. An editorial review
- * attributed to this site is honest markup and still eligible for stars.
+ * On structured data, one deliberate omission: these pages carry neither
+ * `AggregateRating` nor `Review`. This is a wholesale catalog, not a review
+ * site — there is no editorial score to mark up, and star markup without
+ * genuine user reviews is the kind of structured-data abuse Google issues
+ * manual actions for. The `Product` markup therefore states only what the
+ * seller's price sheet states: name, photos, and one price.
  */
 
 import type { Metadata } from "next";
 import type { ComposedPage } from "../compose.ts";
 import type { Product } from "../schema.ts";
-import { HREFLANG } from "../i18n.ts";
-import { alternatesFor, siteConfig } from "../store.ts";
+import { HREFLANG, localePrefix } from "../i18n.ts";
+import { alternatesFor, localizedProducts, localizedProductsInCategory, siteConfig } from "../store.ts";
 import { absoluteUrl, truncate, DESCRIPTION_LIMIT, TITLE_LIMIT } from "./text.ts";
 
 type JsonLd = Record<string, unknown>;
@@ -94,38 +95,36 @@ export function faqLd(product: Product): JsonLd | null {
   };
 }
 
-export function softwareApplicationLd(product: Product): JsonLd {
+/**
+ * Product markup for one style page.
+ *
+ * Every value here traces to the record: name, style number, the price pair
+ * from the seller's sheet, and the photos the page actually renders. No rating,
+ * no aggregate, no invented fields. `availability` says InStock because the
+ * catalog is the seller's list of styles they are currently selling — a style
+ * with no stock is removed from the sheet, and removal is what takes the page
+ * out of the build.
+ */
+export function productLd(page: ComposedPage, product: Product): JsonLd {
   const config = siteConfig();
-  const offers = product.pricing.plans.map((plan) => ({
-    "@type": "Offer",
-    name: `${product.name} ${plan.name}`,
-    category: plan.bestFor,
-    priceCurrency: plan.currency,
-    ...(plan.priceMonthly !== null ? { price: plan.priceMonthly } : {}),
-    url: absoluteUrl(config.domain, `/tools/${product.slug}/pricing`),
-  }));
+  const images = (page.images ?? []).map((image) =>
+    /^https?:\/\//.test(image.src) ? image.src : absoluteUrl(config.domain, image.src),
+  );
 
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "Product",
     name: product.name,
-    applicationCategory: "DeveloperApplication",
-    description: truncate(product.tagline, DESCRIPTION_LIMIT),
-    url: absoluteUrl(config.domain, `/tools/${product.slug}`),
-    sameAs: product.website,
-    author: { "@type": "Organization", name: product.vendor },
-    offers,
-    review: {
-      "@type": "Review",
-      name: `${product.name} review`,
-      reviewBody: product.rating.rationale,
-      author: { "@type": "Organization", name: config.name },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: product.rating.overall,
-        bestRating: 5,
-        worstRating: 0,
-      },
+    ...(images.length > 0 ? { image: images } : {}),
+    ...(product.styleNo ? { sku: product.styleNo } : {}),
+    description: truncate(page.metaDescription, DESCRIPTION_LIMIT),
+    url: absoluteUrl(config.domain, page.route.path),
+    offers: {
+      "@type": "Offer",
+      priceCurrency: product.price.currency,
+      price: product.price.amount,
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl(config.domain, page.route.path),
     },
   };
 }
@@ -158,24 +157,36 @@ export function jsonLdScript(data: JsonLd): string {
     .replace(new RegExp("\\u2029", "g"), "\\u2029");
 }
 
+/**
+ * The styles a hub page lists, in the order the page shows them.
+ *
+ * Taken from the same localized store accessors the composer is given, so the
+ * ItemList can never advertise a style the page does not render — a half-
+ * translated record is absent from both.
+ */
+function listedStyles(page: ComposedPage): Array<{ name: string; path: string }> {
+  const prefix = localePrefix(page.route.locale);
+  const items =
+    page.route.archetype === "category"
+      ? localizedProductsInCategory(page.route.entities[0]!, page.route.locale)
+      : localizedProducts(page.route.locale);
+  return items.map((item) => ({ name: item.name, path: `${prefix}/styles/${item.slug}` }));
+}
+
 /** All JSON-LD blocks that apply to a composed page, in emission order. */
 export function jsonLdForPage(page: ComposedPage, product?: Product): JsonLd[] {
   const config = siteConfig();
   const blocks: JsonLd[] = [breadcrumbLd(page)];
 
-  if (product) {
-    blocks.push(softwareApplicationLd(product));
+  if (product && page.route.archetype === "style") {
+    blocks.push(productLd(page, product));
     const faq = faqLd(product);
-    if (faq && page.route.archetype === "product") blocks.push(faq);
+    if (faq) blocks.push(faq);
   }
 
-  if (page.route.archetype === "category" || page.route.archetype === "use-case") {
-    blocks.push(
-      itemListLd(
-        page.h1,
-        page.related.map((link) => ({ name: link.label, path: link.path })),
-      ),
-    );
+  if (page.route.archetype === "styles-index" || page.route.archetype === "category") {
+    const items = listedStyles(page);
+    if (items.length > 0) blocks.push(itemListLd(page.h1, items));
   }
 
   if (page.route.archetype === "home") {

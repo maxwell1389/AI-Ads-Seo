@@ -136,18 +136,13 @@ function previewPayload(file: string) {
   const kind = packet.kind;
   const slug = packet.file.split("/").pop()!.replace(/\.json$/, "");
   const routes = publishableRoutes().filter((route) => {
-    switch (kind) {
-      case "products":
-        return route.entities.includes(slug) || route.path.includes(`/tools/${slug}`);
-      case "comparisons":
-        return route.path.endsWith(`/compare/${slug}`);
-      case "use-cases":
-        return route.path.endsWith(`/use-cases/${slug}`);
-      case "categories":
-        return route.path.endsWith(`/best/${slug}`);
-      case "questions":
-        return route.path.endsWith(`/questions/${slug}`);
+    switch (route.archetype) {
+      case "style":
+        return kind === "products" && route.entities.includes(slug);
+      case "category":
+        return kind === "categories" && route.entities.includes(slug);
       default:
+        // home and styles-index are catalog pages, not record pages.
         return false;
     }
   });
@@ -313,7 +308,7 @@ function renderUi(token: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>审核控制台 · Toolproof</title>
+<title>审核控制台 · Huayang Swimwear</title>
 <style>
   :root {
     --paper:#fbfaf8; --raised:#fff; --ink:#16181a; --soft:#42474d; --muted:#6b7178;
@@ -511,12 +506,13 @@ function render(data) {
 
 function packetView(p) {
   if (!p.claims.length) {
-    return '<div class="box">这条记录不含可发布的数字（对比页与场景页的数字都来自产品记录，' +
-      "由页面表格直接渲染，因此不存在第二份会过期的副本）。</div>" + sourcesView(p);
+    return '<div class="box">这条记录不含可发布的数字（类目页里出现的数字都来自款式记录的表格，' +
+      "由页面直接渲染，因此不存在第二份会过期的副本）。</div>" + sourcesView(p);
   }
   return '<div class="box warn"><b>核对这些数字，不用重读散文。</b> ' +
-    "带 ⬅︎ 的是具体数值，是「过期或编造的数字」在页面上的样子；" +
-    "<code>not disclosed</code> 的行天生安全——什么都没声称。</div>" +
+    "带 ⬅︎ 的是具体数值，是「过期或编造的数字」在页面上的样子：" +
+    "款号、价格与尺码应逐一对得上价格表的那一行；散文里出现的数字只能来自照片。" +
+    "</div>" +
     "<table><tr><th>位置</th><th>值</th></tr>" +
     p.claims.map((c) => "<tr><td>" + esc(c.where) + "</td><td><code>" + esc(c.value) + "</code>" +
       (c.value === "not disclosed" ? "" : " ⬅︎") + "</td></tr>").join("") + "</table>" +

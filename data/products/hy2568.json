@@ -1,0 +1,92 @@
+{
+  "slug": "hy2568",
+  "name": "HY2568 striped-band crop and shorts set",
+  "styleNo": "HY2568",
+  "category": "high-waist-sets",
+  "tagline": "Cropped bra top with striped band paired to high-waisted drawstring shorts; seven colourways listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/hy2568/image5.png",
+      "alt": "Worn shot of a black V-neck cropped bra top with a pastel striped under-bust band, matched to black high-waisted shorts with the same striped waistband, ruched legs and side drawstring ties.",
+      "colorway": "black"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "black",
+    "neon green",
+    "green",
+    "rose red",
+    "sky blue",
+    "purple",
+    "orange"
+  ],
+  "price": {
+    "amount": 22,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a sleeveless cropped bra with wide shoulder straps and a deep V where the two seamed cups meet at the centre. Below the bust, a fitted band of fine pastel stripes in white, pink and mint wraps the torso and ends the top high, leaving the midriff uncovered.\n\nThe bottoms are high-waisted shorts that start with the same pastel striped band at the waist, then continue in plain black. The leg fabric is gathered in horizontal ruching, and a self-fabric cord threads through the side seam and ties in a bow at the hip, drawing the ruchled hem upward on each side. No hardware is visible other than the drawstring ends.",
+  "features": [
+    "Deep V seam where the cups meet",
+    "Pastel striped band under the bust",
+    "Matching striped waistband on the shorts",
+    "Horizontal ruching gathered along each leg",
+    "Side drawstring bows at both hips"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "条纹下摆带短款文胸，配高腰抽绳短裤；列出七种配色，尺码 S 至 XL。",
+      "design": "上装是一件无袖短款文胸：两只较宽的肩带从罩杯上角直上肩部，带拼缝的两只罩杯在正前方汇合，相接处顺着中线向下收成一路深开的尖角。胸下是一条收身的细条纹宽带，由白、粉、薄荷绿几种淡彩色相间，紧贴着绕过躯干一周；上装的全部下缘就是这条带子，它在腰际以上较高的位置收口，整段腰腹因此不覆盖地露在外面。\n\n下装是高腰短裤：腰头同样是那条淡彩细条纹带、与上装下缘的带子一致，往下便转为纯黑的布片，布面没有任何印花。两条裤腿的面料横向抽褶，一段一段收拢出褶量，左右两腿的做法一致；一根同布绳带从侧缝里穿过去，在胯部系成一只蝴蝶结，绳带一收紧，左右两侧抽褶的裤脚就都被向上提收起来，褶量随之收紧。整套的配色由黑与淡彩条纹两部分构成；除了抽绳的两截绳头，照片里看不到其他五金件。",
+      "features": [
+        "罩杯拼缝前中收成尖角",
+        "胸下淡彩细条纹宽带",
+        "短裤腰头同款条纹带",
+        "裤腿横向一段段抽褶",
+        "两侧胯部抽绳蝴蝶结"
+      ],
+      "colors": {
+        "black": "黑",
+        "neon green": "荧光绿",
+        "green": "绿",
+        "rose red": "玫红",
+        "sky blue": "天蓝",
+        "purple": "紫",
+        "orange": "橘"
+      },
+      "faq": [],
+      "name": "HY2568 条纹边短上衣短裤套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 6",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row6",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image5.png",
+      "url": "odata/media/image5.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- No colour re-segmentation was needed; 橘色 was mapped to orange and 荧光绿 to neon green from the sheet's own tokens.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:06.328Z"
+  }
+}

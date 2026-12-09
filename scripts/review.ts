@@ -34,7 +34,7 @@ import { publishableRoutes, siteConfig } from "../src/lib/store.ts";
 import type { Review } from "../src/lib/schema.ts";
 
 const DATA_DIR = path.join(process.cwd(), "data");
-const RECORD_DIRS = ["products", "comparisons", "use-cases", "categories", "questions"] as const;
+const RECORD_DIRS = ["products", "categories"] as const;
 
 interface RecordFile {
   path: string;
@@ -75,7 +75,6 @@ function allRecordFiles(): RecordFile[] {
       const parsed = JSON.parse(readFileSync(full, "utf8")) as {
         review?: Review;
         name?: string;
-        question?: string;
         slug?: string;
       };
       if (!parsed.review) continue;
@@ -83,7 +82,7 @@ function allRecordFiles(): RecordFile[] {
         path: path.relative(process.cwd(), full),
         kind,
         slug: parsed.slug ?? name.replace(/\.json$/, ""),
-        name: parsed.name ?? parsed.question ?? parsed.slug ?? name,
+        name: parsed.name ?? parsed.slug ?? name,
         review: parsed.review,
       });
     }
@@ -200,18 +199,16 @@ function preview(record: RecordFile) {
 
   const { kind, slug } = record;
   const routes = publishableRoutes().filter((route) => {
-    switch (kind) {
-      case "products":
-        return route.entities.includes(slug) || route.path.startsWith(`/tools/${slug}`);
-      case "comparisons":
-        return route.path === `/compare/${slug}`;
-      case "use-cases":
-        return route.path === `/use-cases/${slug}`;
-      case "categories":
-        return route.path === `/best/${slug}`;
-      case "questions":
-        return route.path === `/questions/${slug}`;
+    // Match on the archetype the store assigned, not on a path shape this
+    // script reimplements: locale prefixes and route changes stay invisible
+    // here as long as the store's own entity list is correct.
+    switch (route.archetype) {
+      case "style":
+        return kind === "products" && route.entities.includes(slug);
+      case "category":
+        return kind === "categories" && route.entities.includes(slug);
       default:
+        // home and styles-index are catalog pages, not record pages.
         return false;
     }
   });

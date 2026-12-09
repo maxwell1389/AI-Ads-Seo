@@ -1,0 +1,90 @@
+{
+  "slug": "2182",
+  "name": "2182 one-shoulder ribbed crop set",
+  "styleNo": "2182",
+  "category": "bikinis",
+  "tagline": "One-shoulder ribbed crop top with matching mid-rise briefs; seven colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2182/image16.jpeg",
+      "alt": "Six-panel grid of an asymmetrical one-shoulder ribbed crop top with a straight band hem, matched to mid-rise briefs, in lilac, white, mint, sky blue, hot pink and red colourways."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "purple",
+    "green",
+    "red",
+    "blue",
+    "rose red"
+  ],
+  "price": {
+    "amount": 24,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is an asymmetrical crop band with a single wide shoulder strap on one side and a straight, bare shoulder line on the other. The whole piece is knitted in fine vertical ribs, from the strap edge down to the level hem that ends high above the waist. The chest line runs straight across under the strap, and there are no ties, rings or seams breaking the ribbed surface.\n\nThe bottoms are matching ribbed briefs cut at mid-rise with a straight waistband and a classic leg opening. Both pieces carry the same solid colour and the same rib direction, so the set reads as one uninterrupted texture. Six panels show the identical cut in lilac, white, mint, sky blue, hot pink and red; only the colour differs.",
+  "features": [
+    "Single wide shoulder strap, one side bare",
+    "All-over fine vertical rib knit",
+    "Straight cropped hem above the waist",
+    "Mid-rise briefs with straight waistband",
+    "Identical cut repeated in six colours"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "单肩螺纹露脐上衣配同色中腰三角裤；列出七种颜色，尺码 S 至 L。",
+      "design": "上装是一件左右并不对称的短款带面：身体的其中一侧有一条较宽的肩带，另一侧则是完全裸露的肩部，肩线收得平直。整件衣服从肩带的边缘一直到下摆，都织有细密的竖向螺纹，下摆收得平直，止于腰线之上偏高的位置。胸口的那条边线在肩带下方水平地横向拉过去，整片螺纹表面上既没有系带，也没有圆环，同样没有接缝将它打断。\n\n下装是与之配套的螺纹三角裤，穿着的高度在中腰，腰头平直，裤腿的开口是经典的剪裁样式。两片用的是同一种纯色，螺纹的走向也完全一致，看上去像是一整块连续不断、没有断口的织纹。六幅图片分别以丁香紫色、白色、薄荷绿色、天蓝色、玫红色和红色展示了完全相同的这一版剪裁，各幅之间只有颜色上的差别，构造没有任何不同。",
+      "features": [
+        "单条宽肩带，另一侧肩线裸露",
+        "通体细密竖向螺纹针织",
+        "短款平直下摆，高于腰线",
+        "中腰三角裤，腰头平直",
+        "相同剪裁以六种颜色重复展示"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "purple": "紫",
+        "green": "绿",
+        "red": "红",
+        "blue": "蓝",
+        "rose red": "玫红"
+      },
+      "faq": [],
+      "name": "2182 单肩螺纹短款套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 13",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row13",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image16.jpeg",
+      "url": "odata/media/image16.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- No colour re-segmentation was needed for this row; sheet tokens map directly (黑, 白, 紫, 绿, 红, 蓝, 玫红).\n- The listed black colourway is not visible in the photo grid.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:52:27.785Z"
+  }
+}

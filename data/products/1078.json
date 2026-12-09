@@ -1,0 +1,52 @@
+{
+  "slug": "1078",
+  "name": "1078 swimwear style without photo",
+  "styleNo": "1078",
+  "tagline": "Sheet row 16 style, as-pictured colour in sizes S to L; no photo was attributable to this style number.",
+  "photos": [],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "as pictured"
+  ],
+  "price": {
+    "amount": 23,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "本款没有可对应到款号的实拍图，颜色以图片所示为准，尺码 S 至 L。",
+      "features": [],
+      "colors": {
+        "as pictured": "图片色"
+      },
+      "faq": [],
+      "name": "1078 泳衣款"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 16",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row16",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- No photo could be attributed to 1078 from the source folder, so design, features and category are deliberately omitted rather than guessed; the garment silhouette is unconfirmed and even the colour is only 图片色 (as pictured).\n- Fabric composition, weight and lead time are absent from the source sheet.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:58:45.186Z"
+  }
+}

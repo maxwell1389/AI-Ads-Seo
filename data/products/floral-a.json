@@ -1,0 +1,79 @@
+{
+  "slug": "floral-a",
+  "name": "Floral print style A",
+  "styleNo": null,
+  "category": "bikinis",
+  "tagline": "Small-floral micro halter bikini, as pictured; no style number on the sheet, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/floral-a/image26.jpeg",
+      "alt": "Beach shot of a small all-over floral micro bikini on a pale ground with muted red and blue blooms: a halter triangle top whose cords loop twice at the neck, and side-tie string bottoms.",
+      "colorway": "as pictured"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "as pictured"
+  ],
+  "price": {
+    "amount": 20,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a small triangle pair printed with scattered red and blue flowers on a pale cream ground. Its halter cords are doubled at the front: one line runs from each cup point to the neck while a second cord stretches between the cups just under them, leaving a thin open gap across the centre. The cups sit low and flat with plain rolled edges.\n\nThe bottoms carry the same floral print as two narrow angled panels meeting at the front, and each hip closes with a wide self-printed cord tied in a bow whose loops and tails hang at the side. There are no rings, buckles or hardware on either piece; every fastening on the set is a knot, and the print is the only surface detail.",
+  "features": [
+    "Scattered red and blue floral print",
+    "Doubled neck cords on the halter top",
+    "Thin open gap under the cup line",
+    "Angled front panels on the bottoms",
+    "Self-printed cord bows at both hips"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "小碎花超小号挂脖比基尼，颜色以图片为准；价目表上没有款号，尺码 S 至 L。",
+      "design": "上装是一对印着小碎花的超小号三角罩杯：浅奶白的底色上零散地落着红色与蓝色的小花，分布松散、不成行列，碎花铺满两只罩杯。挂脖系绳在身前走的是双线：一根从每只罩杯的外侧尖角直直向上、系到颈后，另一根则在两只罩杯之间、紧贴着罩杯下缘横向拉过去，于是在胸前正中留下一道细窄的横向开口。两只罩杯穿着的位置偏低、平贴在身上不作立体收形，边缘只是普普通通的细卷边、不加其他边饰。\n\n下装沿用同一种碎花印花，由两片斜斜向前中汇拢的窄布片拼成，布片在前中相互对齐、汇聚成一点相接；两侧胯部各用一根印花布包的宽绳带收紧，在胯旁系成一只蝴蝶结，结耳和带尾都垂在身侧。两件之上都找不到圆环、卡扣或其他五金件——整套的固定方式全部是打结，而碎花印花是这套衣服唯一的表面细节，布面上再无其他装饰。",
+      "features": [
+        "奶白底红蓝小碎花印花",
+        "挂脖上装身前双线系绳",
+        "罩杯下方留一道窄开口",
+        "下装前片斜向汇拢",
+        "两侧胯部印花绳结蝴蝶结"
+      ],
+      "colors": {
+        "as pictured": "图片色"
+      },
+      "faq": [],
+      "name": "印花款 A"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 28",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row28",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image26.jpeg",
+      "url": "odata/media/image26.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The sheet gives no style number for this row, only 花 (floral); styleNo is null and the slug floral-a is a drafting convention, not the seller's identifier. A real style number should be supplied before approval.\n- The sheet colour is 图片色 (as pictured), so no colour name is claimed beyond what the photo shows.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:42.844Z"
+  }
+}

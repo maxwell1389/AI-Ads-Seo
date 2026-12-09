@@ -1,0 +1,31 @@
+{
+  "slug": "bikinis",
+  "name": "Bikinis",
+  "description": "Two-piece sets built from a separate top and a brief or string bottom, with no shorts, skirt or cover-up layer defining the look. The top may be a triangle on shoulder or halter cords, a strapless bandeau, or a soft bra cut, and the bottom sits at low to mid rise on side ties or plain edges. Our catalog places fifteen styles in this family: HY2566 and HY2541, both striped-band halter bikinis; HY2569, a white-piped micro string set; 2194, a ring-front swirl-print bandeau; 2189, 2183, 2182 and 2181, textured triangle, tube, one-shoulder and bandeau sets; 2302, a red floral halter; 9178, a strappy waist-cincher; 3668, a twist-front print set whose photos also show a matching cover-up; style 2373 as it appears on both sheet rows 20 and 27; floral print style A; and 8812, whose first photo is a textured bandeau set.",
+  "buyingGuide": "Sizes are letter sizing only. Every bikini row runs S to L except HY2541 and 3668, which add XL, and the sheet gives no numeric body measurements — request a measurement chart before crossing the L-to-XL boundary. Colours ship exactly as the row lists them: solid tokens translate directly, but rows marked 图片色 (as pictured) have no colour name at all, so the photo itself is the specification and must be re-confirmed at order time. Prices on every row are per-piece wholesale in CNY with no minimum order — single pieces ship, which makes sampling one of each colourway cheap before a larger buy. At quote time, confirm the items the sheet does not record: fabric composition and weight, whether the price covers the full top-and-bottom pair, actual stock colourways for rows whose photos and colour lists disagree, current availability, and lead time.",
+  "locales": {
+    "zh": {
+    "name": "比基尼",
+    "description": "由单独的上装和一条三角裤或细带裤组成的两件套，整体造型不靠短裤、裙摆或罩衫来定义。上装可以是肩带式或挂脖系绳的三角杯、无肩带抹胸，或柔软的文胸式剪裁；下装为低腰到中腰，侧系带或平直光边。本目录把多个款式归入这个家族：结构相同的条纹宽带挂脖比基尼两件套、白色滚边的超小号细带款、环形前襟的旋涡印花抹胸款，以及带肌理的三角款、直筒款、单肩款与抹胸款、红色碎花挂脖款、多绑带收腰款和扭结前襟的印花款——后者的照片里同时出现了同料罩衫；此外还有同一印花款式在价目表不同行上出现的版本，以及一套以带肌理的抹胸为首图展示的款式。",
+    "buyingGuide": "尺码一律用字母。本族绝大多数款式从 S 排到 L，只有个别款式多出 XL；价目表没有给出任何以厘米计的身体尺寸——要跨到 XL 之前，先索取量体尺码表。颜色严格按价目表该行所列为准：纯色名可以直接对应中文，但标注「图片色」的行根本没有颜色名，照片本身就是规格，下单前必须重新确认。所有价格都是单件批发价，以人民币计，不设起订量——单件也发，所以正式订大货之前，每种配色各拿一件样品的成本很低。询价时再确认价目表没有记录的事项：面料成分与克重、报价是否覆盖完整的一套上下装、照片与颜色清单不一致的款式实际可供的配色、当前库存情况以及交期。"
+  }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 rows 3-32",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!rows3-32",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Membership was assigned from the attached photo of each style, not from the sheet, which records no category column; 8812 and 2373-a have conflicting photos and were classified by their first image.\n- Style 2373 appears on two rows with different colour lists; both rows sit in this family until a human resolves the duplicate.\n- Fabric, weight and lead time are absent from the source sheet and are named only as things to confirm, never asserted.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:52:56.850Z"
+  }
+}

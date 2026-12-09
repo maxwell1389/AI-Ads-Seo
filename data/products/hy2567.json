@@ -1,0 +1,98 @@
+{
+  "slug": "hy2567",
+  "name": "HY2567 sporty trim two-piece set",
+  "styleNo": "HY2567",
+  "category": "high-waist-sets",
+  "tagline": "Trimmed two-piece set, colour-blocked variants listed; five distinct colourways on the sheet, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/hy2567/image3.png",
+      "alt": "Worn shot of a black cropped tank with white-trimmed scoop neck and a double white stripe at the hem, paired with matching high-waisted briefs, plus inset details of the neckline, adjustable back straps and high-cut waistband.",
+      "colorway": "black"
+    },
+    {
+      "src": "/styles/hy2567/image4.png",
+      "alt": "Poolside shot of a black triangle bikini bound in hot pink, with crossed straps below the bust and pink-edged brief bottoms.",
+      "colorway": "black"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "rose red",
+    "blue",
+    "green"
+  ],
+  "price": {
+    "amount": 22,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "In the first photo the top is a sleeveless crop tank with a wide scoop neck piped in white. Two parallel white stripes run along the straight hem, and the same double-stripe band repeats at the waist of the high-rise briefs, whose legs are cut wide against the hip. Printed insets show the front neckline, the back view with slider-adjustable shoulder straps, and a close look at the striped waistband.\n\nThe second photo shows a different silhouette in black and hot pink: a triangle top on twin shoulder straps, with a pink line drawn horizontally under the bust and pink cords crossing the midriff to join the bottoms, which are pink-edged briefs with a curved front panel. Both colour-blocked looks are described from the photos alone.",
+  "features": [
+    "White-piped scoop neckline on the tank",
+    "Double white stripe band at tank hem",
+    "Matching stripe band on the waistband",
+    "Sliders adjust the back straps (inset view)",
+    "Second photo: pink-bound criss-cross midriff straps"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "滚边装饰两件套，价目表上列有拼色款式；共五种不同配色，尺码 S 至 XL。",
+      "design": "第一张照片里，上装是一件无袖短款背心：开一个宽大的圆领，领缘滚一圈白边；衣身无袖，长度截在腰际以上；下摆放平直，其上走着两道相互平行的白色条纹。同样的双条纹带在高腰三角裤的腰头上原样重复出现；裤腿在胯部开得比较宽、斜斜上收。版面上另附几格近拍插图，分别展示前领口的做法、背面整体——背带上装着可以调节长短的滑扣——以及条纹腰头的细节；领口、背部与腰头各占一格，插图只是放大同一件衣服的不同部位，并未引出新的款式。\n\n第二张照片是黑色配玫红的另一种廓形，与第一张的背心式完全不同：双肩带的三角上装，胸下一道粉色横线；粉色细绳左右各一、从胸下出发，在腰腹交叉着向下走，接进下装。下装是玫红滚边的三角裤，前片上缘呈一段柔和的弧线，裤缘同样以玫红收边。两种搭配都走拼色路线，且都只根据照片本身如实描述。",
+      "features": [
+        "背心圆领滚白边",
+        "下摆两道平行白条纹",
+        "腰头同款双条纹带",
+        "插图可见背带调节滑扣",
+        "第二张图粉色交叉腰腹绳"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "rose red": "玫红",
+        "blue": "蓝",
+        "green": "绿"
+      },
+      "faq": [],
+      "name": "HY2567 运动滚边两件套"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 5",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row5",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image3.png",
+      "url": "odata/media/image3.png",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image4.png",
+      "url": "odata/media/image4.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The sheet lists 黑 twice and 玫红 twice (黑、白、黑、玫红、蓝、玫红、绿). The duplicate tokens may be the halves of two-tone colour-block names rather than repeated solids; the list was deduplicated to black, white, rose red, blue and green. Needs a human read of the sheet to resolve.\n- The two attributed photos show visibly different garments (tank-and-brief set vs criss-cross triangle bikini). image3 was treated as the style photo for naming and category; confirm whether image4 belongs to a different row.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:11.090Z"
+  }
+}

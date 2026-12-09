@@ -1,0 +1,88 @@
+{
+  "slug": "2181",
+  "name": "2181 ribbed strapless bandeau set",
+  "styleNo": "2181",
+  "category": "bikinis",
+  "tagline": "Strapless ribbed bandeau with matching briefs; six colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2181/image17.jpeg",
+      "alt": "Six-panel grid of a strapless ribbed bandeau tube top with a slight centre twist and matching mid-rise briefs, in yellow, green, blue, black, white and red colourways."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "blue",
+    "green",
+    "yellow",
+    "red"
+  ],
+  "price": {
+    "amount": 25,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a strapless bandeau tube in a fine vertical rib knit. It wraps straight across the bust with a squared top edge, and at the centre front the fabric overlaps in a shallow twist that breaks the otherwise plain band. The hem runs level around the torso and ends just below the bust line, leaving the midriff bare.\n\nThe bottoms are the same ribbed fabric as mid-rise briefs with a clean straight waistband and a standard leg cut. Nothing ties, rings or clasp is visible: both pieces stay construction-only, colour-blocked in a single solid per panel. Six grids repeat the set in yellow, green, blue, black, white and red, and every colour on the sheet's list appears.",
+  "features": [
+    "Strapless tube with squared bust edge",
+    "Shallow centre twist at the front",
+    "Fine vertical rib across both pieces",
+    "Straight waistband on mid-rise briefs",
+    "Six solid colourways, one per panel"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "无肩带竖螺纹抹胸配同色三角裤；列出六种颜色，尺码 S 至 L。",
+      "design": "上装是一件没有肩带的抹胸管状上衣，整圈布面织有细密均匀的竖向螺纹。它平平直直地环绕过胸部，上边缘收成方正的直线，胸前正中的位置两片布料相互叠压，拧成一个浅浅的扭结，打破了这条带面原本的平整与素净。带面的下摆沿着身体水平环绕一整圈，止于胸线略靠下的位置，将腰腹完整地露在外面。\n\n下装用的是与上装完全相同的螺纹面料，做成中腰高度的三角裤，腰头平直利落，裤腿的开口是常规的剪裁。整套衣服上看不见任何系带、圆环或扣件，两片都只依靠结构本身来成型，每一块布面都只用单一的一种纯色，不做颜色上的拼接。另有六幅图片把这一套衣服分别以黄、绿、蓝、黑、白、红各颜色重复展示了一遍，色卡上所列出的每一种颜色都确实在图中出现过。",
+      "features": [
+        "无肩带管状抹胸，胸上沿平直方正",
+        "胸前中部浅浅的叠压扭结",
+        "两件面料均有细密竖向螺纹",
+        "中腰三角裤配平直腰头",
+        "六种纯色款式，每幅图一种"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "blue": "蓝",
+        "green": "绿",
+        "yellow": "黄",
+        "red": "红"
+      },
+      "faq": [],
+      "name": "2181 螺纹无肩带抹胸套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 14",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row14",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image17.jpeg",
+      "url": "odata/media/image17.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- No colour re-segmentation was needed for this row; all six sheet tokens are single vocabulary colours and all six appear in the photo grid.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:52:20.258Z"
+  }
+}

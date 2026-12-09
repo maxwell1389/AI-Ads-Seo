@@ -184,6 +184,35 @@ function RelatedLinks({ links, locale }: { links: ComposedPage["related"]; local
   );
 }
 
+/**
+ * The style's photos, rendered as a plain lazy-loaded gallery.
+ *
+ * Alt text is an attribute, never part of any measured text prop: the quality
+ * gate scores the page's prose, and counting alt strings as content would let
+ * photography substitute for writing.
+ */
+function ImageGallery({ images }: { images?: Array<{ src: string; alt: string; href?: string }> }) {
+  if (!images || images.length === 0) return null;
+  return (
+    <section aria-label="Photos" className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {images.map((image) => (
+        // The same photo path cannot appear twice on one page (it is one row
+        // of the seller's gallery), so src is a stable key. With an href the
+        // thumbnail is a doorway to the style page (hub pages); without one it
+        // is plain photography (style pages).
+        <a key={image.src} href={image.href} className={image.href ? "block" : undefined}>
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            className="aspect-square w-full rounded-md border border-rule object-cover"
+          />
+        </a>
+      ))}
+    </section>
+  );
+}
+
 export function Article({ page, children }: { page: ComposedPage; children?: React.ReactNode }) {
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-14">
@@ -196,6 +225,8 @@ export function Article({ page, children }: { page: ComposedPage; children?: Rea
           <ReviewStamp updatedAt={page.updatedAt} locale={page.locale} />
         </div>
       </header>
+
+      <ImageGallery images={page.images} />
 
       <div className="space-y-8">
         {page.sections.map((part) => (

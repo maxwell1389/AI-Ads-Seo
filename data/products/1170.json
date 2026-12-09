@@ -1,0 +1,104 @@
+{
+  "slug": "1170",
+  "name": "1170 colour-block halter and mesh wrap set",
+  "styleNo": "1170",
+  "category": "skirted-sets",
+  "tagline": "Halter crop with a mesh wrap skirt, paired colour-blocked; nine colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/1170/image10.jpeg",
+      "alt": "Studio shot of a yellow finely-pleated halter triangle top with a double strap under the bust, worn with a black sheer mesh wrap skirt knotted at the hips with yellow drawstring cords.",
+      "colorway": "yellow"
+    },
+    {
+      "src": "/styles/1170/image11.png",
+      "alt": "Seated studio shot of a plain black triangle bikini on thin straps with small curved-cup bottoms and fine side strings."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "grey",
+    "wine red",
+    "orange",
+    "bright red",
+    "yellow",
+    "army green",
+    "pink"
+  ],
+  "price": {
+    "amount": 17,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "In the first photo the top is a pleated halter triangle in bright yellow, its cups creased in tight vertical pleats and joined under the bust by a double cord band that leaves a narrow gap between fabric and band. Below it, a wrap skirt of black sheer mesh crosses at the hip, held by yellow cord ties knotted at each side with the skirt panel hanging asymmetrically over the front.\n\nThe second photo shows a different, simpler look: a plain black triangle set on thin shoulder cords, small softly-curved cups with no texture, and minimal bottoms whose front panel dips into a shallow point and meets fine side strings. The two photos are both attached as supplied; they may not depict the same style number.",
+  "features": [
+    "Tight vertical pleats on the yellow cups",
+    "Double cord band under the bust",
+    "Sheer black mesh wrap skirt panel",
+    "Contrasting hip-knot cord ties",
+    "Second photo: plain black cord-strap triangle set"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "挂脖露脐上装配网纱裹裙，上下撞色搭配；列出九种颜色，尺码 S 至 L。",
+      "design": "第一张照片中，上装是一件颜色明亮的黄色挂脖式三角抹胸：罩杯表面被折出一道道紧密而整齐的竖向褶裥，布满整个罩杯，两片罩杯在下胸围的位置由一根双股拧成的绳带连接在一起，绳带与布料之间留有一道窄窄的空隙，并不贴合。它的下方是一条用黑色透视网纱做成的裹裙，裙片在胯部的位置前后交叠，靠两条黄色的绳带在身体的左右两侧分别打结固定，裙摆于是自前方垂落下来，形成左右不对称的形状。\n\n第二张照片展示的是另一件更为简单的款式：一件纯黑色的三角上装，系在两条很细的肩绳上，两片罩杯小巧，边缘的弧线柔和，布面上没有任何纹理；下装同样极为简少，只有一片前身向下收成浅浅的尖角，两侧与很细的绳带相接。两张照片都是按原始提供的资料原样一并附上的，未必描绘的是同一个款号。",
+      "features": [
+        "黄色罩杯布面上的紧密竖向褶皱",
+        "下胸围处相连的双股绳带",
+        "黑色透视网纱裹裙的裙片",
+        "胯侧打结的撞色绳带",
+        "第二张照片：黑色光面细绳肩带上装"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "grey": "灰",
+        "wine red": "酒红",
+        "orange": "橘",
+        "bright red": "大红",
+        "yellow": "黄",
+        "army green": "军绿",
+        "pink": "粉"
+      },
+      "faq": [],
+      "name": "1170 撞色挂脖网纱围裹套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 15",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row15",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image10.jpeg",
+      "url": "odata/media/image10.jpeg",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image11.png",
+      "url": "odata/media/image11.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- Colour re-segmentation: the joined tokens 灰酒红, 橘大红 and 黄军绿 were split greedily into grey/wine red, orange/bright red and yellow/army green. They may instead be two-tone colour-block pair names (a yellow top with an army-green half, etc.); confirm against the sheet before translating these into stock colourways.\n- The two attributed photos show visibly different garments (pleated halter with mesh wrap skirt vs a plain black triangle set); image10 was used to choose the category. Confirm which photo belongs to this row.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:52:09.155Z"
+  }
+}

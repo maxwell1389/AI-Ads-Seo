@@ -66,72 +66,40 @@ export const slugSchema = z
  * Two properties are load-bearing and both are enforced by what is absent:
  *
  *   - **No numbers, no URLs, no enums.** There is no field here that could hold
- *     a second copy of a price or a limit. Facts have exactly one source, so
+ *     a second copy of a price or a size run. Facts have exactly one source, so
  *     the English and Chinese pages cannot disagree about what something costs.
- *   - **Keyed by the English source string, not by array position.** Reordering
- *     the English `specs` array cannot silently misalign the translation, and a
- *     missing key is a visible gap rather than a wrong sentence attached to the
- *     right row.
+ *   - **Keyed by the English source string wherever a stable key exists**
+ *     (colours), and count-enforced where it does not (features, FAQ), so a
+ *     missing translation is a visible gap rather than a wrong sentence
+ *     attached to the right row.
  */
 export const ProductLocaleSchema = z.object({
-  tagline: z.string().min(8),
-  overview: z.string().min(150),
-  bestFor: z.array(z.string().min(6)).min(2),
-  notFor: z.array(z.string().min(6)).default([]),
-  pros: z.array(z.string().min(6)).min(3),
-  cons: z.array(z.string().min(6)).min(2),
-  pricingVerdict: z.string().min(60),
-  ratingRationale: z.string().min(40),
-
   /**
-   * Short strings, keyed by their exact English text: spec labels, spec group
-   * names, plan billing units, plan inclusions and limit labels. One flat map
-   * rather than one per field, because they are all the same kind of thing and
-   * the same English string should not need translating twice.
+   * The English `name` carries a garment phrase ("ribbed halter bikini"), which
+   * is prose rather than a proper noun, so the Chinese page gets its own.
+   * Style numbers inside it stay Latin on purpose.
    */
-  terms: z.record(z.string(), z.string()).default({}),
-
-  /** Keyed by the English feature name. */
-  features: z
-    .record(z.string(), z.object({ name: z.string().min(1), description: z.string().min(15) }))
-    .default({}),
-
-  /** Keyed by the English integration name. */
-  integrations: z
-    .record(
-      z.string(),
-      z.object({
-        note: z.string().min(8),
-        setup: z.array(z.string().min(8)).optional(),
-        limitations: z.array(z.string().min(6)).optional(),
-      }),
-    )
-    .default({}),
-
-  /** Order-independent; matched to the English FAQ by position after sorting. */
+  name: z.string().min(1),
+  tagline: z.string().min(8),
+  /**
+   * Optional, mirroring the English record: a photo-less style has no design
+   * in either language, and `missingTranslations` only demands this field
+   * when the English `design` exists. A required field here would force a
+   * invented description onto a garment nobody has photographed.
+   */
+  design: z.string().min(150).optional(),
+  /** Positionally aligned with the English `features`; count is enforced. */
+  features: z.array(z.string().min(6)).default([]),
+  /**
+   * Chinese colour names, keyed by their exact English colour string. Keyed
+   * rather than positional because reordering the English colour list must not
+   * silently attach 玫红 to the black colourway.
+   */
+  colors: z.record(z.string(), z.string()).default({}),
+  /** Matched to the English FAQ by position; count is enforced equal. */
   faq: z.array(z.object({ question: z.string().min(5), answer: z.string().min(30) })).default([]),
 });
 export type ProductLocale = z.infer<typeof ProductLocaleSchema>;
-
-export const ComparisonLocaleSchema = z.object({
-  decision: z.string().min(15),
-  summary: z.string().min(80),
-  /** Keyed by the English dimension name. */
-  dimensionReasoning: z.record(z.string(), z.string()).default({}),
-  chooseFirstIf: z.array(z.string().min(8)).min(2),
-  chooseSecondIf: z.array(z.string().min(8)).min(2),
-});
-export type ComparisonLocale = z.infer<typeof ComparisonLocaleSchema>;
-
-export const UseCaseLocaleSchema = z.object({
-  name: z.string().min(1),
-  intent: z.string().min(15),
-  body: z.string().min(150),
-  criteria: z.array(z.string().min(8)).min(3),
-  /** Keyed by product slug. */
-  pickWhys: z.record(z.string(), z.string()).default({}),
-});
-export type UseCaseLocale = z.infer<typeof UseCaseLocaleSchema>;
 
 export const CategoryLocaleSchema = z.object({
   name: z.string().min(1),
@@ -139,13 +107,6 @@ export const CategoryLocaleSchema = z.object({
   buyingGuide: z.string().min(120),
 });
 export type CategoryLocale = z.infer<typeof CategoryLocaleSchema>;
-
-export const QuestionLocaleSchema = z.object({
-  question: z.string().min(5),
-  shortAnswer: z.string().min(30),
-  body: z.string().min(150),
-});
-export type QuestionLocale = z.infer<typeof QuestionLocaleSchema>;
 
 /**
  * A record's translations, keyed by locale.
@@ -178,7 +139,12 @@ export const SiteConfigSchema = z.object({
     /** Where a lead lands. Relative route or absolute URL. */
     href: z.string().min(1),
   }),
-  contactEmail: z.string().email(),
+  /**
+   * Optional: an invented address is worse than none, because a buyer's
+   * enquiry would vanish into a mailbox nobody reads. When absent, the contact
+   * page shows only the verified channels from the record data.
+   */
+  contactEmail: z.string().email().optional(),
   /**
    * Localised overrides for site-level copy. The CTA is the one piece of
    * marketing prose that lives in config rather than in a record, so it needs
@@ -249,68 +215,28 @@ export type SiteConfig = z.infer<typeof SiteConfigSchema>;
 // Products
 // ---------------------------------------------------------------------------
 
-export const PricingPlanSchema = z.object({
-  name: z.string().min(1),
+export const PhotoSchema = z.object({
+  /** Repo-relative path under `public/`. */
+  src: z.string().min(1),
   /**
-   * Both fields are a MONTHLY rate, in the plan currency.
-   *
-   * `priceAnnual` is the effective per-month price when the plan is billed
-   * annually — not the annual total. This matches how vendors advertise
-   * ("$20/month, or $17/month billed annually") and how buyers read a plan
-   * table, and it keeps the two columns directly comparable. Storing an annual
-   * total here instead would put $200 under a column headed "annual" next to
-   * $20 under "monthly", on a site whose entire claim is that its prices are
-   * checked.
-   *
-   * Null means "not disclosed" — never invent a number.
+   * What the photo shows, in words. This is the gallery's alt text and the
+   * drafter's claim about the image — a reviewer checks the two agree.
    */
-  priceMonthly: z.number().nonnegative().nullable(),
-  priceAnnual: z.number().nonnegative().nullable(),
+  alt: z.string().min(10),
+  /** Which of the listed colours this photo shows, when known. */
+  colorway: z.string().optional(),
+});
+export type Photo = z.infer<typeof PhotoSchema>;
+
+export const PriceSchema = z.object({
+  amount: z.number().positive(),
   currency: z.string().length(3),
-  /** What one unit of price buys: "seat", "1k credits", "workspace". */
-  billingUnit: z.string().min(1),
-  bestFor: z.string().min(1),
-  limits: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).default([]),
-  includes: z.array(z.string().min(1)).min(1),
-  url: z.string().min(1),
+  /** What one unit of price buys: "per piece", "per set". */
+  unit: z.string().min(1),
+  /** "wholesale" or "retail" — the source sheet's figures are wholesale. */
+  basis: z.string().min(1),
 });
-export type PricingPlan = z.infer<typeof PricingPlanSchema>;
-
-export const SpecSchema = z.object({
-  label: z.string().min(1),
-  value: z.string().min(1),
-  /** Grouping heading on the spec table, e.g. "Models", "Limits". */
-  group: z.string().min(1),
-});
-export type Spec = z.infer<typeof SpecSchema>;
-
-export const FeatureSchema = z.object({
-  name: z.string().min(1),
-  description: z.string().min(40),
-  category: z.string().min(1),
-});
-export type Feature = z.infer<typeof FeatureSchema>;
-
-export const IntegrationSchema = z.object({
-  name: z.string().min(1),
-  /** What kind of thing it connects to: "IDE", "CI", "chat", "storage". */
-  kind: z.string().min(1),
-  status: z.enum(["native", "community", "none"]),
-  /** What the integration does and what to watch out for. */
-  note: z.string().min(20),
-  /**
-   * Concrete setup steps. An integration page is only built when this is
-   * present — without it the page is a product name and a sentence, which is
-   * exactly the thin doorway page the quality gate exists to block. Making it
-   * optional here rather than required means the record stays valid while the
-   * route simply does not exist yet.
-   */
-  setup: z.array(z.string().min(30)).optional(),
-  /** Real caveats. The reason to trust the page. */
-  limitations: z.array(z.string().min(20)).optional(),
-  docsUrl: z.string().optional(),
-});
-export type Integration = z.infer<typeof IntegrationSchema>;
+export type Price = z.infer<typeof PriceSchema>;
 
 export const FaqSchema = z.object({
   question: z.string().min(10),
@@ -318,52 +244,35 @@ export const FaqSchema = z.object({
 });
 export type Faq = z.infer<typeof FaqSchema>;
 
-export const RatingSchema = z.object({
-  overall: z.number().min(0).max(5),
-  value: z.number().min(0).max(5),
-  easeOfUse: z.number().min(0).max(5),
-  support: z.number().min(0).max(5),
-  /** The reasoning behind `overall`. A bare number is not a review. */
-  rationale: z.string().min(80),
-});
-export type Rating = z.infer<typeof RatingSchema>;
-
+/**
+ * One wholesale style — a row of the seller's price sheet plus the photos and
+ * the human-reviewed description drafted from them.
+ *
+ * The schema is deliberately permissive where the source is silent (`design`
+ * and `features` are optional, `photos` may be empty): a sparse honest record
+ * must stay loadable so a reviewer can see what is missing. The quality gate,
+ * not the schema, is what stops a thin page from publishing.
+ */
 export const ProductSchema = z.object({
   slug: slugSchema,
   name: z.string().min(1),
-  vendor: z.string().min(1),
-  category: slugSchema,
+  /** The seller's style number. Null when the source sheet has none. */
+  styleNo: z.string().nullable(),
+  category: slugSchema.optional(),
   tagline: z.string().min(20).max(160),
-  website: z.string().min(1),
-  launchedAt: z.string().regex(/^\d{4}(-\d{2})?$/, "launchedAt must be YYYY or YYYY-MM"),
-  pricingModel: z.string().min(1),
-
-  /** Human-reviewed prose. This is what makes the hub page more than a table. */
-  overview: z.string().min(400),
-  /** Who should actually buy this, and who should not. */
-  bestFor: z.array(z.string().min(20)).min(2),
-  notFor: z.array(z.string().min(20)).default([]),
-  pros: z.array(z.string().min(15)).min(3),
-  cons: z.array(z.string().min(15)).min(2),
-
-  pricing: z.object({
-    freeTier: z.boolean(),
-    freeTierNote: z.string().min(20).optional(),
-    plans: z.array(PricingPlanSchema).min(1),
-    /** What a buyer should actually expect to spend, and why. */
-    verdict: z.string().min(120),
-  }),
-
-  specs: z.array(SpecSchema).min(5),
-  features: z.array(FeatureSchema).min(4),
-  integrations: z.array(IntegrationSchema).default([]),
+  photos: z.array(PhotoSchema).default([]),
+  /** Size run as the seller lists it: "S", "M", "L", "XL". */
+  sizes: z.array(z.string().min(1)).min(1),
+  /** Colour names in English; the zh block carries the Chinese names. */
+  colors: z.array(z.string().min(1)).min(1),
+  price: PriceSchema,
+  /** Minimum order quantity in the seller's own words. */
+  moqNote: z.string().min(10),
+  /** Human-reviewed description of the garment, drafted from the photos. */
+  design: z.string().min(400).optional(),
+  /** Visible design details, each checkable against a photo. */
+  features: z.array(z.string().min(10)).default([]),
   faq: z.array(FaqSchema).default([]),
-  rating: RatingSchema,
-
-  /** Slugs of products this competes with. Used for alternatives + compare. */
-  alternatives: z.array(slugSchema).default([]),
-  /** Slugs of use cases this product genuinely serves. */
-  useCases: z.array(slugSchema).default([]),
 
   locales: localesSchema(ProductLocaleSchema),
 
@@ -374,25 +283,8 @@ export const ProductSchema = z.object({
 export type Product = z.infer<typeof ProductSchema>;
 
 // ---------------------------------------------------------------------------
-// Use cases, categories, comparisons, questions
+// Categories
 // ---------------------------------------------------------------------------
-
-export const UseCaseSchema = z.object({
-  slug: slugSchema,
-  name: z.string().min(1),
-  /** The job to be done, in the searcher's words. */
-  intent: z.string().min(40),
-  body: z.string().min(400),
-  /** What makes a tool good at this — the criteria the recommendations use. */
-  criteria: z.array(z.string().min(20)).min(3),
-  /** Ranked product slugs with a one-line justification each. */
-  picks: z.array(z.object({ product: slugSchema, why: z.string().min(40) })).min(2),
-  locales: localesSchema(UseCaseLocaleSchema),
-  sources: z.array(SourceSchema).min(1),
-  provenance: ProvenanceSchema,
-  review: ReviewSchema,
-});
-export type UseCase = z.infer<typeof UseCaseSchema>;
 
 export const CategorySchema = z.object({
   slug: slugSchema,
@@ -406,49 +298,3 @@ export const CategorySchema = z.object({
   review: ReviewSchema,
 });
 export type Category = z.infer<typeof CategorySchema>;
-
-/**
- * A head-to-head. The `pair` slug is both product slugs joined by `-vs-` in
- * alphabetical order, so `/compare/a-vs-b` and `/compare/b-vs-a` cannot both
- * exist and split the query.
- */
-export const ComparisonSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9-]+-vs-[a-z0-9-]+$/),
-  products: z.tuple([slugSchema, slugSchema]),
-  /** The decision the searcher is actually trying to make. */
-  decision: z.string().min(40),
-  summary: z.string().min(200),
-  /** Per-dimension winner, with the reason. This is the substance of the page. */
-  dimensions: z
-    .array(
-      z.object({
-        name: z.string().min(1),
-        winner: z.union([slugSchema, z.literal("tie")]),
-        reasoning: z.string().min(60),
-      }),
-    )
-    .min(4),
-  /** "Choose A if… / choose B if…" — the part a reader can act on. */
-  chooseFirstIf: z.array(z.string().min(20)).min(2),
-  chooseSecondIf: z.array(z.string().min(20)).min(2),
-  locales: localesSchema(ComparisonLocaleSchema),
-  sources: z.array(SourceSchema).min(1),
-  provenance: ProvenanceSchema,
-  review: ReviewSchema,
-});
-export type Comparison = z.infer<typeof ComparisonSchema>;
-
-/** A standalone question page, for queries too specific for a product FAQ. */
-export const QuestionSchema = z.object({
-  slug: slugSchema,
-  question: z.string().min(15),
-  /** Direct answer up front — this is what a featured snippet needs. */
-  shortAnswer: z.string().min(60).max(400),
-  body: z.string().min(400),
-  products: z.array(slugSchema).default([]),
-  locales: localesSchema(QuestionLocaleSchema),
-  sources: z.array(SourceSchema).min(1),
-  provenance: ProvenanceSchema,
-  review: ReviewSchema,
-});
-export type Question = z.infer<typeof QuestionSchema>;

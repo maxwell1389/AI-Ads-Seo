@@ -1,0 +1,83 @@
+{
+  "slug": "9178",
+  "name": "9178 strappy waist-cincher bikini",
+  "styleNo": "9178",
+  "category": "bikinis",
+  "tagline": "Halter bra top with criss-cross torso straps and string bottoms; three colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/9178/image13.jpeg",
+      "alt": "Beach shot of a pale white halter bra top with seamed undercup shaping, thin cords crossing the midriff in an X pattern and knotting at the waist, worn with string bottoms that have a small ruffle at the front centre.",
+      "colorway": "white"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "red"
+  ],
+  "price": {
+    "amount": 21,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top pairs softly-pleated triangle cups, seamed and shaped under the bust, with a halter neck cord. Below the band that finishes each cup, three cords on each side leave the band and stretch down across the bare midriff in crossing diagonals, gathering at the hip where the bottoms begin, so the torso is framed by an X of straps rather than covered.\n\nThe bottoms are slim string briefs: a narrow front panel with a small gathered ruffle at its centre top, thin waist cords that circle to the hips and knot at the sides, and a low rise. The whole set is a single pale solid with no print, and the only fabric fullness is the pleating on the cups and the small front ruffle.",
+  "features": [
+    "Pleated seamed cups under a halter cord",
+    "Three crossing cords per side over the midriff",
+    "Straps gather and knot at the hips",
+    "Narrow front panel with centre ruffle",
+    "Slim side-tie string bottoms"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "挂脖文胸上装，躯干交叉绑带，配细带三角裤；列出三个颜色，尺码 S 至 L。",
+      "design": "上装是一对带柔和褶裥的三角罩杯：罩杯下部有拼缝收出立体形状，在胸下干净地收边，领口则只系一根挂脖式细绳，整件上装全靠这一根绳吊住。每只罩杯的下缘收边之后，左右两侧各有三根细绳、合计六根，从收边的下沿引出，沿着斜线一路向下，在裸露的腰腹上相互交叉，一直走到胯部、也就是下装开始的位置才收拢打结——整个躯干因此不是被布面盖住，而是被交叉的绳带勾框出轮廓。\n\n下装是纤细的系绳三角裤：前片窄小，上缘中央收着一小段细密的抽褶花边；腰侧只是细绳，从后向前绕到胯旁、在身体两侧各打一个结固定，腰头位置压得很低，裤侧没有布片相接。整套上下只有一个浅淡的纯色，布面上没有任何印花；全部的面料余量，只体现在罩杯上的那些褶裥和裤前那一小段花边这两处，除这两处之外布面不作抽褶、不加余量。",
+      "features": [
+        "褶裥拼缝罩杯配挂脖细绳",
+        "腰腹两侧各三道交叉细绳",
+        "绳带在胯部收拢打结",
+        "窄前片中央一段细褶皱",
+        "纤细侧系绳低腰三角裤"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "red": "红"
+      },
+      "faq": [],
+      "name": "9178 绑带收腰比基尼"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 18",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row18",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image13.jpeg",
+      "url": "odata/media/image13.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The photo shows the white colourway only; black and red are listed but unphotographed.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:02.434Z"
+  }
+}

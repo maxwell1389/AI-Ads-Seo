@@ -1,0 +1,79 @@
+{
+  "slug": "2194",
+  "name": "2194 ring-front swirl-print bandeau",
+  "styleNo": "2194",
+  "category": "bikinis",
+  "tagline": "Strapless bandeau bikini with centre ring tie, orange swirl print as pictured; one colour listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2194/image8.jpeg",
+      "alt": "Beach shot of an orange and white swirl-print strapless bandeau top gathered through a round ring at the centre with tie ends below, matched to high-cut briefs in the same print.",
+      "colorway": "as pictured"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "as pictured"
+  ],
+  "price": {
+    "amount": 22,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a strapless tube band across the bust with no shoulder straps at all. At its centre the printed fabric is drawn through a round ring, so the two sides gather toward a single point and loose tie ends hang from below the ring. The print is an all-over marbled swirl of orange tones on a cream ground, with no border or matching solid trim.\n\nThe bottoms continue the same swirl print as high-cut briefs. The side seams angle steeply upward from the front panel toward the hips, and the leg openings finish with a plain rolled edge rather than ties or cords. No hardware appears on the bottoms; the ring is the only fitted piece visible anywhere on the set.",
+  "features": [
+    "Strapless tube top with no shoulder straps",
+    "Round centre ring gathering both sides",
+    "Tie ends hanging below the ring",
+    "All-over orange marbled swirl print",
+    "Steeply high-cut side seams on the bottoms"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "无肩带抹胸比基尼，中部穿环打结，橘色漩涡印花以图片为准；列出一种颜色，尺码 S 至 L。",
+      "design": "上装是一件完全没有肩带的抹胸管状带，直接横向裹住整个胸部，上下都没有任何一条肩带。带面正中间位置的那块印花布料穿过一枚圆形的圆环被收拢束了起来，于是两侧的布料都向同一个点聚拢收束过去，圆环的下方还自然垂着两条打了结的系带尾部。整片印花是偏奶油白的底色之上满版的橘色大理石般的旋转纹样，它的边缘既没有另加边框，也没有用同一种颜色的素布去做镶边。\n\n下装沿用了与上装同一种的旋转印花，做成高切的三角裤。两侧的缝线自前身开始向胯部陡峭地一路向上斜去，裤腿的口只是普通的卷边收口处理，既没有系带，也没有额外的绳带。下装上没有任何五金的部件，整套衣服从上到下看过去，唯一看得见的配件就是那枚圆环，其余的地方都没有。",
+      "features": [
+        "无肩带抹胸，不是一条肩带都没有",
+        "中部圆环收拢两侧布料",
+        "系带尾部垂在圆环下方",
+        "满版橘色大理石纹漩涡印花",
+        "裤身侧缝陡峭高切上斜"
+      ],
+      "colors": {
+        "as pictured": "图片色"
+      },
+      "faq": [],
+      "name": "2194 环前漩涡印花抹胸"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 10",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row10",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image8.jpeg",
+      "url": "odata/media/image8.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The sheet lists only 图片色 (as pictured), so the colours cannot be named; the photo's own colourways are described in prose only.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:52.918Z"
+  }
+}

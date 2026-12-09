@@ -4,41 +4,23 @@
  *
  * Answers the question that decides whether this system is worth feeding: given
  * what is in `data/` now, how many pages exist — and how many would exist at a
- * larger catalog? The scaling is not linear in products, because comparisons
- * grow as pairs.
+ * larger catalog? After the re-theme the arithmetic is flat: one page per style,
+ * one per category, four fixed pages, and the whole second locale waiting on
+ * translations.
  *
  *   node scripts/catalog-plan.ts
  */
 
-import {
-  allCategories,
-  allComparisons,
-  allProducts,
-  allQuestions,
-  allUseCases,
-  integrationPages,
-} from "../src/lib/store.ts";
+import { allCategories, allProducts, recordGaps } from "../src/lib/store.ts";
 
 const products = allProducts();
-const comparisons = allComparisons();
-const useCases = allUseCases();
 const categories = allCategories();
-const questions = allQuestions();
-
-const integrations = products.reduce((total, p) => total + integrationPages(p).length, 0);
-const integrationEntries = products.reduce((total, p) => total + p.integrations.length, 0);
 
 /** Pages that exist now, counting only records that could be approved. */
 const now = {
-  fixed: 4, // home, tools index, methodology, contact
-  product: products.length,
-  pricing: products.length,
-  alternatives: products.length,
-  integration: integrations,
-  comparison: comparisons.length,
-  useCase: useCases.length,
+  fixed: 4, // home, styles index, methodology, contact
+  style: products.length,
   category: categories.length,
-  question: questions.length,
 };
 
 const currentTotal = Object.values(now).reduce((a, b) => a + b, 0);
@@ -47,91 +29,66 @@ const row = (label: string, count: number, note = "") =>
   `  ${label.padEnd(26)} ${String(count).padStart(5)}   ${note}`;
 
 console.log("Current catalog\n");
-console.log(row("fixed pages", now.fixed, "home, tools, methodology, contact"));
-console.log(row("product hubs", now.product, "one per product"));
-console.log(row("pricing pages", now.pricing, "one per product"));
-console.log(row("alternatives pages", now.alternatives, "one per product"));
-console.log(
-  row(
-    "integration pages",
-    now.integration,
-    `${integrationEntries} entries recorded, ${integrations} substantial enough to page`,
-  ),
-);
-console.log(row("comparisons", now.comparison, "one per pair authored"));
-console.log(row("use cases", now.useCase, ""));
-console.log(row("category pages", now.category, ""));
-console.log(row("question pages", now.question, ""));
-console.log(`\n  ${"TOTAL".padEnd(26)} ${String(currentTotal).padStart(5)}`);
+console.log(row("fixed pages", now.fixed, "home, styles, methodology, contact"));
+console.log(row("style pages", now.style, "one per style record"));
+console.log(row("category pages", now.category, "one per category record"));
+console.log(`\n  ${"TOTAL (English)".padEnd(26)} ${String(currentTotal).padStart(5)}`);
+
+// --- levers ----------------------------------------------------------------
+
+/*
+ * The two multipliers that do not need a new sheet row. Each fully translated
+ * style adds its Chinese twin — a whole page for a paragraph of prose — and
+ * each style without photos is a page the thinness gate will not let through
+ * however good the prose is.
+ */
+const zhGaps = recordGaps("zh");
+const stylesMissingZh = zhGaps.filter((gap) => gap.path.startsWith("data/products/")).length;
+const categoriesMissingZh = zhGaps.filter((gap) => gap.path.startsWith("data/categories/")).length;
+const stylesMissingPhotos = products.filter((p) => p.photos.length === 0);
 
 // --- projection ------------------------------------------------------------
 
 /**
- * What the catalog would yield at a given size, assuming the same shape per
- * product as today. Comparisons are the term that dominates: every new product
- * adds one comparison against each existing product.
+ * What the catalog would yield at a given number of styles. Categories grow
+ * more slowly than styles — a buyer browses one-pieces and bikinis, not forty
+ * shelves — so the projection keeps them at one per eight styles once the
+ * current set is exceeded.
  */
 function project(n: number) {
-  /*
-   * Projected from integration *entries* recorded, not integration *pages*
-   * built. Almost every entry can become a page once it has setup steps and
-   * real caveats, so projecting from the current page count would report zero
-   * forever and hide the cheapest lever in the catalog.
-   */
-  const perProductIntegrations =
-    products.length > 0 ? integrationEntries / products.length : 8;
-  // Defaults used while the catalog has none of a type yet, so the projection
-  // shows the shape of a mature catalog rather than zero times anything.
-  const ratios = {
-    useCasePerProduct: useCases.length > 0 ? useCases.length / products.length : 2,
-    questionPerProduct: questions.length > 0 ? questions.length / products.length : 4,
-    categoryCount: Math.max(1, Math.ceil(n / 8)),
-  };
-
-  // Every pair gets a page. This is the ceiling, not a promise: a comparison is
-  // only worth writing when someone would actually search it.
-  const maxComparisons = (n * (n - 1)) / 2;
-
+  const projectedCategories = Math.max(categories.length, Math.ceil(n / 8));
   return {
-    products: n,
-    hubs: n,
-    pricing: n,
-    alternatives: n,
-    integrations: Math.round(n * perProductIntegrations),
-    comparisonsCeiling: maxComparisons,
-    useCases: Math.round(n * ratios.useCasePerProduct),
-    questions: Math.round(n * ratios.questionPerProduct),
-    categories: ratios.categoryCount,
+    fixed: now.fixed,
+    styles: n,
+    categories: projectedCategories,
+    english: now.fixed + n + projectedCategories,
+    bilingual: (now.fixed + n + projectedCategories) * 2,
   };
 }
 
-console.log("\n\nProjection at larger catalogs (same shape per product)\n");
-console.log(
-  "  products  hubs+pricing+alts  integration  comparisons*  use  quest  cat    TOTAL*",
-);
-for (const n of [3, 10, 25, 50, 100]) {
+console.log("\n\nProjection at larger catalogs\n");
+console.log("  styles  categories   EN pages   EN+ZH pages*");
+for (const n of [30, 60, 120, 250]) {
   const p = project(n);
-  const total =
-    4 + p.hubs + p.pricing + p.alternatives + p.integrations + p.comparisonsCeiling +
-    p.useCases + p.questions + p.categories;
   console.log(
-    `  ${String(n).padStart(8)}  ${String(p.hubs + p.pricing + p.alternatives).padStart(17)}  ` +
-      `${String(p.integrations).padStart(11)}  ${String(p.comparisonsCeiling).padStart(12)}  ` +
-      `${String(p.useCases).padStart(3)}  ${String(p.questions).padStart(5)}  ` +
-      `${String(p.categories).padStart(3)}  ${String(total).padStart(7)}`,
+    `  ${String(n).padStart(6)}  ${String(p.categories).padStart(10)}  ` +
+      `${String(p.english).padStart(10)}  ${String(p.bilingual).padStart(11)}`,
   );
 }
 
-console.log("\n* comparisons are the every-pair ceiling. Do not build to it blindly:");
-console.log("  a head-to-head nobody searches is a thin page, and the gate will reject it.");
-console.log("  Write the pairs that carry real query volume first.");
-console.log("\nProjection assumptions: integration pages are projected from entries already");
-console.log(`  recorded (${integrationEntries} across ${products.length} products), each needing setup steps before it`);
-console.log("  can page. Use cases are projected at 2 per product and questions at 4 per");
-console.log("  product, which are placeholders until the catalog has real ones to measure.");
+console.log("\n* EN+ZH assumes every record is fully translated. That assumption is");
+console.log("  currently false, and it is the cheapest page-source in the system:");
+console.log(`  ${stylesMissingZh} style(s) and ${categoriesMissingZh} category record(s) are missing zh strings`);
+console.log("  right now — each completed translation is one indexed page with zero new");
+console.log("  facts to verify, because the zh block cannot hold numbers at all.");
 
-console.log("\nThe lever that is not products:");
-console.log(`  ${products.length} products currently carry ${integrationEntries} integration entries,`);
-console.log(`  of which ${integrations} have enough setup detail to justify their own page.`);
-console.log("  Adding setup steps to the rest is cheaper than researching a new product");
-console.log("  and produces pages with genuine long-tail intent.");
+console.log("\nThe other lever that is not new styles:");
+console.log(`  ${products.length} styles currently carry ${stylesMissingPhotos.length} photo-less record(s)`);
+if (stylesMissingPhotos.length > 0) {
+  console.log(`  (${stylesMissingPhotos.map((p) => p.slug).join(", ")})`);
+}
+console.log("  Those pages cannot honestly describe a garment nobody has photographed,");
+console.log("  so they fail thinness rather than earning approval. Copying the real");
+console.log("  images from odata/media is supply, not invention — it is far cheaper");
+console.log("  than researching a new style, and it is the only fix that does not");
+console.log("  quietly manufacture a claim.");

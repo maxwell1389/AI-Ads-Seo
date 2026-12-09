@@ -1,0 +1,85 @@
+{
+  "slug": "hy2569",
+  "name": "HY2569 white-piped micro string bikini",
+  "styleNo": "HY2569",
+  "category": "bikinis",
+  "tagline": "Minimal triangle string bikini with white piping; four colourways listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/hy2569/image6.png",
+      "alt": "Beach shot of a black micro string bikini bound in white: small triangle cups on thin straps, with string bottoms formed by narrow front panels, vertical white seams and doubled hip straps.",
+      "colorway": "black"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "blue",
+    "green",
+    "rose red"
+  ],
+  "price": {
+    "amount": 23,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a pair of small triangle panels in black, each split by a vertical white seam and edged in white binding. Thin white cords run from the outer points of the cups over the shoulders, and a narrow black band links the two triangles across the underbust line with nothing between them below it.\n\nThe bottoms repeat the same language: a small central front panel with vertical white seams, then twin thin straps stretching across each hip to the sides, where they knot. The overall coverage is minimal in both pieces, cut from smooth plain fabric with no print, ring or buckle visible in the photo.",
+  "features": [
+    "Vertical white seam on each cup",
+    "White binding along every cup edge",
+    "Thin shoulder cords in white",
+    "Twin hip straps on the bottoms",
+    "Narrow front panel with matching seams"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "极简三角细带比基尼，白色滚边；列出四种配色，尺码 S 至 L。",
+      "design": "整套以黑底白线为唯一的配色语言。上装是两片小巧的黑色三角布：每片中间都有一道竖向的白色缝线，把每片杯面纵向分成左右两半；四周边缘再用白色滚边收住整圈杯缘。两根白色细绳分别从罩杯外侧的尖角引出、绕过肩头系到颈后；胸前两只罩杯之间由一条窄窄的黑带横向相连，带子正好走胸下那一线，带子以下，两杯之间既无布料也无绳带相连。\n\n下装沿用同一套做法：前中一小片黑色布，片上同样走着竖向的白色缝线；两侧不再缝合，而是各自引出两根平行的细带，平行着跨过胯部一路拉到身侧，在侧边打结固定，前后之间再无整片布料，全靠这几根细带连在一起。两件加在一起的包覆都很克制、裁片都很小；面料是平滑素净的纯色布，没有任何印花，除了白线与白边再无第二道装饰，照片里也看不到圆环、卡扣或任何五金。",
+      "features": [
+        "每只罩杯一道竖向白缝线",
+        "罩杯边缘滚白色细边",
+        "肩部白色细绳",
+        "下装两侧各两道细带",
+        "前片窄小缝线呼应"
+      ],
+      "colors": {
+        "black": "黑",
+        "blue": "蓝",
+        "green": "绿",
+        "rose red": "玫红"
+      },
+      "faq": [],
+      "name": "HY2569 白滚边细带比基尼"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 7",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row7",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image6.png",
+      "url": "odata/media/image6.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The photo shows the black colourway only; blue, green and rose red are listed on the sheet but unphotographed here.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:01.685Z"
+  }
+}

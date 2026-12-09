@@ -1,0 +1,88 @@
+{
+  "slug": "floral-b",
+  "name": "Floral print style B",
+  "styleNo": null,
+  "category": "skirted-sets",
+  "tagline": "Crinkled bra top with hip-tie wrap skirt, plus a printed string set shown; no style number on the sheet, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/floral-b/image27.jpeg",
+      "alt": "Indoor shot of a black crinkled-rib triangle bra top with thin straps, worn with a matching self-tie wrap skirt knotted at the hip and hanging open at one side."
+    },
+    {
+      "src": "/styles/floral-b/image28.jpeg",
+      "alt": "Beach shot of a dusty rose triangle halter bikini printed with pale swirling lines, thin neck and under-cup cords, and side-tie bottoms.",
+      "colorway": "as pictured"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "as pictured"
+  ],
+  "price": {
+    "amount": 20,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "In the first photo the top is a soft triangle bra in solid black with a fine crinkled rib texture, cut with a low straight bust line and thin shoulder cords. It is matched to a wrap skirt of the same crinkled fabric, crossed at the hips and held by self-fabric cords knotted at the side, so the front opens into two hanging panels.\n\nThe second photo shows a different look: a dusty-rose triangle halter printed all over with pale swirling lines, its cups joined by a thin cord that stretches between them under the bust, and slim string bottoms tied in bows at each hip. Both photos are attached as supplied for this sheet row; they do not depict the same garment, and the row itself carries no style number.",
+  "features": [
+    "Fine crinkled rib texture in black",
+    "Low straight bust edge on the bra",
+    "Wrap skirt knotted at one hip",
+    "Second photo: rose swirl-print triangle set",
+    "Under-cup joining cord in the second set"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "压皱面料文胸配胯部系带裹裙，另展示一组印花细带套装；价目表上没有款号，尺码 S 至 L。",
+      "design": "第一张照片里，上装是一件纯黑色的柔软三角文胸：整件只有一个颜色、不带印花，布面带着细密的压皱罗纹肌理；胸线剪得低而平直，肩上只是两根细绳作肩带，不带宽带。下身配一条同一种压皱面料的裹裙：裙身从身后绕到身前，在胯部交叠，靠同布绳带在身体一侧打结固定，前中因此自然敞开，上下两层裙片交叠着垂下。\n\n第二张照片展示的是完全不同的另一种搭配，罩杯的形制与系法都和第一张不同：藕粉色的三角挂脖上衣，罩杯与衣身满幅印着浅色的旋涡状线条，两只罩杯之间在胸下由一根左右对称的细绳横向相连；下身是纤细的系绳三角裤，两侧胯部各系成一只蝴蝶结。这两张照片都是这一行价目表原始资料里原本附带的图片，描绘的并不是同一件衣服；这一行本身也没有款号，两种搭配只是并列挂在同一个条目之下。",
+      "features": [
+        "黑色布面细密压皱罗纹",
+        "文胸胸线低而平直",
+        "裹裙在一侧胯部打结",
+        "第二张图藕粉旋涡印花三角款",
+        "第二组罩杯之间有细绳相连"
+      ],
+      "colors": {
+        "as pictured": "图片色"
+      },
+      "faq": [],
+      "name": "印花款 B"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 29",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row29",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image27.jpeg",
+      "url": "odata/media/image27.jpeg",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image28.jpeg",
+      "url": "odata/media/image28.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The sheet gives no style number for this row, only 花 (floral); styleNo is null and the slug floral-b is a drafting convention. A real style number should be supplied before approval.\n- The two attributed photos show visibly different garments (black crinkle wrap-skirt set vs dusty-rose string bikini); image27 was used to choose the category. Confirm which photo is the real style.\n- Neither photo reads strongly floral despite the sheet naming 花; flagged for the reviewer.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:37.599Z"
+  }
+}

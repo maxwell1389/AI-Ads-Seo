@@ -1,0 +1,85 @@
+{
+  "slug": "2413",
+  "name": "2413 crinkled cutout skirt set",
+  "styleNo": "2413",
+  "tagline": "Criss-cross halter bra with matching cut-out mini skirt and thigh straps; three colours listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/2413/image20.jpeg",
+      "alt": "Poolside collage of a smocked crinkle bra top with crossing halter straps and a keyhole opening, worn with a matching mini skirt that has hip cut-outs and thin straps winding down one thigh, shown in white, black, green, fuchsia and lilac panels.",
+      "colorway": "green"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "green",
+    "purple",
+    "rose red"
+  ],
+  "price": {
+    "amount": 28,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a smocked crinkle bra whose straps cross over the chest under the neck, opening a teardrop keyhole between them before continuing over the shoulders. The cups carry the same all-over puckered crinkle texture as a wide band that finishes the top straight below the bust, leaving the midriff bare.\n\nThe skirt is the same smocked fabric as a tight mini with a cut-out at each hip, where the front and back panels meet only at the waistband and a side tie. Thin crinkle cords detach from the skirt hem and wind twice around one thigh, ending below it. Four collage panels repeat the set in black, green, fuchsia and lilac, and the larger front view is shown in white.",
+  "features": [
+    "Crossing straps with a centre keyhole",
+    "All-over smocked crinkle texture",
+    "Straight underbust band on the top",
+    "Hip cut-outs on the mini skirt",
+    "Detached straps winding down the thigh",
+    "Five colour panels in the collage"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "交叉绑带挂脖文胸，搭配同料侧镂空超短裙与绕腿绑带；列出三个颜色，尺码 S 至 XL。",
+      "design": "上装是一件弹力压皱面料的文胸：两根绑带从颈部出发，在胸前交叉而下，交叉处一上一下之间开出一个水滴形的钥匙孔镂空，随后绑带继续向上、分别绕过两侧肩头固定。罩杯的整片布面都带着通身的起皱压皱肌理，布面细密地凹凸起伏，与胸下那道宽边带用的是同一种面料；这道宽边带把上装在下胸围的位置平直地收口截短，不收尖角也不留余量，于是从胸下到腰的这一整段腰腹完全露在外面。\n\n下装是同一种弹力压皱面料做的贴身超短裙，左右两侧胯部各有一处镂空：前片与后片在侧面并不缝合，只在腰头与一根侧系带处相接，镂空就开在系带的上方。裙摆边缘另接出细的压皱绳带，绳带脱离裙身、单独绕着一条大腿缠上两圈，绳头垂落在大腿下侧。展示用的拼贴图用黑、绿、玫红和淡紫四个色格把整套搭配各重复了一遍，而占据画面较大面积的正面主图展示的则是白色那一组。",
+      "features": [
+        "绑带在胸前交叉、中央开出镂空",
+        "通身弹力压皱的凹凸肌理",
+        "上装胸下收成平直宽边",
+        "超短裙两侧胯部镂空",
+        "裙摆脱出绑带缠绕大腿",
+        "拼贴图含五个颜色分格"
+      ],
+      "colors": {
+        "green": "绿",
+        "purple": "紫",
+        "rose red": "玫红"
+      },
+      "faq": [],
+      "name": "2413 压皱镂空裙式套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 22",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row22",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image20.jpeg",
+      "url": "odata/media/image20.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The photo panels include black and white, which the sheet does not list for this row; the listed colours green, purple and rose red do appear.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:14.694Z"
+  }
+}

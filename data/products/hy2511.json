@@ -1,0 +1,53 @@
+{
+  "slug": "hy2511",
+  "name": "HY2511 swimwear style without photo",
+  "styleNo": "HY2511",
+  "tagline": "Sheet row 8 style, black and white colourways in sizes S to L; no photo was attributable to this style number.",
+  "photos": [],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "white"
+  ],
+  "price": {
+    "amount": 22,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "价目表第八行的款式，黑、白两色，尺码 S 至 L；没有任何照片能对应到这个款号。",
+      "colors": {
+        "black": "黑",
+        "white": "白"
+      },
+      "faq": [],
+      "name": "HY2511 泳衣款"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 8",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row8",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- No photo could be attributed to HY2511 from the source folder, so design, features and category are deliberately omitted rather than guessed; the garment silhouette itself is unconfirmed.\n- Fabric composition, weight and lead time are absent from the source sheet.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:58:24.152Z"
+  }
+}

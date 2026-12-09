@@ -1,38 +1,31 @@
 {
-  "name": "Toolproof",
+  "name": "Huayang Swimwear",
   "domain": "https://toolproof.example.com",
-  "tagline": "AI coding tools, verified against primary sources",
-  "description": "Toolproof reviews AI coding tools against vendor documentation and published pricing, with a named human checking every page before it goes live. No affiliate-inflated rankings, no unverified numbers.",
+  "tagline": "Wholesale swimwear, style by style, checked against the seller's own price sheet",
+  "description": "Huayang Swimwear publishes the working wholesale catalog of Huayang Foreign Trade: every style number, size run, colour list and per-piece price is taken from the seller's own sheet, and a named human checks every page before it goes live. No minimum order — single pieces ship.",
   "locale": "en-US",
-  "audience": "engineering leads and independent developers choosing an AI coding tool",
+  "audience": "overseas boutiques, online retailers and market sellers sourcing swimwear from China",
   "cta": {
-    "headline": "Get the evaluation pack",
-    "body": "The full comparison spreadsheet, the pricing worksheets and a re-run of this research when a vendor changes terms. One email when it is ready, nothing else.",
-    "buttonLabel": "Request the pack",
+    "headline": "Request a quote",
+    "body": "Tell us the style numbers and quantities you are weighing and we will confirm stock, colours and the current per-piece price before you commit. One reply, no drip campaign.",
+    "buttonLabel": "Request a quote",
     "href": "/contact"
   },
-  "contactEmail": "research@toolproof.example.com",
   "quality": {
     "minWords": 220,
     "minFacts": 8,
     "duplicateThreshold": 0.72,
     "maxTemplateRatio": 0.85,
-    "minCjkRatio": 0.6,
-    "overrides": {
-      "alternatives": {
-        "maxTemplateRatio": 0.88,
-        "rationale": "With three mutually-competing products every alternatives page describes the same three products, so shared product vocabulary is near-total by construction rather than by templating; CJK scores higher again because ICU segments one Chinese concept into more tokens than English uses. Recalibrate toward 0.85 once the catalog passes roughly ten products per category, when each page covers a genuinely different subset."
-      }
-    }
+    "minCjkRatio": 0.6
   },
   "locales": {
     "zh": {
-      "tagline": "AI 编程工具评测，全部对照一手资料核实",
-      "description": "本站对照厂商官方文档和公开价格评测 AI 编程工具，每个页面在上线前都由具名审核人核对。排名不受厂商付费影响，数字无法核实就不写。",
+      "tagline": "华阳外贸泳衣批发目录，款号、尺码、颜色、单价均对照卖方价目表核实",
+      "description": "本站发布华阳外贸的在售泳衣批发目录：每个款号、尺码组合、颜色清单与单件批发价都取自卖方自己的价目表，每个页面上线前都由具名审核人核对。无起订量，一件也发。",
       "cta": {
-        "headline": "获取评测资料包",
-        "body": "包含完整对比表格、价格测算工作表，以及厂商改动条款后我们重跑调研的结果。准备好后发一封邮件，仅此一封。",
-        "buttonLabel": "获取资料包"
+        "headline": "询价",
+        "body": "把你在考虑的款号和数量发给我们，我们会在下单前确认现货、颜色和当前单价。只回一封，不发营销邮件。",
+        "buttonLabel": "询价"
       }
     }
   }

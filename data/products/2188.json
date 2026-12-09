@@ -1,0 +1,99 @@
+{
+  "slug": "2188",
+  "name": "2188 ribbed square-neck crop set",
+  "styleNo": "2188",
+  "category": "high-waist-sets",
+  "tagline": "Ribbed square-neck crop tank with high-waisted briefs; ten distinct colours listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/2188/image21.jpeg",
+      "alt": "Nine-panel grid of a ribbed square-neck cropped tank with thin straps and matching high-waisted full-coverage briefs, in pale blue, mint, purple, wine, caramel, olive, charcoal, white and yellow colourways."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "purple",
+    "pink",
+    "yellow",
+    "wine red",
+    "blue",
+    "sky blue",
+    "navy",
+    "red"
+  ],
+  "price": {
+    "amount": 25,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a slim cropped tank: two narrow shoulder straps hold a straight square neckline above a softly gathered bust line, and the piece ends in a wide ribbed band just under the bust, leaving the midriff fully bare. Fine vertical ribs run through the whole band and body, so the surface texture reads like a soft waffle-knit.\n\nThe bottoms are high-waisted briefs in the same ribbed fabric, their waistband sitting above the navel and the back cut full. The leg openings finish with a plain bound edge, and there are no ties, rings or straps anywhere on either piece. The nine panels repeat the identical construction in solid colours against the same bed and denim-jacket backdrop; only the colour changes.",
+  "features": [
+    "Straight square neckline on thin straps",
+    "Wide ribbed band ending the crop",
+    "Fine vertical rib texture throughout",
+    "Above-navel high-waisted brief cut",
+    "Plain bound leg openings, no hardware",
+    "Nine solid-colour panels"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "螺纹方领露脐背心配高腰三角裤；列出十种不同颜色，尺码 S 至 XL。",
+      "design": "上装是一件修身的短款背心：两条窄窄的肩带分别搭在左右两肩上，撑起一个平直而方正的领口线条，领口下方的胸线处则带着一圈轻微的抽褶处理；整件衣服向下收止于胸部正下方的一圈较宽的螺纹收边处，腰腹因此整个都裸露在外。细密的竖向螺纹贯穿了整个衣身和带面，布面的纹路看上去接近于柔软的华夫格织纹。\n\n下装是用同款螺纹面料做成的高腰的三角裤，腰头的位置高出肚脐，后片的剪裁也做得较为宽大，包裹得完整。裤腿的开口以素净的滚边收口处理，两件衣服的任何一个部位上都既看不见系带，也看不见圆环或扣带一类的部件。九幅图片在相同的床品与牛仔外套的背景之前，分别以各不相同的纯色重复展示了完全相同的这一版结构，各幅之间只有颜色一处变化。",
+      "features": [
+        "细肩带撑起平直方领",
+        "宽螺纹边收束短款下摆",
+        "全身均为细密竖向螺纹",
+        "高腰三角裤，腰头高出肚脐",
+        "裤腿素净滚边，无五金件",
+        "九幅纯色展示图片"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "purple": "紫",
+        "pink": "粉",
+        "yellow": "黄",
+        "wine red": "酒红",
+        "blue": "蓝",
+        "sky blue": "天蓝",
+        "navy": "藏青",
+        "red": "红"
+      },
+      "faq": [],
+      "name": "2188 螺纹方领短款套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 23",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row23",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image21.jpeg",
+      "url": "odata/media/image21.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- Colour re-segmentation: the sheet's unspaced run 黑白紫粉黄酒红蓝酒红天蓝藏青黑红 was split greedily into black, white, purple, pink, yellow, wine red, blue, wine red, sky blue, navy, black, red; the repeated 黑 and 酒红 were deduplicated to give the ten-colour list above.\n- The photo grid shows mint green, olive green, charcoal grey and caramel, which the segmented sheet string does not name; conversely black, pink, sky blue and navy are not visible. Confirm the real colourway list.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:55:03.352Z"
+  }
+}

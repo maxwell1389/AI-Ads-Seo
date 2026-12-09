@@ -2,7 +2,7 @@
 /**
  * Validate one data record against its schema.
  *
- * Usage: node scripts/check-record.ts data/products/cursor.json
+ * Usage: node scripts/check-record.ts data/products/hy2566.json
  *
  * Exists so a generated record can be checked before it is committed, rather
  * than discovering a schema violation halfway through a site build.
@@ -15,20 +15,14 @@ import { isPublishable, reviewProblems } from "../src/lib/quality/review.ts";
 import { recordMissingTranslations } from "../src/lib/translate.ts";
 import {
   CategorySchema,
-  ComparisonSchema,
   ProductSchema,
-  QuestionSchema,
   SiteConfigSchema,
-  UseCaseSchema,
 } from "../src/lib/schema.ts";
 
 const SCHEMAS: Array<[RegExp, z.ZodType<unknown>, string]> = [
   [/^data[\\/]site\.config\.json$/, SiteConfigSchema, "site config"],
   [/^data[\\/]products[\\/]/, ProductSchema, "product"],
-  [/^data[\\/]comparisons[\\/]/, ComparisonSchema, "comparison"],
-  [/^data[\\/]use-cases[\\/]/, UseCaseSchema, "use case"],
   [/^data[\\/]categories[\\/]/, CategorySchema, "category"],
-  [/^data[\\/]questions[\\/]/, QuestionSchema, "question"],
 ];
 
 const target = process.argv[2];
@@ -71,14 +65,7 @@ const record = result.data as { review?: { reviewStatus: string }; slug?: string
 // record is still valid English — it means the locale's pages will not exist.
 if (label !== "site config") {
   for (const locale of ["zh"] as const) {
-    const kind =
-      label === "product"
-        ? "product"
-        : label === "comparison"
-          ? "comparison"
-          : label === "use case"
-            ? "useCase"
-            : "other";
+    const kind = label === "product" ? "product" : "other";
     const missing = recordMissingTranslations(
       { kind, value: record } as never,
       locale,

@@ -1,0 +1,31 @@
+{
+  "slug": "high-waist-sets",
+  "name": "High-waist sets",
+  "description": "Two-piece sets that pair a cropped bra or tank top, ending above the natural waist, with bottoms whose waistband rises to or above the navel — high-cut briefs, ruched briefs or shorts rather than low-rise bikini cuts. The covered midline at the front and the bare strip between the pieces are what separate these from ordinary bikinis. Our catalog places five styles in this family: HY2567, whose first photo is a white-trimmed crop tank with high-waisted briefs; HY2568, a striped-band crop with drawstring high-waist shorts; HY194, a striped keyhole halter crop with solid ruched high-waist bottoms; 2188, a ribbed square-neck crop with full-coverage high-waist briefs; and 2404, a floral bustier with high-waisted printed bottoms.",
+  "buyingGuide": "All five styles run the fuller letter scale: HY2567, HY2568, HY194, 2188 and 2404 are each listed from S through XL, the widest size runs on the sheet, and no numeric measurements accompany the letters — ask for the chart before buying across sizes. Colour lists vary sharply inside this family, from 2404's single black to HY2568's seven solids and 2188's long unspaced colour run; the sheet's colour tokens were re-segmented for some of those rows, so the English list should be verified against the workbook before an order. Prices are per-piece wholesale CNY with no minimum order — single pieces ship, so a size-and-colour sample costs one unit each. Confirm at quote time the fabric and weight, whether the waistband height is consistent across the run, stock colourways, and lead time, none of which the sheet records.",
+  "locales": {
+    "zh": {
+    "name": "高腰两件套",
+    "description": "上衣是收在自然腰线以上的短款文胸或背心，下装的腰头提到肚脐甚至更高——是高腰三角裤、抽褶裤或短裤，而不是低腰比基尼裤。前中段被布面盖住、两件之间露出一段腰腹，这两点把它和普通比基尼区分开来。本目录把若干款式归入这个家族：白色滚边短背心配高腰裤的款式、条纹下摆短上衣配抽绳高腰短裤的款式、条纹镂空挂脖短上衣配纯色抽褶高腰裤的款式、罗纹方领短上衣配高包覆高腰裤的款式，以及碎花胸衣式上衣配高腰印花裤的款式。",
+    "buyingGuide": "本族的每一个款式都走价目表上最宽的字母尺码，从 S 一直排到 XL；字母旁边没有任何数字尺寸——跨码购买之前先索取尺码表。颜色清单在本族内部差异很大：有的一款只列了黑色，有的一款列出整整七种纯色，还有一行的颜色是一长串没有空格的连写；其中部分行的颜色词在导入时经过重新切分，下单前要把英文颜色清单与工作簿原文核对一遍。价格同样是单件批发人民币价、不设起订量——单件也发，所以按尺码和配色取样时每样一件即可。报价时再确认面料与克重、整批的腰头高度是否一致、实际可供的颜色和交期——这些价目表都没有记录。"
+  }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 rows 3-32",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!rows3-32",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Membership was assigned from the attached photos; the sheet records no category column.\n- HY2567's second photo is a low-rise triangle bikini, not a high-waist set, and 2404's bottoms are cropped from the frame; both flagged in the product records.\n- Fabric, weight and lead time are absent from the source sheet and are named only as things to confirm.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:52:50.581Z"
+  }
+}

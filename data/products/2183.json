@@ -1,0 +1,86 @@
+{
+  "slug": "2183",
+  "name": "2183 ribbed strapless tube set",
+  "styleNo": "2183",
+  "category": "bikinis",
+  "tagline": "Strapless ribbed tube crop with matching briefs; five colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2183/image9.jpeg",
+      "alt": "Six-panel grid of a strapless ribbed tube crop top with a twisted centre and matching straight-waistband briefs, in yellow, mint green, sky blue, black, white and red."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "brown",
+    "green",
+    "red"
+  ],
+  "price": {
+    "amount": 19,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a strapless tube of fine vertical ribbing that wraps the bust with no shoulder straps. In front, the fabric folds into a central twist where the two sides overlap, creating a shallow chevron under the bust line. The tube ends at the natural waist, leaving the midriff bare, and the ribbed texture runs unbroken around the whole band.\n\nThe bottoms are matching ribbed briefs with a wide straight waistband that sits below the navel. The leg cuts are classic rather than extreme, the fabric keeps the same vertical rib, and no ties, rings or trim appear on either piece. The grid shows the set in six solid colours against a pale wall; only colour changes between panels.",
+  "features": [
+    "Fine vertical rib texture on both pieces",
+    "Central twist at the front of the tube",
+    "Strapless band ending at the waist",
+    "Wide straight waistband on the briefs",
+    "No visible ties, rings or trim"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "无肩带螺纹抹胸露脐上衣配同色三角裤；列出五种颜色，尺码 S 至 L。",
+      "design": "上装是一件没有肩带的细竖螺纹管状上衣，从头到尾一条肩带都没有，直接环抱在胸前，整个包住胸部。胸前左右两侧的布料相互叠合，在正中间的位置拧成一个浅浅的扭结，于是在胸线的下方形成平缓的交叠形状。管状的带面止于自然的腰线位置，把整个腰腹都露在外面，螺纹的纹理沿着整圈带面连续不断，找不出中断的地方。\n\n下装是与之配套的螺纹三角裤，腰头又宽又平直，穿起来落在肚脐的下方。裤腿的剪裁取的是常规的样式，而非高切的款式，面料也与上装保持一致，同样是竖向的螺纹。两件衣服上既看不见系带，也看不见圆环，同样也看不到任何装饰的边。拼图在一面浅色的墙壁前面，以六种不同的纯色分别展示了这一整套衣服，各幅图片之间只有颜色在变化，其余的部分完全一样。",
+      "features": [
+        "两件均为细密竖向螺纹面料",
+        "抹胸前中部的叠压扭结",
+        "无肩带的带面，止于自然腰线",
+        "三角裤配宽而平直的腰头",
+        "不见系带、圆环或装饰边"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "brown": "咖色",
+        "green": "绿",
+        "red": "红"
+      },
+      "faq": [],
+      "name": "2183 螺纹无肩带管状套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 12",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row12",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image9.jpeg",
+      "url": "odata/media/image9.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- Colour re-segmentation: the sheet token 咖绿 was split greedily into 咖 (brown) and 绿 (green).\n- The photo grid shows yellow and sky blue, which the sheet row does not list; the listed brown does not appear in the photo. Confirm which colourways exist.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:52:33.116Z"
+  }
+}

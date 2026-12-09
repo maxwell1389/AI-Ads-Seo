@@ -1,0 +1,92 @@
+{
+  "slug": "hy2541",
+  "name": "HY2541 striped-band halter bikini",
+  "styleNo": "HY2541",
+  "category": "bikinis",
+  "tagline": "Halter triangle bikini with a striped under-bust band and side-tie bottoms; seven colourways listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/hy2541/image2.png",
+      "alt": "Poolside shot of an army-green halter triangle bikini with a fine multicolour striped band under the bust and side-tie bottoms with the same striped waistband.",
+      "colorway": "army green"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "rose red",
+    "wine red",
+    "army green",
+    "sky blue",
+    "green"
+  ],
+  "price": {
+    "amount": 23,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "A two-piece bikini shown in muted army green. The triangle top joins slim shoulder straps at each cup and carries a wide band of fine stripes in white, pink and pale green stitched below the bust. The band wraps the full width of the torso and ends clean at the sides without ties or hardware.\n\nThe bottoms use the same striped band as their waistband and then continue as plain army-green panels. Each hip closes with a self-fabric cord tied in a bow, the tails hanging along the outer thigh. The front sits as a smooth, unprinted triangle below the striped waist, with a straight top edge on the band and soft gathers where the hip cords attach.",
+  "features": [
+    "Fine striped band under the bust",
+    "Matching striped waistband on the bottoms",
+    "Self-fabric cord bows at both hips",
+    "Plain, unprinted front panel",
+    "Slim shoulder straps on triangle cups"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "挂脖三角比基尼，胸下条纹宽带，侧系带下装；列出七种配色，尺码 S 至 XL。",
+      "design": "这是一套以低调的军绿色展示的比基尼两件套。三角上装的每只罩杯各在上角接一根细肩带，两带细窄，向上在颈后系合；罩杯本身不带条纹，条纹只出现在胸下横向拼上去的那一条细条纹宽带里，由白色、粉色和浅绿色三种颜色组成，一路缝过去与罩杯下缘相接。这条宽带绕过躯干整整一周，在身体两侧干净利落地收口，身体两侧既没有系带，也看不到五金。\n\n下装的腰头用同一条细条纹带，往下接回的则是素净的军绿布片，不再有条纹也不再印花。两侧胯部各以一根同布绳带系成蝴蝶结，结打在胯旁，带尾顺着大腿外侧垂下来。条纹腰头之下的前片是一整块平滑、无印花的三角布面；腰带的上缘走一条直线，绳带接入胯部的位置则收着柔和的细碎抽褶，除此之外裤面不作其他收形。上下两件的条纹带完全相同，出自同一种条纹布料。",
+      "features": [
+        "胸下横向细条纹宽带",
+        "下装腰头同款条纹带",
+        "两侧胯部同布绳结蝴蝶结",
+        "前片素净无印花",
+        "三角罩杯配细肩带"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "rose red": "玫红",
+        "wine red": "酒红",
+        "army green": "军绿",
+        "sky blue": "天蓝",
+        "green": "绿"
+      },
+      "faq": [],
+      "name": "HY2541 条纹边挂脖比基尼"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 4",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row4",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image2.png",
+      "url": "odata/media/image2.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The photo shows one of seven listed colourways; the tone is a muted olive read as army green (军绿), though 绿 (green) is also on the list.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:20.755Z"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "skirted-sets",
+  "name": "Skirted sets",
+  "description": "Sets that add a skirting layer over the bottoms: a wrap, mini or long skirt, or a dress-style cover-up, worn with a matching bikini top. The skirt may be sheer mesh, smocked crinkle fabric, a fringed wrap or a floor-length gauze panel, and it usually fastens with side knots rather than hardware. Our catalog places five styles in this family: 1170, a pleated halter top with a sheer black mesh wrap skirt; 2413, a smocked cut-out mini with straps winding down the thigh; 2405, a leaf-print set whose wrap skirt hangs into a band of black fringe; 2410, a sheer crinkle cover-up dress worn over a halter bikini; and floral print style B, whose first photo is a black crinkle bra with a hip-tie wrap skirt.",
+  "buyingGuide": "Three of the five styles — 2413, 2405 and 2410 — are listed from S to XL, while 1170 and floral print style B stop at L, all in letter sizing with no numeric chart on the sheet; ask for measurements before committing across the XL boundary. Because each set bundles a skirt or dress with the swim top, confirm at quote time exactly what one unit price covers: the sheet's column does not say, and 2410 and 3668-style pairings suggest some rows may price a multi-piece look as one unit. Prices are per-piece wholesale CNY with no minimum order — single pieces ship. Colour tokens here are mostly re-segmented joined strings, so verify the stock colour list; also request fabric composition, sheerness and weight for the mesh and gauze pieces, and the lead time, none of which the sheet records.",
+  "locales": {
+    "zh": {
+    "name": "带裙套装",
+    "description": "在下装之外加了一层裙摆的套装：一片裹裙、超短裙或长裙，或一条连衣裙式的罩衫，与配套的比基尼上装一起穿。裙子可以是透明网纱、弹力压皱面料、流苏裹裙或及地的薄纱裙片，固定方式通常是侧边打结而不是五金。本目录把若干款式归入这个家族：褶裥挂脖上装配黑色透明网纱裹裙的款式、弹力压皱镂空超短裙配绕腿绑带的款式、叶子印花套装——其裹裙下摆垂成一片黑色流苏、透明压皱罩衫裙穿在挂脖比基尼外面的款式，以及一款碎花印花款式，它的第一张照片是黑色压皱文胸配胯部系带裹裙。",
+    "buyingGuide": "本族部分款式从 S 排到 XL，另一些只排到 L；尺码全部是字母，价目表上没有数字尺码表——要跨到 XL 之前先索取量体数据。由于每一套都把裙或罩衫和泳装上衣捆在一起，报价时必须确认清楚一个单价究竟包含什么：价目表那一列没有写明，而从某些同类型的搭配来看，有的行可能是把整套多件按一件计价。价格是单件批发人民币价，不设起订量，单件也发。这里的颜色词多半是原本连写的字符串经过重新切分得到的，下单前要核对实际可供的颜色清单；网纱和薄纱类还要另外索取面料成分、透度与克重，以及交期——这些价目表都没有记录。"
+  }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 rows 3-32",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!rows3-32",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Membership was assigned from the attached photos; the sheet records no category column.\n- 1170's second photo and floral print style B's second photo show strap-only bikini sets rather than skirts; both classified by first photo and flagged in the product records.\n- 2410 is a cover-up dress rather than a true skirt, included here as the closest family; a cover-ups category may deserve splitting out once more styles exist.\n- Fabric, weight and lead time are absent from the source sheet and are named only as things to confirm.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:52:42.656Z"
+  }
+}

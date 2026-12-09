@@ -1,0 +1,996 @@
+{
+  "source": {
+    "file": "odata/华阳外贸更新文件夹.xlsx",
+    "sheet": "Sheet1",
+    "headerRow": 2,
+    "firstDataRow": 3,
+    "lastDataRow": 32,
+    "extractedAt": "2026-12-08"
+  },
+  "business": {
+    "name": "华阳外贸",
+    "product": "泳衣 (swimwear)",
+    "pickupAddress": "弘西园二村5/5门市",
+    "orderChannel": "QQ群 251761759",
+    "notes": [
+      "取货地址；弘西园二村5/5门市QQ251761759群",
+      "现货颜色尺码已标注看货号在群里文件夹上款"
+    ]
+  },
+  "unverified": [
+    "price currency",
+    "price unit",
+    "MOQ",
+    "fabric",
+    "weight",
+    "lead time",
+    "photo↔style mapping for ambiguous rows"
+  ],
+  "duplicates": {
+    "styleNoAppearingTwice": [
+      "2373 (rows 20 and 27, different colour lists)"
+    ],
+    "rowsWithoutStyleNumber": [
+      28,
+      29
+    ]
+  },
+  "styles": [
+    {
+      "sheetRow": 3,
+      "styleNo": "HY2566",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "藏蓝",
+        "黑",
+        "军绿",
+        "草绿",
+        "玫红"
+      ],
+      "price": 23,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image1.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 4,
+      "styleNo": "HY2541",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "玫红",
+        "酒红",
+        "军绿",
+        "天蓝",
+        "绿"
+      ],
+      "price": 23,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image2.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 5,
+      "styleNo": "HY2567",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "黑",
+        "玫红",
+        "蓝",
+        "玫红",
+        "绿"
+      ],
+      "price": 22,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image3.png",
+          "confidence": "candidate"
+        },
+        {
+          "file": "image4.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "multiple-candidates"
+    },
+    {
+      "sheetRow": 6,
+      "styleNo": "HY2568",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "黑",
+        "荧光绿",
+        "绿",
+        "玫红",
+        "天蓝",
+        "紫",
+        "橘色"
+      ],
+      "price": 22,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image5.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 7,
+      "styleNo": "HY2569",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "蓝",
+        "绿",
+        "玫红"
+      ],
+      "price": 23,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image6.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 8,
+      "styleNo": "HY2511",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "price": 22,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [],
+      "photoStatus": "unattributable"
+    },
+    {
+      "sheetRow": 9,
+      "styleNo": "HY194",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "绿",
+        "黑",
+        "深蓝",
+        "砖红",
+        "藏青"
+      ],
+      "price": 23,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image7.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 10,
+      "styleNo": "2194",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "图片色"
+      ],
+      "price": 22,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image8.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 11,
+      "styleNo": "2189",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "紫蓝",
+        "咖色玫红"
+      ],
+      "price": 24,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image15.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 12,
+      "styleNo": "2183",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "咖绿",
+        "红"
+      ],
+      "price": 19,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image9.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 13,
+      "styleNo": "2182",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "紫",
+        "绿",
+        "红",
+        "蓝",
+        "玫红"
+      ],
+      "price": 24,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image16.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 14,
+      "styleNo": "2181",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "蓝",
+        "绿",
+        "黄",
+        "红"
+      ],
+      "price": 25,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image17.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 15,
+      "styleNo": "1170",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "灰酒红",
+        "橘大红",
+        "黄军绿",
+        "粉"
+      ],
+      "price": 17,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image10.jpeg",
+          "confidence": "candidate"
+        },
+        {
+          "file": "image11.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "multiple-candidates"
+    },
+    {
+      "sheetRow": 16,
+      "styleNo": "1078",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "图片色"
+      ],
+      "price": 23,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [],
+      "photoStatus": "unattributable"
+    },
+    {
+      "sheetRow": 17,
+      "styleNo": "2302",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黄",
+        "蓝"
+      ],
+      "price": 27,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image12.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 18,
+      "styleNo": "9178",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "白",
+        "红"
+      ],
+      "price": 21,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image13.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 19,
+      "styleNo": "3668",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "玫红",
+        "粉绿色",
+        "黄白色",
+        "蓝橘色"
+      ],
+      "price": 38,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image14.png",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 20,
+      "styleNo": "2373",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "粉",
+        "灰",
+        "绿"
+      ],
+      "price": 23,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image18.jpeg",
+          "confidence": "candidate"
+        },
+        {
+          "file": "image19.png",
+          "confidence": "candidate-needs-confirmation"
+        }
+      ],
+      "photoStatus": "multiple-candidates"
+    },
+    {
+      "sheetRow": 21,
+      "styleNo": "2305",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "粉",
+        "蓝",
+        "紫"
+      ],
+      "price": 21,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [],
+      "photoStatus": "unattributable"
+    },
+    {
+      "sheetRow": 22,
+      "styleNo": "2413",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "绿",
+        "紫",
+        "玫红"
+      ],
+      "price": 28,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image20.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 23,
+      "styleNo": "2188",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "黑白紫粉黄酒红蓝酒红天蓝藏青黑红"
+      ],
+      "price": 25,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image21.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 24,
+      "styleNo": "2404",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "黑"
+      ],
+      "price": 45,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image22.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 25,
+      "styleNo": "2410",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "玫红",
+        "橘"
+      ],
+      "price": 32,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image23.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 26,
+      "styleNo": "2405",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "红",
+        "黄"
+      ],
+      "price": 35,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image24.jpeg",
+          "confidence": "candidate-needs-confirmation"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 27,
+      "styleNo": "2373",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "橘",
+        "灰绿"
+      ],
+      "price": 23,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image24.jpeg",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image25.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 28,
+      "styleNo": null,
+      "styleNoNote": "sheet says \"花\" (floral), no style number",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "图片色"
+      ],
+      "price": 20,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image24.jpeg",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image26.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "single-candidate"
+    },
+    {
+      "sheetRow": 29,
+      "styleNo": null,
+      "styleNoNote": "sheet says \"花\" (floral), no style number",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "图片色"
+      ],
+      "price": 20,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image24.jpeg",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image27.jpeg",
+          "confidence": "candidate"
+        },
+        {
+          "file": "image28.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "multiple-candidates"
+    },
+    {
+      "sheetRow": 30,
+      "styleNo": "9955",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黑",
+        "粉",
+        "绿"
+      ],
+      "price": 29,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image24.jpeg",
+          "confidence": "leftover-copy"
+        }
+      ],
+      "photoStatus": "unattributable"
+    },
+    {
+      "sheetRow": 31,
+      "styleNo": "8812",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "蓝",
+        "绿",
+        "玫红"
+      ],
+      "price": 20,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image24.jpeg",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image29.jpeg",
+          "confidence": "candidate"
+        },
+        {
+          "file": "image30.jpeg",
+          "confidence": "candidate"
+        },
+        {
+          "file": "image31.jpeg",
+          "confidence": "candidate"
+        }
+      ],
+      "photoStatus": "multiple-candidates"
+    },
+    {
+      "sheetRow": 32,
+      "styleNo": "9941",
+      "styleNoNote": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "玫红",
+        "蓝",
+        "粉"
+      ],
+      "price": 33,
+      "priceCurrency": null,
+      "priceUnit": null,
+      "moq": null,
+      "fabric": null,
+      "weight": null,
+      "leadTime": null,
+      "photos": [
+        {
+          "file": "image19.png",
+          "confidence": "leftover-copy"
+        },
+        {
+          "file": "image24.jpeg",
+          "confidence": "leftover-copy"
+        }
+      ],
+      "photoStatus": "unattributable"
+    }
+  ]
+}

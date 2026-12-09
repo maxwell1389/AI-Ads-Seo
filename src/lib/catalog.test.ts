@@ -1,222 +1,94 @@
 import { describe, expect, it } from "vitest";
-import { canonicalPairSlug, catalogIssues } from "./catalog.ts";
+import { blockingIssues, catalogIssues } from "./catalog.ts";
 
-const provenance = { draftedBy: "human", draftedAt: "2026-12-01" };
-const review = { reviewStatus: "approved" as const };
-const source = { title: "Vendor pricing page", url: "https://example.com", accessedAt: "2026-12-01" };
-
-const product = (slug: string, over: Record<string, unknown> = {}) => ({
-  slug,
-  name: slug,
-  vendor: "V",
-  category: "coding",
-  alternatives: [],
-  useCases: [],
-  ...over,
-});
-
-const comparison = (a: string, b: string, over: Record<string, unknown> = {}) => ({
-  slug: canonicalPairSlug(a, b),
-  products: [a, b] as [string, string],
-  ...over,
-});
-
-describe("canonicalPairSlug", () => {
-  it("orders the pair alphabetically so both directions collapse to one URL", () => {
-    expect(canonicalPairSlug("cursor", "claude-code")).toBe("claude-code-vs-cursor");
-    expect(canonicalPairSlug("claude-code", "cursor")).toBe("claude-code-vs-cursor");
-  });
-});
+/**
+ * Swimwear-shaped fixtures: real words and real-looking slugs, because the
+ * quality-tooling convention is that fixtures must survive the same text
+ * handling as production data (and single-letter slugs collide with the
+ * similarity stopword lists elsewhere).
+ */
+const style = (slug: string, category?: string) =>
+  category === undefined ? { slug } : { slug, category };
 
 describe("catalogIssues", () => {
   it("is quiet about a consistent catalog", () => {
     expect(
       catalogIssues({
         products: [
-          product("alpha", { alternatives: ["beta"] }),
-          product("beta", { alternatives: ["alpha"] }),
+          style("high-neck-one-piece", "one-pieces"),
+          style("retro-cut-bikini", "bikinis"),
+          style("unlabelled-tankini"), // category is optional; an orphaned shelf is allowed
         ],
-        comparisons: [comparison("alpha", "beta")],
-        useCases: [],
-        questions: [],
-        categories: [],
+        categories: [{ slug: "one-pieces" }, { slug: "bikinis" }],
       }),
     ).toEqual([]);
   });
 
-  it("rejects two products claiming the same slug", () => {
+  it("rejects two styles claiming the same slug", () => {
     const issues = catalogIssues({
-      products: [product("alpha"), product("alpha")],
-      comparisons: [],
-      useCases: [],
-      questions: [],
+      products: [style("hy2566-one-piece"), style("hy2566-one-piece")],
       categories: [],
     });
     expect(issues).toContainEqual({
       level: "error",
-      message: 'duplicate product slug "alpha"',
+      message: 'duplicate product slug "hy2566-one-piece"',
     });
   });
 
-  it("rejects an alternative pointing at a product that does not exist", () => {
+  it("rejects two categories claiming the same slug", () => {
     const issues = catalogIssues({
-      products: [product("alpha", { alternatives: ["ghost"] })],
-      comparisons: [],
-      useCases: [],
-      questions: [],
-      categories: [],
+      products: [],
+      categories: [{ slug: "one-pieces" }, { slug: "one-pieces" }],
     });
     expect(issues).toContainEqual({
       level: "error",
-      message: 'product "alpha" lists unknown alternative "ghost"',
+      message: 'duplicate category slug "one-pieces"',
     });
   });
 
-  it("rejects a comparison against an unknown product", () => {
+  // A style pointing at a category that does not exist would vanish from every
+  // category page while still occupying its own URL — an orphan a buyer can
+  // reach but never navigate back from.
+  it("rejects a style in a category that does not exist", () => {
     const issues = catalogIssues({
-      products: [product("alpha")],
-      comparisons: [comparison("alpha", "ghost")],
-      useCases: [],
-      questions: [],
-      categories: [],
-    });
-    expect(issues.some((i) => i.level === "error" && i.message.includes("ghost"))).toBe(true);
-  });
-
-  it("rejects a comparison slug that is not in canonical order", () => {
-    const issues = catalogIssues({
-      products: [product("alpha"), product("beta")],
-      comparisons: [comparison("alpha", "beta", { slug: "beta-vs-alpha" })],
-      useCases: [],
-      questions: [],
-      categories: [],
+      products: [style("crinkle-cut-swim-dress", "dresses")],
+      categories: [{ slug: "one-pieces" }],
     });
     expect(issues).toContainEqual({
       level: "error",
-      message: 'comparison slug "beta-vs-alpha" must be canonical "alpha-vs-beta"',
+      message: 'product "crinkle-cut-swim-dress" lists unknown category "dresses"',
     });
   });
 
-  it("rejects the same pair published twice", () => {
+  it("warns about a category with no styles, because the page would be an empty shelf", () => {
     const issues = catalogIssues({
-      products: [product("alpha"), product("beta")],
-      comparisons: [comparison("alpha", "beta"), comparison("alpha", "beta")],
-      useCases: [],
-      questions: [],
-      categories: [],
-    });
-    expect(issues).toContainEqual({
-      level: "error",
-      message: 'duplicate comparison for pair "alpha-vs-beta"',
-    });
-  });
-
-  it("rejects a comparison of a product with itself", () => {
-    const issues = catalogIssues({
-      products: [product("alpha")],
-      comparisons: [{ slug: "alpha-vs-alpha", products: ["alpha", "alpha"] }],
-      useCases: [],
-      questions: [],
-      categories: [],
-    });
-    expect(issues).toContainEqual({
-      level: "error",
-      message: 'comparison "alpha-vs-alpha" compares a product with itself',
-    });
-  });
-
-  it("rejects a use-case pick naming an unknown product", () => {
-    const issues = catalogIssues({
-      products: [product("alpha")],
-      comparisons: [],
-      useCases: [{ slug: "shipping", picks: [{ product: "ghost" }] }],
-      questions: [],
-      categories: [],
-    });
-    expect(issues).toContainEqual({
-      level: "error",
-      message: 'use case "shipping" picks unknown product "ghost"',
-    });
-  });
-
-  it("rejects a product pointing at an unknown use case", () => {
-    const issues = catalogIssues({
-      products: [product("alpha", { useCases: ["ghost"] })],
-      comparisons: [],
-      useCases: [],
-      questions: [],
-      categories: [],
-    });
-    expect(issues).toContainEqual({
-      level: "error",
-      message: 'product "alpha" lists unknown use case "ghost"',
-    });
-  });
-
-  it("warns when alternatives are one-sided, because a reader will notice", () => {
-    const issues = catalogIssues({
-      products: [product("alpha", { alternatives: ["beta"] }), product("beta")],
-      comparisons: [],
-      useCases: [],
-      questions: [],
-      categories: [],
+      products: [style("mesh-panel-one-piece", "one-pieces")],
+      categories: [{ slug: "one-pieces" }, { slug: "cover-ups" }],
     });
     expect(issues).toContainEqual({
       level: "warning",
-      message: 'product "beta" is listed as an alternative of "alpha" but does not reciprocate',
+      message: 'category "cover-ups" has no products',
     });
   });
 
-  // Two integrations whose names slugify alike would both claim the same URL.
-  // Whichever sorts first silently wins and the other never renders, so nothing
-  // looks broken — the page just quietly covers the wrong thing.
-  it("rejects two integrations that map to the same page slug", () => {
+  it("does not flag a stocked category twice over", () => {
     const issues = catalogIssues({
-      products: [
-        {
-          slug: "alpha",
-          integrations: [{ name: "Neovim" }, { name: "neovim" }, { name: "VS Code" }],
-        },
-      ],
-      comparisons: [],
-      useCases: [],
-      questions: [],
-      categories: [],
+      products: [style("retro-cut-bikini", "bikinis"), style("tie-side-bikini", "bikinis")],
+      categories: [{ slug: "bikinis" }],
     });
-    expect(issues).toContainEqual({
-      level: "error",
-      message:
-        'product "alpha" has two integrations mapping to the slug "neovim": Neovim, neovim',
-    });
-    // The unrelated integration must not be implicated.
-    expect(issues.some((i) => i.message.includes("vs-code"))).toBe(false);
+    expect(issues).toEqual([]);
   });
+});
 
-  it("is quiet about integrations whose slugs genuinely differ", () => {
-    expect(
-      catalogIssues({
-        products: [
-          { slug: "alpha", integrations: [{ name: "Neovim / Vim" }, { name: "Neovim" }] },
-        ],
-        comparisons: [],
-        useCases: [],
-        questions: [],
-        categories: [],
-      }).filter((i) => i.level === "error"),
-    ).toEqual([]);
-  });
-
-  it("warns about a product nobody compares, since the compare page is the money query", () => {
+describe("blockingIssues", () => {
+  it("keeps the empty-shelf warning out of the build block", () => {
     const issues = catalogIssues({
-      products: [product("alpha"), product("beta"), product("lonely")],
-      comparisons: [comparison("alpha", "beta")],
-      useCases: [],
-      questions: [],
-      categories: [],
+      products: [style("unknown-shelf-brief", "leggings")],
+      categories: [{ slug: "cover-ups" }],
     });
-    expect(issues).toContainEqual({
-      level: "warning",
-      message: 'product "lonely" appears in no comparison',
-    });
+    const blocking = blockingIssues(issues);
+    expect(blocking).toHaveLength(1);
+    expect(blocking[0]!.level).toBe("error");
+    expect(blocking[0]!.message).toContain("leggings");
   });
 });

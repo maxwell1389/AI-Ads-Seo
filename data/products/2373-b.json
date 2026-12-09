@@ -1,0 +1,86 @@
+{
+  "slug": "2373-b",
+  "name": "2373-b pleated heart-ring strappy bikini",
+  "styleNo": "2373",
+  "category": "bikinis",
+  "tagline": "Pleated triangle bikini with heart ring and criss-cross waist straps; four colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2373-b/image25.jpeg",
+      "alt": "Six-panel grid of a micro-pleated triangle halter bikini whose cup cords meet at a heart-shaped ring, with double strings crossing the bare midriff and ring-joined string bottoms, in dusty pink, black, white, beige, orange and lime two-tone combinations."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "orange",
+    "grey",
+    "green"
+  ],
+  "price": {
+    "amount": 23,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a pair of micro-pleated triangle cups on halter cords, their inner ends drawn together at the chest through a small heart-shaped ring. From under each cup, double cords run down and across the bare midriff in wide crossing diagonals, looping through the ring line before continuing to the hips, so the torso is spanned by an X of straps below the single ring.\n\nThe bottoms are minimal string briefs: a narrow pleated front panel whose upper corners join the crossing cords through small rings at each hip, the sides finishing as plain tie strings. Each panel pairs a main cup colour with a contrasting cord colour — dusty pink with white, black with lime, white with pink, beige with blue, orange with yellow, lime with white — and only the two-tone colouring changes between panels.",
+  "features": [
+    "Micro-pleating across the triangle cups",
+    "Heart-shaped ring at the centre chest",
+    "Double cords crossing the midriff",
+    "Ring-joined hip points on the bottoms",
+    "Narrow pleated front panel on strings",
+    "Six two-tone colour combinations shown"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "压褶三角比基尼，心形环配腰间交叉绳带；列出四种颜色，尺码 S 至 L。",
+      "design": "上装是一对系在挂脖绳上的微三角罩杯，布面上打满细密均匀的小压褶。两片罩杯靠内的两端在胸前收拢到一起，穿过一枚小小的爱心形状的圆环。从每片罩杯的下方，各自引出双股的绳带，向下越过裸露的腰腹，以很宽的斜线彼此交叉穿过，绕过圆环所在的那条水平线，再继续延伸连接到胯部，整个躯干于是被这些交叉的绳带在那枚圆环之下纵横贯穿。\n\n下装是极为简少的绳带式三角裤：一片窄窄的压褶前片，两个上角在胯部通过小小的圆环与交叉下来的绳带相接，两侧则收束成普通的系绳。每一幅图片都把罩杯的主色和撞色的绳带成对地搭配呈现出来，比如藕粉色配白、黑色配青柠绿色、白色配粉、米色配蓝、橘色配黄、青柠绿色配白，各幅图片之间只有这种双色搭配上的不同。",
+      "features": [
+        "三角罩杯满布细密压褶",
+        "胸前中部的爱心形圆环",
+        "双股绳带交叉掠过腰腹",
+        "裤身胯部以圆环接绳",
+        "绳带裤配窄幅压褶前片",
+        "六种双色搭配展示"
+      ],
+      "colors": {
+        "black": "黑",
+        "orange": "橘",
+        "grey": "灰",
+        "green": "绿"
+      },
+      "faq": [],
+      "name": "2373-b 压褶心环绑带比基尼"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 27",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row27",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image25.jpeg",
+      "url": "odata/media/image25.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- Style number 2373 appears twice on the sheet (rows 20 and 27) with different colour lists; the slug 2373-b distinguishes this row and the two records must be merged or renamed by a human before approval.\n- Colour re-segmentation: the sheet token 灰绿 was split greedily into 灰 (grey) and 绿 (green); it may instead name a single grey-green shade.\n- The photo pairs black, orange, lime green, pink, white, beige and blue cords; grey is listed but not clearly shown, and pink/white/beige appear without being listed. Confirm the colourway stock.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:29.106Z"
+  }
+}

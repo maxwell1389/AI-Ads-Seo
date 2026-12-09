@@ -1,0 +1,56 @@
+{
+  "slug": "2305",
+  "name": "2305 swimwear style without photo",
+  "styleNo": "2305",
+  "tagline": "Sheet row 21 style, pink, blue and purple colourways in sizes S to L; no photo was attributable to this style number.",
+  "photos": [],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "pink",
+    "blue",
+    "purple"
+  ],
+  "price": {
+    "amount": 21,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "本款没有可对应到款号的实拍图，有粉、蓝、紫三种配色，尺码 S 至 L。",
+      "features": [],
+      "colors": {
+        "pink": "粉",
+        "blue": "蓝",
+        "purple": "紫"
+      },
+      "faq": [],
+      "name": "2305 泳衣款"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 21",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row21",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- No photo could be attributed to 2305 from the source folder, so design, features and category are deliberately omitted rather than guessed; the garment silhouette is unconfirmed.\n- Fabric composition, weight and lead time are absent from the source sheet.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:59:12.199Z"
+  }
+}

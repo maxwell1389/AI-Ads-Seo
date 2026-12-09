@@ -1,0 +1,87 @@
+{
+  "slug": "2189",
+  "name": "2189 waffle-texture triangle bra set",
+  "styleNo": "2189",
+  "category": "bikinis",
+  "tagline": "Textured triangle bra top with brief bottoms, shown in five colourways; five colours listed, sizes S to L.",
+  "photos": [
+    {
+      "src": "/styles/2189/image15.jpeg",
+      "alt": "Five-panel collage of a textured waffle-weave triangle bra top with thin straps and a crossed centre seam, paired with high-cut briefs, in lilac, cream, hot pink, sky blue and deep red colourways.",
+      "colorway": "violet blue"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "violet blue",
+    "brown",
+    "rose red"
+  ],
+  "price": {
+    "amount": 24,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a soft triangle bra on thin self-fabric straps. Each cup has a raised waffle-like texture, and the two cups cross over one another at the centre before their lower edges form a shallow V under the bust. There is no band, clasp or tie on the front; the cups meet fabric-to-fabric in the middle.\n\nThe bottoms are a plain-cut high brief in the matching textured fabric. Its waistband edges straight across the front, the leg openings dip sharply at the hips, and the fabric keeps the same small grid texture as the top. The collage presents five solid colourways of the identical construction, each shown with a white shirt held open at the side; only the colour changes between panels.",
+  "features": [
+    "Raised waffle texture across both pieces",
+    "Cups crossing over at the centre front",
+    "Thin self-fabric shoulder straps",
+    "Straight waistband edge on the briefs",
+    "Five solid colourways in the grid"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "肌理感三角上装配三角裤，五种纯色展示；列出五种颜色，尺码 S 至 L。",
+      "design": "上装是一件柔软的三角式文胸款上衣，两条肩带都是用这件上装本身的面料裁制出来的细带。每一片罩杯的布面上都带有凸起的、类似华夫格一般的肌理感，两片罩杯在胸前的中部相互交叠，底边在胸部下方彼此汇拢，收成一个平缓的尖角。正面既没有底围，也没有搭扣，更没有系带，两片罩杯的布料直接就在中间相互相接。\n\n下装则是剪裁常规的高腰三角裤，沿用着与上装相同的肌理面料，布面上保持着与上装完全一致的小方格纹理。它的腰头在前身保持平直地收边，裤腿的开口在胯部收出比较深的弧度。整组拼图以五种纯色分别展示了完全相同的这一版结构，每一幅图片的身侧都搭着一件敞开穿着的白色衬衫作为搭配，各幅图片之间只有颜色的不同，剪裁没有任何变化。",
+      "features": [
+        "两件均有凸起的华夫格肌理",
+        "罩杯在胸前中部相互交叠",
+        "细的同料自裁肩带",
+        "三角裤腰头平直收边",
+        "五种纯色拼图展示"
+      ],
+      "colors": {
+        "black": "黑",
+        "white": "白",
+        "violet blue": "紫蓝",
+        "brown": "咖色",
+        "rose red": "玫红"
+      },
+      "faq": [],
+      "name": "2189 华夫格三角文胸套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 11",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row11",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image15.jpeg",
+      "url": "odata/media/image15.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- Colour re-segmentation: the sheet token 咖色玫红 was split greedily against the vocabulary into 咖色 (brown) and 玫红 (rose red); the 咖色 reading follows the 橘色/白色/绿色 suffix pattern because bare 色 is not a vocabulary token.\n- The photo panels (lilac, cream, hot pink, sky blue, deep red) do not match the sheet list one-to-one: black and brown are not shown, and light blue and dark red are shown but not listed. Confirm which set of colourways is stockable.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:59.007Z"
+  }
+}

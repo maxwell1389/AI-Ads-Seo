@@ -14,8 +14,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           {config.name}
         </a>
         <nav aria-label="Main" className="flex items-center gap-4 text-sm">
-          <a href={`${prefix}/tools`} className="text-ink-soft hover:text-accent">
-            {m.navTools}
+          <a href={`${prefix}/styles`} className="text-ink-soft hover:text-accent">
+            {m.navStyles}
           </a>
           <a href={`${prefix}/methodology`} className="text-ink-soft hover:text-accent">
             {m.navMethodology}
@@ -49,8 +49,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <p className="mt-2 max-w-prose text-ink-muted">{m.footerStatement}</p>
 
         <nav aria-label="Footer" className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-          <a href={`${prefix}/tools`} className="text-ink-soft hover:text-accent">
-            {m.navTools}
+          <a href={`${prefix}/styles`} className="text-ink-soft hover:text-accent">
+            {m.navStyles}
           </a>
           <a href={`${prefix}/methodology`} className="text-ink-soft hover:text-accent">
             {m.navMethodology}
@@ -63,12 +63,24 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </a>
         </nav>
 
+        {/*
+          * The contact email is optional in the schema and unset today: an
+          * invented address is worse than none, because an enquiry would vanish
+          * into a mailbox nobody reads. So the mailto only renders when config
+          * actually carries one.
+          */}
         <p className="mt-6 text-xs text-ink-muted">
-          © {year} {config.name}. {m.footerCorrections}{" "}
-          <a href={`mailto:${config.contactEmail}`} className="underline hover:text-accent">
-            {config.contactEmail}
-          </a>
-          . {m.footerStale}
+          © {year} {config.name}.{" "}
+          {config.contactEmail ? (
+            <>
+              {m.footerCorrections}{" "}
+              <a href={`mailto:${config.contactEmail}`} className="underline hover:text-accent">
+                {config.contactEmail}
+              </a>
+              .{" "}
+            </>
+          ) : null}
+          {m.footerStale}
         </p>
       </div>
     </footer>

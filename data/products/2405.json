@@ -1,0 +1,81 @@
+{
+  "slug": "2405",
+  "name": "2405 leaf-print fringed wrap set",
+  "styleNo": "2405",
+  "category": "skirted-sets",
+  "tagline": "Printed bra top with an asymmetric fringed wrap skirt; two colourways listed, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/2405/image24.jpeg",
+      "alt": "Studio shot of a wine-red and black leaf-print underwired bra top on plain black straps, worn with an asymmetric wrap skirt in the same print hanging into a long band of black fringe at the hem."
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "red",
+    "yellow"
+  ],
+  "price": {
+    "amount": 35,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a low underwired bra cut: two rounded cups printed with overlapping dark leaves on a wine-red ground, joined at the centre, on plain black shoulder straps with no print. The cups' upper edge runs straight and low across the chest, and nothing ties or buckles on the front.\n\nThe skirt repeats the same leaf print as an asymmetric wrap that crosses at the hip, its top edge flat along the waist and the pointed hem sweeping down to one side. From the lower wrap edge hangs a deep band of fine black fringe that falls well past the skirt's own hem, moving separately from the fabric above it. The set is shown in a single printed colourway in the photo, with no additional panels.",
+  "features": [
+    "Overlapping dark-leaf print on wine red",
+    "Plain black straps on the bra top",
+    "Straight low cup edge, centre-joined",
+    "Asymmetric hip-crossing wrap skirt",
+    "Deep fine black fringe along the hem"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "印花文胸式上装配不对称流苏裹裙；列出两种配色，尺码 S 至 XL。",
+      "design": "上装采用的是低胸、带钢圈的文胸裁法：两片圆弧形的罩杯以酒红色调的布为底，上面印着层层叠压的深色叶片状纹样，两片罩杯在正中间的位置相接合拢；两条肩带则是素净的黑色，不带任何印花，从罩杯上缘向上经过肩头。罩杯的上边缘平直而偏低地横过胸前，整件衣服的正面既没有系带，也没有任何扣具。\n\n裙子沿用同样的叶片印花，做成一条在胯部位置交叠的不对称裹裙：它的上缘沿着腰线放平贴合，带尖角的裙摆则向身体的一侧斜斜地扫落下去。从裙子下面的边缘垂着一排细密的黑色长流苏，流苏的长度远远越过裙子本身的下摆，动起来的时候会与上面的布料分开摆动，各自成形。照片里的这一整套衣服总共只展示了一种印花的配色，没有再另外附上其他颜色的图片。",
+      "features": [
+        "酒红底深色叠叶印花",
+        "文胸上装配素净黑肩带",
+        "罩杯上沿低平，中部相接",
+        "胯部交叠的不对称裹裙",
+        "裙摆垂细密的黑色长流苏"
+      ],
+      "colors": {
+        "red": "红",
+        "yellow": "黄"
+      },
+      "faq": [],
+      "name": "2405 叶印流苏围裹套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 26",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row26",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image24.jpeg",
+      "url": "odata/media/image24.jpeg",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- image24.jpeg is marked NEEDS-CONFIRMATION in the extraction and is attached here on that basis; its wine-red/black leaf print does not obviously match either listed colour (红 red is the closest, 黄 yellow is absent).\n- The same file appears as a leftover image on other rows in the extraction, so its row assignment needs a human check against the workbook.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:54:24.040Z"
+  }
+}

@@ -9,12 +9,12 @@ import { LeadForm } from "./LeadForm";
  * Archetypes where the reader is close enough to a decision to be asked
  * directly.
  *
- * Everywhere else gets the CTA block alone. A full form on every page — index,
- * category, question — trains readers to scroll past it, and the pages that
- * convert are the ones where someone is weighing a specific tool or a specific
- * head-to-head, not browsing.
+ * Everywhere else gets the CTA block alone. A full form on every page — home,
+ * index, category — trains readers to scroll past it, and the pages that
+ * convert a wholesale buyer are the ones for a specific style number, where
+ * someone is weighing an actual order, not browsing the catalog.
  */
-const INLINE_FORM_ARCHETYPES = new Set(["product", "pricing", "comparison"]);
+const INLINE_FORM_ARCHETYPES = new Set(["style"]);
 
 /**
  * The standard rendering of a composed page: structured data, the article, the

@@ -16,7 +16,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 const DATA_DIR = path.join(process.cwd(), "data");
-const RECORD_DIRS = ["products", "comparisons", "use-cases", "categories", "questions"] as const;
+const RECORD_DIRS = ["products", "categories"] as const;
 
 const HAS_DIGIT = /\d/;
 
@@ -47,77 +47,75 @@ function readRecord(file: string): Record<string, unknown> | null {
 }
 
 /**
- * Every number-bearing claim in a product record, labelled by where it appears.
+ * Every figure a style record will publish, labelled by where it appears.
  *
- * Walks the fields that can hold a figure rather than scanning raw text, so a
- * number in a URL or a slug does not show up as a claim to verify.
+ * Walks the fields that can hold a claim rather than scanning raw text, so a
+ * number in a URL or a slug does not show up as something to verify. For a
+ * wholesale catalog the verifiable core is the sheet row: style number, price,
+ * size run, minimum order. Anything numeric inside the drafted prose is listed
+ * too — those are the ones a reviewer must find in a photo rather than a table.
  */
 function productClaims(record: Record<string, unknown>): NumberClaim[] {
   const claims: NumberClaim[] = [];
-  const pricing = record.pricing as
-    | {
-        freeTier?: boolean;
-        plans?: Array<{
-          name: string;
-          priceMonthly: number | null;
-          priceAnnual: number | null;
-          currency: string;
-          billingUnit: string;
-          limits?: Array<{ label: string; value: string }>;
-        }>;
-      }
+
+  const styleNo = record.styleNo;
+  if (typeof styleNo === "string" && styleNo.trim() !== "") {
+    claims.push({ where: "style number (sheet)", value: styleNo });
+  }
+
+  const price = record.price as
+    | { amount?: number; currency?: string; unit?: string; basis?: string }
     | undefined;
+  if (price?.amount) {
+    const where = ["price", price.basis, price.unit].filter(Boolean).join(" · ");
+    claims.push({ where, value: `${price.amount} ${price.currency ?? "?"}`.trim() });
+  }
 
-  for (const plan of pricing?.plans ?? []) {
-    claims.push({
-      where: `plan "${plan.name}" monthly`,
-      value: plan.priceMonthly === null ? "not disclosed" : `${plan.priceMonthly} ${plan.currency}`,
-    });
-    claims.push({
-      where: `plan "${plan.name}" annual`,
-      value: plan.priceAnnual === null ? "not disclosed" : `${plan.priceAnnual} ${plan.currency}`,
-    });
-    for (const limit of plan.limits ?? []) {
-      if (HAS_DIGIT.test(limit.value)) {
-        claims.push({ where: `plan "${plan.name}" · ${limit.label}`, value: limit.value });
-      }
+  const sizes = record.sizes as string[] | undefined;
+  if (Array.isArray(sizes) && sizes.length > 0) {
+    claims.push({ where: "size run (sheet)", value: sizes.join(", ") });
+  }
+
+  const moqNote = record.moqNote;
+  if (typeof moqNote === "string" && moqNote.trim() !== "") {
+    claims.push({ where: "minimum order (seller's words)", value: moqNote });
+  }
+
+  // `typeof` guards because this runs on files on disk, not on parsed records:
+  // a half-migrated catalog must produce a packet, not a stack trace.
+  for (const feature of (record.features ?? []) as unknown[]) {
+    if (typeof feature === "string" && HAS_DIGIT.test(feature)) {
+      claims.push({ where: "feature", value: feature });
     }
   }
 
-  const specs = (record.specs ?? []) as Array<{ label: string; value: string; group?: string }>;
-  for (const spec of specs) {
-    if (HAS_DIGIT.test(spec.value)) {
-      claims.push({ where: `spec · ${spec.label}`, value: spec.value });
+  for (const entry of (record.faq ?? []) as Array<{ question?: unknown; answer?: unknown }>) {
+    const question = typeof entry?.question === "string" ? entry.question : "";
+    const answer = typeof entry?.answer === "string" ? entry.answer : "";
+    if (HAS_DIGIT.test(question) || HAS_DIGIT.test(answer)) {
+      claims.push({ where: `faq · ${question || "(unlabelled)"}`, value: answer });
     }
-  }
-
-  const rating = record.rating as Record<string, number> | undefined;
-  if (rating) {
-    claims.push({
-      where: "rating (editorial judgement, not a vendor fact)",
-      value: `overall ${rating.overall} · value ${rating.value} · ease ${rating.easeOfUse} · support ${rating.support}`,
-    });
   }
 
   return claims;
 }
 
-/** Numbers hiding in prose are the dangerous ones: they duplicate a table. */
+/** Numbers hiding in prose are the dangerous ones: they duplicate a fact. */
 function proseNumberWarnings(record: Record<string, unknown>): string[] {
   const warnings: string[] = [];
   const proseFields: Array<[string, unknown]> = [
-    ["overview", record.overview],
     ["tagline", record.tagline],
-    ["pricing.verdict", (record.pricing as { verdict?: string } | undefined)?.verdict],
-    ["rating.rationale", (record.rating as { rationale?: string } | undefined)?.rationale],
+    ["design", record.design],
   ];
   for (const [label, value] of proseFields) {
     if (typeof value !== "string") continue;
     // A currency amount or a bare figure with a unit, in running prose.
-    const hits = value.match(/[$€£]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:x|×|%|k|K|M|MTok|tokens?|万|亿)\b/g);
+    const hits = value.match(
+      /[$€£¥￥]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:x|×|%|k|K|M|件|片|万|亿)\b/g,
+    );
     if (hits) {
       warnings.push(
-        `${label} restates figures that the tables already render: ${[...new Set(hits)].join(", ")}. ` +
+        `${label} restates figures that the price and size facts already carry: ${[...new Set(hits)].join(", ")}. ` +
           `If the record is updated these will silently disagree.`,
       );
     }
@@ -145,7 +143,7 @@ export function buildPacket(file: string): Packet | null {
   return {
     file: path.relative(process.cwd(), file),
     kind,
-    name: String(record.name ?? record.question ?? record.slug ?? path.basename(file)),
+    name: String(record.name ?? record.slug ?? path.basename(file)),
     status: String(review.reviewStatus ?? "unknown"),
     reviewedBy: review.reviewedBy,
     reviewedAt: review.reviewedAt,
@@ -215,7 +213,8 @@ export function render(packets: Packet[]): string {
       lines.push("");
       lines.push(
         "⬅︎ = a concrete figure. These are what a stale or invented number looks like on the " +
-          "page. `not disclosed` rows are safe by construction — nothing was claimed.",
+          "page: style numbers, prices and size runs trace to one sheet row, and every figure " +
+          "inside drafted prose has to trace to a photo.",
       );
       lines.push("");
     }

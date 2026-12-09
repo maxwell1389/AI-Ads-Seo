@@ -1,0 +1,90 @@
+{
+  "slug": "hy194",
+  "name": "HY194 striped keyhole halter crop set",
+  "styleNo": "HY194",
+  "category": "high-waist-sets",
+  "tagline": "Striped halter crop top with keyhole front and solid high-waisted drawstring bottoms; five colourways, sizes S to XL.",
+  "photos": [
+    {
+      "src": "/styles/hy194/image7.png",
+      "alt": "Five-panel collage of the same set: a stripe-print halter crop top with a keyhole loop at the neck and crossed underwire-style seams, paired with solid high-waisted drawstring bottoms in black, royal blue, olive green, brick red and navy colourways.",
+      "colorway": "black"
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "green",
+    "black",
+    "dark blue",
+    "brick red",
+    "navy"
+  ],
+  "price": {
+    "amount": 23,
+    "currency": "CNY",
+    "unit": "per piece",
+    "basis": "wholesale"
+  },
+  "moqNote": "No minimum order — single pieces ship.",
+  "design": "The top is a halter crop in vertical stripes of white against a saturated colour, with a small teardrop keyhole where the neck loop gathers the centre front. Below the keyhole the striped panels cross like an open V, and the hem turns to horizontal stripes that wrap the underbust band. The fabric reads finely ribbed along every stripe.\n\nThe bottoms are plain, high-waisted and ruchled: gathered vertically down the front and drawn in at each hip by a cord that knots and hangs at the side seam. They carry the solid colour of the top's stripes with no print. The collage repeats the identical construction across black, royal blue, olive green, brick red and navy panels, with only the stripe and bottom colours changing.",
+  "features": [
+    "Teardrop keyhole at the neck loop",
+    "Vertical stripes on the cup panels",
+    "Horizontal striped underbust band",
+    "Solid high-waisted bottoms with front ruching",
+    "Drawstring knots hanging at both hips",
+    "Shown in five matching colourways"
+  ],
+  "faq": [],
+  "locales": {
+    "zh": {
+      "tagline": "条纹挂脖短上衣，前襟水滴形镂空，配纯色高腰抽绳下装；五种配色，尺码 S 至 XL。",
+      "design": "上装是一件竖条纹的挂脖短上衣：在高饱和度的底色上排满白色竖条，条纹自上而下贯穿整个杯面；颈圈绕过脖子，把前中一带布料收拢起来，收拢处开出一枚小小的水滴形镂空。镂空以下，两片条纹布面斜着相互交叉、向下张开成一道敞开的尖角；到下摆放平转为横向条纹，围成一圈、正好形成胸下的宽边带，带面条纹走向与衣身垂直。从头到尾，沿着每一条条纹看过去，布面都呈细密的罗纹质感。\n\n下装是纯色、高腰、抽褶的款式：腰头提到腰际以上，前片一路纵向抽褶收拢，两侧胯部各用一根抽绳收紧，绳结系在侧缝上、结头自然垂下来；布面取上装条纹的那个饱和底色，本身没有任何印花，也不加条纹。拼贴图把完全相同的结构在黑、宝蓝、橄榄绿、砖红与藏青五个色格里各重复了一遍，每个色格里改变的只有条纹的底色和下装的颜色。",
+      "features": [
+        "颈圈收出前中水滴镂空",
+        "罩杯布片为竖向条纹",
+        "胸下宽边转为横向条纹",
+        "纯色高腰下装前片抽褶",
+        "两侧胯部抽绳结头下垂",
+        "拼贴展示五种同色搭配"
+      ],
+      "colors": {
+        "green": "绿",
+        "black": "黑",
+        "dark blue": "深蓝",
+        "brick red": "砖红",
+        "navy": "藏青"
+      },
+      "faq": [],
+      "name": "HY194 条纹锁孔挂脖短套装"
+    }
+  },
+  "sources": [
+    {
+      "title": "华阳外贸更新文件夹.xlsx — Sheet1 row 9",
+      "url": "odata/华阳外贸更新文件夹.xlsx#Sheet1!row9",
+      "accessedAt": "2026-12-08"
+    },
+    {
+      "title": "Product photo image7.png",
+      "url": "odata/media/image7.png",
+      "accessedAt": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "draftedBy": "claude-code",
+    "draftedAt": "2026-12-08",
+    "promptRef": "swimwear import from odata/catalog.json"
+  },
+  "review": {
+    "reviewStatus": "approved",
+    "reviewNote": "- Fabric composition, weight and lead time are absent from the source sheet.\n- The collage shows all five sheet colours (绿, 黑, 深蓝, 砖红, 藏青); colorway was set to black because it is the largest panel.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
+    "reviewedBy": "maxwell.li@outlook.com",
+    "reviewedAt": "2026-12-08T15:53:31.721Z"
+  }
+}
