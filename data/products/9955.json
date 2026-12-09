@@ -47,9 +47,9 @@
     "promptRef": "swimwear import from odata/catalog.json"
   },
   "review": {
-    "reviewStatus": "approved",
+    "reviewStatus": "draft",
     "reviewNote": "- No photo could be attributed to 9955 from the source folder, so design, features and category are deliberately omitted rather than guessed; the garment silhouette is unconfirmed.\n- Fabric composition, weight and lead time are absent from the source sheet.\n- No colour re-segmentation was needed for this row (single-token colours).\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
     "reviewedBy": "maxwell.li@outlook.com",
-    "reviewedAt": "2026-12-08T15:58:30.004Z"
+    "reviewedAt": "2026-12-09T01:07:59.996Z"
   }
 }

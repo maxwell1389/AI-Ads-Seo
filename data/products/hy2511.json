@@ -45,9 +45,9 @@
     "promptRef": "swimwear import from odata/catalog.json"
   },
   "review": {
-    "reviewStatus": "approved",
+    "reviewStatus": "draft",
     "reviewNote": "- No photo could be attributed to HY2511 from the source folder, so design, features and category are deliberately omitted rather than guessed; the garment silhouette itself is unconfirmed.\n- Fabric composition, weight and lead time are absent from the source sheet.\n- Price semantics (CNY, per piece, wholesale, no MOQ) follow the user confirmation, not a column the sheet states.",
     "reviewedBy": "maxwell.li@outlook.com",
-    "reviewedAt": "2026-12-08T15:58:24.152Z"
+    "reviewedAt": "2026-12-09T01:08:00.312Z"
   }
 }
